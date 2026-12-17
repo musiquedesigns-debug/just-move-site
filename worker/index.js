@@ -7,12 +7,27 @@ const KINDS = {
   workshop: 'Înscriere la workshop',
   interes: 'Înscriere pe lista de așteptare',
   oferta: 'Cerere de ofertă pentru companie',
+  intrebare: 'Întrebare de pe site',
 };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export function normTel(v) {
+  let d = String(v || '').replace(/[\s().\-\/]/g, '');
+  if (/^00/.test(d)) d = '+' + d.slice(2);
+  if (/^\+40/.test(d)) d = '0' + d.slice(3);
+  else if (/^40[237]\d{8}$/.test(d)) d = '0' + d.slice(2);
+  if (/^0[237]\d{8}$/.test(d)) {
+    if (/^(\d)\1{7}$/.test(d.slice(2))) return null; // ex. 0700000000
+    return /^0[23]1/.test(d) ? d.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3') : d.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  }
+  if (/^\+[1-9]\d{7,14}$/.test(d) && !/^\+40/.test(d)) return d; // numere din alte țări
+  return null;
+}
+const isMail = (v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v || '').trim());
+
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 
 export async function handleForm(request, env) {
@@ -32,11 +47,25 @@ export async function handleForm(request, env) {
     .filter(([k, v]) => k && v);
   if (!fields.length) return json({ ok: false, error: 'empty' }, 400);
 
+  // Telefonul trebuie să fie un număr valid (RO: 07xx/02xx/03xx sau internațional cu +).
+  for (const f of fields) {
+    if (/^telefon/i.test(f[0])) {
+      const n = normTel(f[1]);
+      if (!n) return json({ ok: false, error: 'bad_phone' }, 400);
+      f[1] = n;
+    } else if (/email sau telefon/i.test(f[0])) {
+      if (isMail(f[1])) continue;
+      const n = normTel(f[1]);
+      if (!n) return json({ ok: false, error: 'bad_phone' }, 400);
+      f[1] = n;
+    }
+  }
+
   const kind = KINDS[d.kind] || 'Mesaj de pe site';
   const program = clean(d.program, 80);
   const nume = (fields.find(([k]) => /nume|prenume/i.test(k)) || [])[1] || '';
   const telefon = (fields.find(([k, v]) => /telefon|contact/i.test(k) && /\d{6,}/.test(v.replace(/\D/g, ''))) || [])[1] || '';
-  const replyTo = (fields.find(([, v]) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || [])[1];
+  const replyTo = (fields.find(([, v]) => isMail(v)) || [])[1];
 
   const when = new Date().toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest', dateStyle: 'long', timeStyle: 'short' });
   const subject = [kind, program, nume].filter(Boolean).join(' · ').slice(0, 150);

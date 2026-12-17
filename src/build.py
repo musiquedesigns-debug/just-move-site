@@ -12,3 +12,7 @@ out=out.replace('@@SCENE@@',hills('#BFE0C6','#FBF6EE')).replace('@@SCENE2@@',hil
 out=out.replace('@@SCRIPT@@',open(os.path.join(here,'app.js'),encoding='utf-8').read())
 open(os.path.join(here,'..','public','index.html'),'w',encoding='utf-8').write(out)
 print(len(out)//1024,'KB')
+import shutil, glob
+for pg in glob.glob(os.path.join(here,'pages','*.html')):
+    shutil.copy(pg, os.path.join(here,'..','public',os.path.basename(pg)))
+    print('copiat', os.path.basename(pg))

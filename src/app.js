@@ -109,7 +109,7 @@ function bookHTML(uid){
  <div class="book-h"><h3>Prima ședință e gratuită</h3><span class="p"><b>0 lei</b>· 90 min</span></div>
  <div class="pick"><span>Ziua</span><div class="seg" data-name="zi">${GRUPE_EUPOT.zile.map((z,i)=>`<button type="button" aria-pressed="${i===0}" data-v="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>
  <div class="pick"><span>Grupa</span><div class="seg" data-name="ora">${GRUPE_EUPOT.ore.map(([v,l],i)=>`<button type="button" aria-pressed="${i===0}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div></div>
- <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
+ <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  <button class="btn btn-sun" type="submit" data-cta>Rezervă ședința gratuită</button>
  <p class="fine">Fără plată. Dacă rămâneți: 500&nbsp;lei&nbsp;/ 8&nbsp;ședințe sau 660&nbsp;lei&nbsp;/ 12&nbsp;ședințe.</p>
  <p class="msg" hidden></p></form>`;
@@ -169,7 +169,7 @@ function formHTML(p){
  const ws=p.form==='workshop';
  return `<form class="book" data-kind="${p.form}"><div class="book-h"><h3>${ws?'Înscrie-te la atelier':esc(p.formT||'Programează o ședință')}</h3><span class="p">${t(p.pret)}</span></div>
  ${ws?`<label>Atelierul<select name="atelier">${WORKSHOPURI.map(w=>`<option>${esc(w.titlu)} · ${esc(w.data)}</option>`).join('')}</select></label>`:''}
- <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
+ <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  ${ws?'':`<label>${esc(p.msgL||'Ce ai vrea să poți face mai bine? (opțional)')}<textarea name="mesaj"></textarea></label>`}
  <button class="btn btn-sun" type="submit">${esc(p.ctaLung)}</button>
  ${ws?'<p class="fine">Locul se confirmă după plata în avans.</p>':'<p class="fine">Revenim cu ziua și ora potrivite.</p>'}${note}</form>`;
@@ -284,6 +284,18 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#menu a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 });
 const TEL='<a class="link" href="tel:+40751997036">0751 997 036</a>';
+function normTel(v){let d=String(v||'').replace(/[\s().\-\/]/g,'');if(/^00/.test(d))d='+'+d.slice(2);if(/^\+40/.test(d))d='0'+d.slice(3);else if(/^40[237]\d{8}$/.test(d))d='0'+d.slice(2);
+ if(/^0[237]\d{8}$/.test(d)){if(/^(\d)\1{7}$/.test(d.slice(2)))return null;return /^0[23]1/.test(d)?d.replace(/^(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3'):d.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3')}
+ if(/^\+[1-9]\d{7,14}$/.test(d)&&!/^\+40/.test(d))return d;return null}
+const isMail=v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v||'').trim());
+function telErr(el,msg){let s=el.parentNode.querySelector('.ferr');if(!msg){el.classList.remove('bad');el.removeAttribute('aria-invalid');s&&s.remove();return}
+ el.classList.add('bad');el.setAttribute('aria-invalid','true');if(!s){s=document.createElement('span');s.className='ferr';s.setAttribute('role','alert');el.after(s)}s.textContent=msg}
+function checkTel(el,final){const v=el.value.trim();if(!v){if(final)telErr(el,el.name==='contact'?'Scrie un email sau un număr de telefon.':'Scrie numărul de telefon.');return !final}
+ if(el.name==='contact'&&v.includes('@')){const ok=isMail(v);telErr(el,ok?'':'Emailul nu pare corect. Verifică-l, te rog.');return ok}
+ const n=normTel(v);if(n){telErr(el,'');if(final)el.value=n;return true}
+ telErr(el,'Numărul nu pare corect. Exemplu: 0722 123 456.');return false}
+document.addEventListener('focusout',e=>{const el=e.target;if(el.matches&&el.matches('form[data-kind] input[name=telefon],form[data-kind] input[name=contact]')&&el.value.trim())checkTel(el,true)});
+document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('bad'))telErr(el,'')});
 const OK_MSG={proba:z=>`Gata! Am primit rezervarea${z?` pentru ${z}`:''}. Cătălin te sună în curând să confirme.`,
  rezervare:()=>'Gata, am primit cererea. Cătălin te sună în curând.',
  workshop:()=>'Gata, am primit înscrierea. Cătălin te sună în curând pentru confirmare și avans.',
@@ -291,6 +303,7 @@ const OK_MSG={proba:z=>`Gata! Am primit rezervarea${z?` pentru ${z}`:''}. Cătă
  oferta:()=>'Mulțumim! Am primit cererea și revenim în curând cu o propunere.'};
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');if(!m)return;
  const kind=f.dataset.kind,btn=f.querySelector('button[type=submit]');if(btn&&btn.disabled)return;
+ const tels=[...f.querySelectorAll('input[name=telefon],input[name=contact]')];const okTel=tels.map(el=>checkTel(el,true)).every(Boolean);if(!okTel){const b=tels.find(el=>el.classList.contains('bad'));b&&b.focus();m.hidden=true;return}
  const fields=[];let slot=[];
  f.querySelectorAll('.seg[data-name]').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');const l=(s.closest('.pick')?.querySelector('span')?.textContent||s.dataset.name).trim();if(b){fields.push([l,b.textContent.trim()]);slot.push(b.dataset.v)}});
  f.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{if(el.name==='website')return;const l=(el.closest('label')?.childNodes[0]?.textContent||el.name).trim();fields.push([l,el.value.trim()])});
@@ -298,7 +311,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  const hp=f.querySelector('[name=website]')?.value||'';
  m.hidden=false;m.textContent='Se trimite…';if(btn)btn.disabled=true;
  try{const r=await fetch('/api/form',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,program,fields,hp})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+  const j=await r.json().catch(()=>({}));if(j.error==='bad_phone'){tels.forEach(el=>telErr(el,'Numărul nu pare corect. Scrie-l așa: 0722 123 456.'));m.hidden=true;return}if(!r.ok||!j.ok)throw new Error(j.error||r.status);
   m.textContent=(OK_MSG[kind]||OK_MSG.rezervare)(slot.join(', ').toLowerCase());f.querySelectorAll('input:not([type=hidden]),textarea').forEach(el=>{if(el.name!=='website')el.value=''});
  }catch(err){m.innerHTML=`Nu am putut trimite cererea acum. Sună sau scrie pe WhatsApp la ${TEL} și te programăm imediat.`}
  finally{if(btn)btn.disabled=false}
@@ -313,7 +326,7 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let dotRAF;$('#cards').addEventListener('scroll',()=>{cancelAnimationFrame(dotRAF);dotRAF=requestAnimationFrame(syncDots)},{passive:true});
 buildDots();
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
-const nav=$('#nav'),heroEl=$('.hero');let wasFlow=null;function onScroll(){const page=document.body.classList.contains('on-page');const hb=(!page&&heroEl&&heroEl.offsetHeight)?heroEl.offsetTop+heroEl.offsetHeight-4:0;const flow=hb>0&&scrollY<hb;nav.classList.toggle('flow',flow);nav.classList.toggle('solid',!flow);if(wasFlow===true&&!flow){nav.classList.remove('drop');void nav.offsetWidth;nav.classList.add('drop')}wasFlow=flow}addEventListener('resize',onScroll,{passive:true});
+const nav=$('#nav'),heroEl=$('.hero');let wasFlow=null;function onScroll(){const page=document.body.classList.contains('on-page');const hb=(!page&&heroEl&&heroEl.offsetHeight)?heroEl.offsetTop+heroEl.offsetHeight-4:0;const flow=hb>0&&scrollY<hb;nav.classList.toggle('flow',flow);nav.classList.toggle('solid',!flow);document.body.classList.toggle('fab-on',!flow);if(wasFlow===true&&!flow){nav.classList.remove('drop');void nav.offsetWidth;nav.classList.add('drop')}wasFlow=flow}addEventListener('resize',onScroll,{passive:true});
 addEventListener('scroll',onScroll,{passive:true});
 /* hero video */
 const v=$('#hv'),portrait=matchMedia('(max-aspect-ratio: 1/1)').matches;let userPaused=reduce;
@@ -332,7 +345,7 @@ function kwTick(){const tt=(!v.paused&&v.readyState>2)?v.currentTime:((performan
 function startKW(){if(reduce){kwW.classList.add('in');kwBox.classList.add('on');return}if(kwStarted)return;kwStarted=true;kwClock=performance.now();kwIdx=-1;requestAnimationFrame(kwTick)}
 /* apariții + bara de jos */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
-const barIO=new IntersectionObserver(es=>{const vis=es.some(x=>x.isIntersecting);$('#bar').classList.toggle('hide',vis)},{threshold:.15});
+const barIO=new IntersectionObserver(es=>{const vis=es.some(x=>x.isIntersecting);$('#bar').classList.toggle('hide',vis);document.body.classList.toggle('bar-up',!vis&&getComputedStyle($('#bar')).display!=='none');document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')},{threshold:.15});
 function watchBar(){barIO.disconnect();const targets=document.body.classList.contains('on-page')?[$('#p-form')]:[$('#book-home'),$('#top')];targets.forEach(el=>el&&barIO.observe(el))}
 /* rutare: #eu-pot, #unu-la-unu ... = pagina programului; restul = ancore pe home */
 const TITLE=document.title;

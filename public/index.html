@@ -65,7 +65,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .wm b{font-weight:800;color:var(--mandarina)}.nav:not(.solid) .wm b{color:var(--soare)}
 .wm small{font:600 13px/1.25 var(--b);opacity:.8;padding-left:14px;border-left:1px solid currentColor}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font:600 15px var(--b)}
-.nav ul a{text-decoration:none;padding:10px 0}.nav ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.nav ul a{text-decoration:none;padding:10px 0;white-space:nowrap}.nav ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
 .burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;margin:5px auto}
@@ -136,6 +136,9 @@ textarea{min-height:96px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .fine{font:500 13.5px/1.5 var(--b);color:var(--ceata)}
 .msg{font:600 15px/1.45 var(--b);border-radius:var(--r-sm);padding:12px 14px;background:var(--t-cer)}
+input.bad{border-color:#C0392B!important;box-shadow:0 0 0 3px rgba(192,57,43,.16)!important}
+.ferr{display:block;margin-top:6px;font:600 13px/1.35 var(--b);color:#B3261E;text-transform:none;letter-spacing:0}
+.bizform .ferr{color:#FFB4A8}
 .facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;background:var(--hartie);border:1px solid var(--linie);border-radius:16px;font:700 14px/1.25 var(--b);color:var(--noapte)}
 .facts-row span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;text-align:center;white-space:nowrap}
 .facts-row span+span{border-left:1px solid var(--linie)}.facts-row .ic{width:28px;height:28px}
@@ -277,6 +280,12 @@ footer h4{font:700 16px var(--d);margin:0 0 12px;color:#fff}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .legal{max-width:1200px;margin:34px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:#B9CFC2}
+/* buton contact mereu vizibil */
+.fab{position:fixed;z-index:24;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:10px 18px 10px 14px;border-radius:999px;background:var(--hartie);color:var(--noapte);border:1px solid var(--linie);box-shadow:0 16px 30px -14px rgba(21,35,46,.45);font:700 15px var(--b);text-decoration:none;white-space:nowrap;transition:transform .25s,bottom .25s,opacity .25s;opacity:0;transform:translateY(14px);pointer-events:none}
+body.fab-on .fab{opacity:1;transform:none;pointer-events:auto}
+.fab svg{width:24px;height:24px;color:#B8492A;flex:none}
+body.fab-on .fab:hover{transform:translateY(-2px)}
+@media (max-width:700px){.fab{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:46px;padding:8px 14px 8px 11px;font-size:14px}body.bar-up .fab{bottom:calc(var(--barh,64px) + 22px + env(safe-area-inset-bottom))}}
 /* bara mobil */
 .bar{position:fixed;z-index:25;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--noapte);color:var(--crem);box-shadow:0 18px 30px -12px rgba(0,0,0,.45);transition:transform .25s,opacity .25s}
 .bar.hide{transform:translateY(140%);opacity:0}
@@ -425,6 +434,8 @@ h1,h2,h3,.h2s{text-wrap:balance}
 .about h2 .h2s{font-size:.58em;line-height:1.15;margin-top:.3em}
 .pull{margin:28px 0 0;padding:2px 0 2px 20px;border-left:4px solid var(--soare);font:800 clamp(22px,2.2vw,28px)/1.2 var(--d);letter-spacing:-.015em;color:var(--noapte)}
 .pull cite{display:block;margin-top:8px;font:600 14px var(--b);font-style:normal;color:var(--ceata)}
+@media (max-width:1320px){.nav{gap:18px}.nav ul{gap:16px;font-size:14.5px}.nav .btn{padding:8px 14px;font-size:14.5px}}
+@media (max-width:1180px){.wm small{display:none}}
 @media (max-width:1060px){.nav ul,.nav>.btn{display:none}.burger{display:block}.wm small{display:none}
  .nav.open{background:var(--nisip);color:var(--noapte)}
  .nav.open ul{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--nisip);padding:8px var(--pad) 22px;gap:4px;font-size:19px;box-shadow:0 16px 24px -16px rgba(0,0,0,.3)}
@@ -473,7 +484,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
 <nav class="nav" id="nav" aria-label="Principal">
  <a class="wm" href="#top" aria-label="JustMove, acasă"><span>Just<b>Move</b></span><small>Academia de Mișcare<br>București</small></a>
  <ul id="menu">
-  <li><a href="#metoda">NeuroFlow</a></li><li><a href="#proba">Copii</a></li><li><a href="#vacanta">Vacanța Activă</a></li><li><a href="#adulti">Adulți</a></li><li><a href="#nutritie">Nutriție</a></li><li><a href="#companii">Companii</a></li><li><a href="#intrebari">Întrebări</a></li>
+  <li><a href="#metoda">NeuroFlow</a></li><li><a href="#proba">Copii</a></li><li><a href="#vacanta">Vacanța Activă</a></li><li><a href="#adulti">Adulți</a></li><li><a href="#nutritie">Nutriție</a></li><li><a href="#companii">Companii</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="/contact">Contact</a></li>
  </ul>
  <a class="btn btn-sun" href="#proba">Prima ședință gratuită</a>
  <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -653,7 +664,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
    <div class="reveal"><h3 style="font-size:clamp(26px,2.6vw,34px)">Cere o ofertă pentru echipa ta</h3><p class="lead" style="margin-top:12px;color:var(--verdeText)">Spune-ne câți sunteți și ce format vă interesează. Revenim cu o propunere și cu o dată.</p></div>
    <form class="reveal" data-kind="oferta">
     <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Compania<input name="companie" required autocomplete="organization"></label></div>
-    <div class="two"><label>Email sau telefon<input name="contact" required autocomplete="email"></label><label>Câți participanți?<select name="participanti"><option>Sub 15</option><option>15–30</option><option>30–60</option><option>Peste 60</option></select></label></div>
+    <div class="two"><label>Email sau telefon<input name="contact" required autocomplete="email" placeholder="email sau 07xx xxx xxx"></label><label>Câți participanți?<select name="participanti"><option>Sub 15</option><option>15–30</option><option>30–60</option><option>Peste 60</option></select></label></div>
     <label>Formatul<select name="format"><option>Pauza activă, la birou</option><option>Workshop la Academie</option><option>Reboot 15, online</option><option>Nu știm încă, vrem o recomandare</option></select></label>
     <button class="btn btn-sun" type="submit" style="justify-self:start">Cere o ofertă</button>
     <p class="fine">Email pentru companii: <a class="link" href="mailto:catalin187@yahoo.com">catalin187@yahoo.com</a> · Telefon: <a class="link" href="tel:+40751997036">0751 997 036</a></p>
@@ -699,7 +710,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
   <h2>Hai la o primă mișcare.</h2>
   <p class="lead" style="margin:18px auto 0">Academia de Mișcare JustMove, Str. Compasului nr. 8, lângă Plaza România, București.</p>
   <ul class="cinfo"><li><b>Program</b>16:30–19:30, doar cu programare</li><li><b>Plata</b>prin transfer bancar</li></ul>
-  <div class="cta-row"><a class="btn btn-sun" href="#proba">Vino să te miști</a><a class="link" href="https://www.instagram.com/justmove.ro/">Scrie-ne pe Instagram @justmove.ro</a></div>
+  <div class="cta-row"><a class="btn btn-sun" href="#proba">Vino să te miști</a><a class="btn btn-ghost" href="/contact">Ai o întrebare? Scrie-ne</a></div>
   <p class="fine" style="margin-top:16px">Cătălin Croitoru · Telefon: <a class="link" href="tel:+40751997036">0751 997 036</a> · Email: <a class="link" href="mailto:catalin187@yahoo.com">catalin187@yahoo.com</a></p>
  </div>
  <svg class="scene" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#4FAE63" d="M0 54 C 220 8 420 20 620 46 S 1000 6 1240 30 S 1400 44 1440 34 V120 H0Z"/><path fill="#17483A" d="M0 92 C 280 56 560 76 820 84 S 1220 64 1440 78 V120 H0Z"/></svg>
@@ -708,11 +719,12 @@ h1,h2,h3,.h2s{text-wrap:balance}
 
 <main id="page" hidden></main>
 
+<a class="fab" href="/contact" aria-label="Ai o întrebare? Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9.5 9.6a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.3-2.5 3.6"/><path d="M12 16.6h.01"/></svg><span>Ai o întrebare?</span></a>
 <footer>
  <div class="wrap">
   <div><a class="wm" href="#top"><span>Just<b>Move</b></span></a><p style="margin-top:14px;max-width:320px;color:#B9CFC2">Academia de Mișcare JustMove. Mișcarea nu e un exercițiu. E felul în care trăiești.</p></div>
   <div><h4>by JustMove</h4><ul><li><a href="#eu-pot">EU POT · copii</a></li><li><a href="#vacanta-activa">Vacanța Activă</a></li><li><a href="#adulti">Orice, Oricând · adulți</a></li><li><a href="#workshopuri">Workshopuri</a></li><li><a href="#nutritie-fara-dieta">Nutriție fără dietă</a></li><li><a href="#companii">Pentru companii</a></li></ul></div>
-  <div><h4>Academia</h4><ul><li><a href="#metoda">Metoda NeuroFlow</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#despre">Despre</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="https://www.instagram.com/justmove.ro/">Instagram</a></li></ul></div>
+  <div><h4>Academia</h4><ul><li><a href="#metoda">Metoda NeuroFlow</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#despre">Despre</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="/contact">Contact</a></li><li><a href="https://www.instagram.com/justmove.ro/">Instagram</a></li></ul></div>
   <div><h4>Legal</h4><ul><li><a href="termeni.html">Termeni și condiții</a></li><li><a href="confidentialitate.html">Confidențialitate și cookies</a></li><li><a href="https://anpc.ro/">ANPC</a></li></ul></div>
  </div>
  <div class="legal"><span>© 2026 JustMoveMedia SRL</span><span>CUI 41663825</span><span>Nr. Reg. Com. J2019012489404</span><span>Sediu: Str. Paralutelor nr. 7, bl. P22, ap. 18, Sector 6, București</span></div>
@@ -832,7 +844,7 @@ function bookHTML(uid){
  <div class="book-h"><h3>Prima ședință e gratuită</h3><span class="p"><b>0 lei</b>· 90 min</span></div>
  <div class="pick"><span>Ziua</span><div class="seg" data-name="zi">${GRUPE_EUPOT.zile.map((z,i)=>`<button type="button" aria-pressed="${i===0}" data-v="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>
  <div class="pick"><span>Grupa</span><div class="seg" data-name="ora">${GRUPE_EUPOT.ore.map(([v,l],i)=>`<button type="button" aria-pressed="${i===0}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div></div>
- <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
+ <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  <button class="btn btn-sun" type="submit" data-cta>Rezervă ședința gratuită</button>
  <p class="fine">Fără plată. Dacă rămâneți: 500&nbsp;lei&nbsp;/ 8&nbsp;ședințe sau 660&nbsp;lei&nbsp;/ 12&nbsp;ședințe.</p>
  <p class="msg" hidden></p></form>`;
@@ -892,7 +904,7 @@ function formHTML(p){
  const ws=p.form==='workshop';
  return `<form class="book" data-kind="${p.form}"><div class="book-h"><h3>${ws?'Înscrie-te la atelier':esc(p.formT||'Programează o ședință')}</h3><span class="p">${t(p.pret)}</span></div>
  ${ws?`<label>Atelierul<select name="atelier">${WORKSHOPURI.map(w=>`<option>${esc(w.titlu)} · ${esc(w.data)}</option>`).join('')}</select></label>`:''}
- <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
+ <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  ${ws?'':`<label>${esc(p.msgL||'Ce ai vrea să poți face mai bine? (opțional)')}<textarea name="mesaj"></textarea></label>`}
  <button class="btn btn-sun" type="submit">${esc(p.ctaLung)}</button>
  ${ws?'<p class="fine">Locul se confirmă după plata în avans.</p>':'<p class="fine">Revenim cu ziua și ora potrivite.</p>'}${note}</form>`;
@@ -1007,6 +1019,18 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#menu a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 });
 const TEL='<a class="link" href="tel:+40751997036">0751 997 036</a>';
+function normTel(v){let d=String(v||'').replace(/[\s().\-\/]/g,'');if(/^00/.test(d))d='+'+d.slice(2);if(/^\+40/.test(d))d='0'+d.slice(3);else if(/^40[237]\d{8}$/.test(d))d='0'+d.slice(2);
+ if(/^0[237]\d{8}$/.test(d)){if(/^(\d)\1{7}$/.test(d.slice(2)))return null;return /^0[23]1/.test(d)?d.replace(/^(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3'):d.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3')}
+ if(/^\+[1-9]\d{7,14}$/.test(d)&&!/^\+40/.test(d))return d;return null}
+const isMail=v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v||'').trim());
+function telErr(el,msg){let s=el.parentNode.querySelector('.ferr');if(!msg){el.classList.remove('bad');el.removeAttribute('aria-invalid');s&&s.remove();return}
+ el.classList.add('bad');el.setAttribute('aria-invalid','true');if(!s){s=document.createElement('span');s.className='ferr';s.setAttribute('role','alert');el.after(s)}s.textContent=msg}
+function checkTel(el,final){const v=el.value.trim();if(!v){if(final)telErr(el,el.name==='contact'?'Scrie un email sau un număr de telefon.':'Scrie numărul de telefon.');return !final}
+ if(el.name==='contact'&&v.includes('@')){const ok=isMail(v);telErr(el,ok?'':'Emailul nu pare corect. Verifică-l, te rog.');return ok}
+ const n=normTel(v);if(n){telErr(el,'');if(final)el.value=n;return true}
+ telErr(el,'Numărul nu pare corect. Exemplu: 0722 123 456.');return false}
+document.addEventListener('focusout',e=>{const el=e.target;if(el.matches&&el.matches('form[data-kind] input[name=telefon],form[data-kind] input[name=contact]')&&el.value.trim())checkTel(el,true)});
+document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('bad'))telErr(el,'')});
 const OK_MSG={proba:z=>`Gata! Am primit rezervarea${z?` pentru ${z}`:''}. Cătălin te sună în curând să confirme.`,
  rezervare:()=>'Gata, am primit cererea. Cătălin te sună în curând.',
  workshop:()=>'Gata, am primit înscrierea. Cătălin te sună în curând pentru confirmare și avans.',
@@ -1014,6 +1038,7 @@ const OK_MSG={proba:z=>`Gata! Am primit rezervarea${z?` pentru ${z}`:''}. Cătă
  oferta:()=>'Mulțumim! Am primit cererea și revenim în curând cu o propunere.'};
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');if(!m)return;
  const kind=f.dataset.kind,btn=f.querySelector('button[type=submit]');if(btn&&btn.disabled)return;
+ const tels=[...f.querySelectorAll('input[name=telefon],input[name=contact]')];const okTel=tels.map(el=>checkTel(el,true)).every(Boolean);if(!okTel){const b=tels.find(el=>el.classList.contains('bad'));b&&b.focus();m.hidden=true;return}
  const fields=[];let slot=[];
  f.querySelectorAll('.seg[data-name]').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');const l=(s.closest('.pick')?.querySelector('span')?.textContent||s.dataset.name).trim();if(b){fields.push([l,b.textContent.trim()]);slot.push(b.dataset.v)}});
  f.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{if(el.name==='website')return;const l=(el.closest('label')?.childNodes[0]?.textContent||el.name).trim();fields.push([l,el.value.trim()])});
@@ -1021,7 +1046,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  const hp=f.querySelector('[name=website]')?.value||'';
  m.hidden=false;m.textContent='Se trimite…';if(btn)btn.disabled=true;
  try{const r=await fetch('/api/form',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,program,fields,hp})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+  const j=await r.json().catch(()=>({}));if(j.error==='bad_phone'){tels.forEach(el=>telErr(el,'Numărul nu pare corect. Scrie-l așa: 0722 123 456.'));m.hidden=true;return}if(!r.ok||!j.ok)throw new Error(j.error||r.status);
   m.textContent=(OK_MSG[kind]||OK_MSG.rezervare)(slot.join(', ').toLowerCase());f.querySelectorAll('input:not([type=hidden]),textarea').forEach(el=>{if(el.name!=='website')el.value=''});
  }catch(err){m.innerHTML=`Nu am putut trimite cererea acum. Sună sau scrie pe WhatsApp la ${TEL} și te programăm imediat.`}
  finally{if(btn)btn.disabled=false}
@@ -1036,7 +1061,7 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let dotRAF;$('#cards').addEventListener('scroll',()=>{cancelAnimationFrame(dotRAF);dotRAF=requestAnimationFrame(syncDots)},{passive:true});
 buildDots();
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
-const nav=$('#nav'),heroEl=$('.hero');let wasFlow=null;function onScroll(){const page=document.body.classList.contains('on-page');const hb=(!page&&heroEl&&heroEl.offsetHeight)?heroEl.offsetTop+heroEl.offsetHeight-4:0;const flow=hb>0&&scrollY<hb;nav.classList.toggle('flow',flow);nav.classList.toggle('solid',!flow);if(wasFlow===true&&!flow){nav.classList.remove('drop');void nav.offsetWidth;nav.classList.add('drop')}wasFlow=flow}addEventListener('resize',onScroll,{passive:true});
+const nav=$('#nav'),heroEl=$('.hero');let wasFlow=null;function onScroll(){const page=document.body.classList.contains('on-page');const hb=(!page&&heroEl&&heroEl.offsetHeight)?heroEl.offsetTop+heroEl.offsetHeight-4:0;const flow=hb>0&&scrollY<hb;nav.classList.toggle('flow',flow);nav.classList.toggle('solid',!flow);document.body.classList.toggle('fab-on',!flow);if(wasFlow===true&&!flow){nav.classList.remove('drop');void nav.offsetWidth;nav.classList.add('drop')}wasFlow=flow}addEventListener('resize',onScroll,{passive:true});
 addEventListener('scroll',onScroll,{passive:true});
 /* hero video */
 const v=$('#hv'),portrait=matchMedia('(max-aspect-ratio: 1/1)').matches;let userPaused=reduce;
@@ -1055,7 +1080,7 @@ function kwTick(){const tt=(!v.paused&&v.readyState>2)?v.currentTime:((performan
 function startKW(){if(reduce){kwW.classList.add('in');kwBox.classList.add('on');return}if(kwStarted)return;kwStarted=true;kwClock=performance.now();kwIdx=-1;requestAnimationFrame(kwTick)}
 /* apariții + bara de jos */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
-const barIO=new IntersectionObserver(es=>{const vis=es.some(x=>x.isIntersecting);$('#bar').classList.toggle('hide',vis)},{threshold:.15});
+const barIO=new IntersectionObserver(es=>{const vis=es.some(x=>x.isIntersecting);$('#bar').classList.toggle('hide',vis);document.body.classList.toggle('bar-up',!vis&&getComputedStyle($('#bar')).display!=='none');document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')},{threshold:.15});
 function watchBar(){barIO.disconnect();const targets=document.body.classList.contains('on-page')?[$('#p-form')]:[$('#book-home'),$('#top')];targets.forEach(el=>el&&barIO.observe(el))}
 /* rutare: #eu-pot, #unu-la-unu ... = pagina programului; restul = ancore pe home */
 const TITLE=document.title;

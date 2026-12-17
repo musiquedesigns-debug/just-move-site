@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact · JustMove · Academia de Mișcare</title>
+<meta name="description" content="Ai o întrebare despre programele JustMove? Sună, scrie pe WhatsApp sau trimite-ne întrebarea. Academia de Mișcare JustMove, Str. Compasului nr. 8, București.">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format("woff2")}
+@font-face{font-family:Bricolage;font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:500;font-display:swap;src:url(fonts/jakarta-500.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:600;font-display:swap;src:url(fonts/jakarta-600.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:700;font-display:swap;src:url(fonts/jakarta-700.woff2) format("woff2")}
+:root{--nisip:#FBF6EE;--hartie:#fff;--noapte:#15232E;--ceata:#58636E;--linie:#EAE1D3;--soare:#F2B33D;--mand:#E8693F;--iarba:#4FAE63;--brad:#17483A;--cer:#8CCBE8;--t-soare:#FCE9C2;--t-iarba:#DDF0E1;--t-mand:#FBDDD3;--t-cer:#E1F1F9;--d:Bricolage,system-ui,sans-serif;--b:Jakarta,system-ui,sans-serif;--pad:max(5vw,20px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nisip);color:var(--noapte);font:500 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+header{position:sticky;top:0;z-index:5;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+header .in{max-width:1100px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{font:800 26px/1 var(--d);letter-spacing:-.02em;text-decoration:none}.wm b{color:var(--mand)}
+.back{font:700 15px var(--b);text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;font:700 16px var(--b);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn-sun{background:var(--soare);color:var(--noapte)}.btn-sun:hover{filter:brightness(.96)}
+main{max-width:1100px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 80px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 13px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--ceata)}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--mand)}
+h1{font:800 clamp(38px,6.4vw,68px)/1.02 var(--d);letter-spacing:-.025em;margin:0}
+h1 span{display:block;color:#B8492A}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--ceata);max-width:620px;margin:18px 0 0}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 0}
+.way{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:var(--hartie);border:1px solid var(--linie);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.way:hover{transform:translateY(-2px);box-shadow:0 18px 30px -22px rgba(21,35,46,.4)}
+.way .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--t);margin-bottom:6px}
+.way .ic svg{width:22px;height:22px}
+.way b{font:700 19px/1.2 var(--d)}.way span{font-size:15px;color:var(--ceata);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);margin-top:48px;align-items:start}
+.card{background:var(--hartie);border:1px solid var(--linie);border-radius:24px;padding:clamp(22px,3vw,34px)}
+h2{font:800 clamp(26px,3vw,34px)/1.1 var(--d);letter-spacing:-.015em;margin:0 0 8px}
+.card>p{color:var(--ceata);margin:0 0 20px;font-size:16px}
+form{display:grid;gap:14px}
+label{display:block;font:700 14px var(--b)}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;font:600 16px var(--b);color:var(--noapte);background:var(--nisip);border:1px solid var(--linie);border-radius:12px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--soare);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+input.bad{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.16)}
+.ferr{display:block;margin-top:6px;font:600 13px/1.35 var(--b);color:#B3261E}
+.msg{font:600 15px/1.45 var(--b);border-radius:12px;padding:12px 14px;background:var(--t-cer);margin:0}
+.fine{font-size:13.5px;color:var(--ceata);margin:0}
+.fine a{color:#B8492A}
+.side{display:grid;gap:16px}
+.box{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;padding:22px}
+.box h3{font:700 19px/1.25 var(--d);margin:0 0 8px}
+.box p{margin:0;color:var(--ceata);font-size:15.5px}
+.box p+p{margin-top:8px}
+.box a.lnk{display:inline-block;margin-top:12px;font-weight:700;color:#B8492A;text-underline-offset:3px}
+.box.dark{background:var(--brad);color:#E8F0EA;border:0}.box.dark h3{color:#fff}.box.dark p{color:#CFE0D7}.box.dark a.lnk{color:var(--soare)}
+footer{background:var(--brad);color:#E8F0EA;padding:28px var(--pad);font-size:14px;text-align:center}
+footer a{color:#fff;text-underline-offset:3px}
+@media (max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.way.wide{grid-column:span 2}.way{padding:16px}.way b{font-size:17px}.way span{font-size:14px}}
+</style></head>
+<body>
+<header><div class="in"><a class="wm" href="/">Just<b>Move</b></a><a class="back" href="/">← Înapoi la site</a></div></header>
+<main>
+ <p class="eyebrow"><i></i>Contact</p>
+ <h1>Ai o întrebare?<span>Scrie-ne sau sună.</span></h1>
+ <p class="lead">Despre programe, grupe, prețuri sau dacă un program e potrivit pentru tine ori pentru copilul tău. Îți răspunde Cătălin, personal.</p>
+
+ <div class="ways">
+  <a class="way" href="tel:+40751997036" style="--t:var(--t-soare)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6510" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Sună</b><span>0751 997 036</span></a>
+  <a class="way" href="https://wa.me/40751997036?text=Bun%C4%83%2C%20am%20o%20%C3%AEntrebare%20despre%20JustMove%3A%20" target="_blank" rel="noopener" style="--t:var(--t-iarba)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><b>WhatsApp</b><span>Scrie-ne un mesaj</span></a>
+  <a class="way wide" href="mailto:catalin187@yahoo.com" style="--t:var(--t-mand)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#B8492A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Email</b><span>catalin187@yahoo.com</span></a>
+  <a class="way wide" href="https://www.instagram.com/justmove.ro/" target="_blank" rel="noopener" style="--t:var(--t-cer)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C6E8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#2C6E8F"/></svg></span><b>Instagram</b><span>@justmove.ro</span></a>
+ </div>
+
+ <div class="grid">
+  <section class="card" aria-labelledby="fq">
+   <h2 id="fq">Trimite-ne întrebarea</h2>
+   <p>Lasă-ne un email sau un telefon și îți răspundem cât de repede putem.</p>
+   <form id="qform" novalidate>
+    <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Email sau telefon<input name="contact" required autocomplete="email" placeholder="email sau 07xx xxx xxx"></label></div>
+    <label>Despre ce e întrebarea?<select name="subiect"><option>EU POT · copii 6–14 ani</option><option>Vacanța Activă</option><option>Clase și ședințe pentru adulți</option><option>Workshopuri</option><option>Reboot 15 · online</option><option>Nutriție fără dietă</option><option>Pentru companii</option><option selected>Altceva</option></select></label>
+    <label>Întrebarea ta<textarea name="intrebare" required maxlength="1500" placeholder="Scrie aici ce vrei să afli."></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn btn-sun" type="submit" style="justify-self:start">Trimite întrebarea</button>
+    <p class="fine">Folosim datele doar ca să-ți răspundem. Detalii în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
+    <p class="msg" id="qmsg" hidden></p>
+   </form>
+  </section>
+  <aside class="side">
+   <div class="box"><h3>Unde ne găsești</h3><p>Academia de Mișcare JustMove<br>Str. Compasului nr. 8, lângă Plaza România, București</p><a class="lnk" href="https://maps.google.com/?cid=4688491740848746083" target="_blank" rel="noopener">Deschide în Google Maps →</a></div>
+   <div class="box"><h3>Program</h3><p>16:30–19:30, doar cu programare.</p><p>EU POT: marți și joi, 16:30–18:00 sau 18:00–19:30.</p></div>
+   <div class="box dark"><h3>Poate găsești răspunsul aici</h3><p>Am adunat cele mai frecvente întrebări ale părinților și ale adulților.</p><a class="lnk" href="/#intrebari">Vezi întrebările frecvente →</a></div>
+  </aside>
+ </div>
+</main>
+<footer>© 2026 JustMoveMedia SRL · CUI 41663825 · <a href="termeni.html">Termeni și condiții</a> · <a href="confidentialitate.html">Confidențialitate și cookies</a> · <a href="https://anpc.ro/">ANPC</a></footer>
+<script>
+(function(){
+ function normTel(v){var d=String(v||'').replace(/[\s().\-\/]/g,'');if(/^00/.test(d))d='+'+d.slice(2);if(/^\+40/.test(d))d='0'+d.slice(3);else if(/^40[237]\d{8}$/.test(d))d='0'+d.slice(2);
+  if(/^0[237]\d{8}$/.test(d)){if(/^(\d)\1{7}$/.test(d.slice(2)))return null;return /^0[23]1/.test(d)?d.replace(/^(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3'):d.replace(/^(\d{4})(\d{3})(\d{3})$/,'$1 $2 $3')}
+  if(/^\+[1-9]\d{7,14}$/.test(d)&&!/^\+40/.test(d))return d;return null}
+ function isMail(v){return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v||'').trim())}
+ function err(el,msg){var s=el.parentNode.querySelector('.ferr');if(!msg){el.classList.remove('bad');el.removeAttribute('aria-invalid');if(s)s.remove();return}
+  el.classList.add('bad');el.setAttribute('aria-invalid','true');if(!s){s=document.createElement('span');s.className='ferr';s.setAttribute('role','alert');el.after(s)}s.textContent=msg}
+ var f=document.getElementById('qform'),m=document.getElementById('qmsg'),btn=f.querySelector('button[type=submit]');
+ function check(){var ok=true,n=f.nume,c=f.contact,q=f.intrebare;
+  if(!n.value.trim()){err(n,'Scrie-ne numele tău.');ok=false}else err(n,'');
+  var v=c.value.trim();
+  if(!v){err(c,'Scrie un email sau un număr de telefon.');ok=false}
+  else if(v.indexOf('@')>-1){if(isMail(v))err(c,'');else{err(c,'Emailul nu pare corect. Verifică-l, te rog.');ok=false}}
+  else{var t=normTel(v);if(t){c.value=t;err(c,'')}else{err(c,'Numărul nu pare corect. Exemplu: 0722 123 456.');ok=false}}
+  if(!q.value.trim()){err(q,'Scrie întrebarea ta.');ok=false}else err(q,'');
+  return ok}
+ f.addEventListener('input',function(e){if(e.target.classList.contains('bad'))err(e.target,'')});
+ f.contact.addEventListener('blur',function(){if(f.contact.value.trim())check()});
+ f.addEventListener('submit',function(e){e.preventDefault();if(btn.disabled)return;
+  if(!check()){var b=f.querySelector('.bad');if(b)b.focus();m.hidden=true;return}
+  var fields=[['Numele tău',f.nume.value.trim()],['Email sau telefon',f.contact.value.trim()],['Despre ce',f.subiect.value],['Întrebarea',f.intrebare.value.trim()]];
+  m.hidden=false;m.textContent='Se trimite…';btn.disabled=true;
+  fetch('/api/form',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'intrebare',program:'Pagina de contact',fields:fields,hp:f.website.value})})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+    if(j.error==='bad_phone'){err(f.contact,'Numărul nu pare corect. Exemplu: 0722 123 456.');m.hidden=true;return}
+    if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+    m.textContent='Mulțumim! Am primit întrebarea și îți răspundem cât de repede putem.';f.intrebare.value='';})})
+   .catch(function(){m.innerHTML='Nu am putut trimite întrebarea acum. Sună sau scrie pe WhatsApp la <a href="tel:+40751997036">0751 997 036</a>.'})
+   .then(function(){btn.disabled=false});
+ });
+})();
+</script>
+</body></html>

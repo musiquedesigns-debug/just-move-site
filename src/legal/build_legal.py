@@ -109,6 +109,7 @@ conf=[
    'din formularele de rezervare și de programare: numele, telefonul, ziua și grupa aleasă și, dacă vrei, un mesaj;',
    'din formularul de înscriere pe lista de așteptare: emailul și, opțional, prenumele;',
    'din formularul pentru companii: numele tău, compania, numărul de participanți, formatul ales și un email sau un telefon de contact;',
+   'din formularul de contact: numele, emailul sau telefonul și întrebarea ta;',
    'când ne scrii sau ne suni: datele din mesaj sau din conversație;',
    'când cumperi un abonament sau un program: datele necesare pentru plată și factură.')),
  ('De ce le folosim', U(
