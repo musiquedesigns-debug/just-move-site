@@ -1,21 +1,21 @@
-# Just Move · site
+# JustMove · justmove.ro
 
-Site static, un singur fișier index.html + folderul img/.
+Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
 
-## Publicare
-Netlify: trage folderul întreg pe app.netlify.com/drop. Gata.
-Cloudflare Pages / Vercel: la fel, upload folder sau repo GitHub.
+## Cum e organizat
+- `public/` e ce se vede online (Cloudflare Pages servește acest folder): `index.html`, `media/`, `fonts/`.
+- `src/` e sursa: `template.html` (HTML + CSS) și `app.js` (date + logică).
 
-## Formulare
-Toate formularele trimit la Formspree. Creează un cont gratuit pe formspree.io,
-ia ID-ul formularului și înlocuiește FORM_ID_AICI în index.html (apare de 5 ori).
+## Cum faci o modificare
+1. Editezi `src/template.html` sau `src/app.js`.
+2. Rulezi `cd src && python3 build.py` (rescrie `public/index.html`).
+3. Commit + push pe `main`. Cloudflare Pages publică automat în ~1 minut.
 
-## Poze
-img/portret.jpg = portretul lui Cătălin folosit pe site. img/portret-alt.jpg = varianta a doua.
-Înlocuiești orice poză păstrând numele fișierului.
+## Setări Cloudflare Pages
+- Framework preset: None
+- Build command: (gol)
+- Build output directory: `public`
 
-## Navigare
-Paginile sunt rute hash: #/copii, #/adulti, #/evenimente, #/corp, #/scoli, #/shop, #/despre, #/contact.
-
-## Shop
-Butoanele "Cumpără" nu au încă plată. Se leagă la Stripe Payment Links sau Gumroad (un link per produs).
+## Reguli de conținut
+- Fără m-dash în texte.
+- Testimoniale și cifre doar reale; placeholderele rămân marcate `[DE COMPLETAT]`.
