@@ -122,7 +122,7 @@ conf=[
  ('Date despre sănătate', P(
    'Dacă ne spui informații despre sănătatea ta sau a copilului (de exemplu o accidentare), le folosim doar ca să adaptăm exercițiile și siguranța în ședință. Le prelucrăm pe baza acordului tău explicit (art. 9 alin. (2) lit. a din GDPR) și nu le transmitem nimănui.')),
  ('Cui transmitem datele', P('Datele pot ajunge, strict cât e nevoie, la:')+U(
-   'furnizorul de găzduire al site-ului (Cloudflare);',
+   'Cloudflare, care găzduiește site-ul și ne trimite pe email mesajele din formulare;',
    'furnizorii noștri de email și de telefonie, prin care primim și trimitem mesaje;',
    'contabilul nostru, pentru facturi și evidența contabilă;',
    'autorități publice, doar când legea ne obligă.')

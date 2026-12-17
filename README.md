@@ -18,6 +18,12 @@ Worker conectat la acest repo (Workers Builds), configurat prin `wrangler.jsonc`
 - Deploy command: `npx wrangler deploy`
 - Servește folderul `public/`.
 
+## Formulare
+- Toate formularele trimit la `POST /api/form` (`worker/index.js`).
+- Worker-ul trimite emailul prin Cloudflare Email Service (binding `EMAIL`) către `TO_EMAIL`, de la `FROM_EMAIL` (vezi `vars` în `wrangler.jsonc`).
+- Cerințe în Cloudflare: domeniul justmove.ro onboardat la Email Sending și adresa destinatarului verificată.
+- Dacă trimiterea eșuează, formularul arată telefonul 0751 997 036.
+
 ## Reguli de conținut
 - Fără m-dash în texte.
 - Testimoniale și cifre doar reale; placeholderele rămân marcate `[DE COMPLETAT]`.

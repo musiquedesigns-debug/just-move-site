@@ -172,7 +172,7 @@ function formHTML(p){
  <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel"></label></div>
  ${ws?'':`<label>${esc(p.msgL||'Ce ai vrea să poți face mai bine? (opțional)')}<textarea name="mesaj"></textarea></label>`}
  <button class="btn btn-sun" type="submit">${esc(p.ctaLung)}</button>
- ${ws?'<p class="fine">Până se activează înscrierea online, trimite mesajul „MISCARE” la <a class="link" href="https://www.instagram.com/justmove.ro/">@justmove.ro</a> pe Instagram. Locul se confirmă după plata în avans.</p>':'<p class="fine">Revenim cu ziua și ora potrivite.</p>'}${note}</form>`;
+ ${ws?'<p class="fine">Locul se confirmă după plata în avans.</p>':'<p class="fine">Revenim cu ziua și ora potrivite.</p>'}${note}</form>`;
 }
 const hillsTo=(front)=>`<svg class="phills" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="${front}" d="M0 60 C 260 20 520 20 760 46 S 1220 70 1440 30 V90 H0Z"/></svg>`;
 function render(p){
@@ -201,7 +201,7 @@ function render(p){
  <section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:clamp(28px,3vw,38px);margin-bottom:18px">Alte programe</h2>
  <div class="others">${others.map(o=>`<a class="mini" href="#${o.id}"><img src="media/${o.img}.webp" alt="" loading="lazy"><span><b>${esc(o.titlu)}</b><span>${esc(o.tag)}${/\d/.test(o.pret)?' · '+esc(o.pret):''}</span></span></a>`).join('')}</div></div></section>`;
  const bar=$('#bar');bar.innerHTML=`<div><small>${esc(p.titlu)}</small><strong>${p.id==='eu-pot'?'Prima ședință gratuită':esc(p.barP||p.pret)}</strong></div><button class="btn btn-sun" type="button" data-go="p-form">${p.form==='interes'?'Anunță-mă':p.form==='proba'?'Rezervă gratuit':'Înscrie-te'}</button>`;
- $$('#page form[data-kind=proba]').forEach(syncBook);
+ $$('#page form[data-kind=proba]').forEach(syncBook);addHoneypot($('#page'));
  enhanceSelects($('#page'));
  noOrphans($('#page'));
 }
@@ -283,8 +283,28 @@ document.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){const el=document.getElementById(go.dataset.go);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>el.querySelector('input')?.focus({preventScroll:true}),600)}}
  if(e.target.closest('#menu a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 });
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');if(!m)return;m.hidden=false;
- m.innerHTML=f.dataset.kind==='oferta'?'Cererile online pornesc în curând. Până atunci, sună-l pe Cătălin la <a class="link" href="tel:+40751997036">0751 997 036</a> sau scrie la <a class="link" href="mailto:catalin187@yahoo.com">catalin187@yahoo.com</a>.':f.dataset.kind==='interes'?'Lista de așteptare pornește în curând. Până atunci, urmărește-ne pe Instagram la <a class="link" href="https://www.instagram.com/justmove.ro/">@justmove.ro</a>.':'Rezervările online pornesc în curând. Până atunci, sună sau scrie pe WhatsApp la <a class="link" href="tel:+40751997036">0751 997 036</a>.'});
+const TEL='<a class="link" href="tel:+40751997036">0751 997 036</a>';
+const OK_MSG={proba:z=>`Gata! Am primit rezervarea${z?` pentru ${z}`:''}. Cătălin te sună în curând să confirme.`,
+ rezervare:()=>'Gata, am primit cererea. Cătălin te sună în curând.',
+ workshop:()=>'Gata, am primit înscrierea. Cătălin te sună în curând pentru confirmare și avans.',
+ interes:()=>'Gata! Îți scriem când se deschide.',
+ oferta:()=>'Mulțumim! Am primit cererea și revenim în curând cu o propunere.'};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');if(!m)return;
+ const kind=f.dataset.kind,btn=f.querySelector('button[type=submit]');if(btn&&btn.disabled)return;
+ const fields=[];let slot=[];
+ f.querySelectorAll('.seg[data-name]').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');const l=(s.closest('.pick')?.querySelector('span')?.textContent||s.dataset.name).trim();if(b){fields.push([l,b.textContent.trim()]);slot.push(b.dataset.v)}});
+ f.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{if(el.name==='website')return;const l=(el.closest('label')?.childNodes[0]?.textContent||el.name).trim();fields.push([l,el.value.trim()])});
+ const onPage=!!f.closest('#page');const program=onPage?($('#page h1')?.childNodes[0]?.textContent||'').trim():(kind==='oferta'?'Pentru companii':kind==='proba'?'EU POT':'');
+ const hp=f.querySelector('[name=website]')?.value||'';
+ m.hidden=false;m.textContent='Se trimite…';if(btn)btn.disabled=true;
+ try{const r=await fetch('/api/form',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,program,fields,hp})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+  m.textContent=(OK_MSG[kind]||OK_MSG.rezervare)(slot.join(', ').toLowerCase());f.querySelectorAll('input:not([type=hidden]),textarea').forEach(el=>{if(el.name!=='website')el.value=''});
+ }catch(err){m.innerHTML=`Nu am putut trimite cererea acum. Sună sau scrie pe WhatsApp la ${TEL} și te programăm imediat.`}
+ finally{if(btn)btn.disabled=false}
+});
+function addHoneypot(root){(root||document).querySelectorAll('form[data-kind]').forEach(f=>{if(f.querySelector('[name=website]'))return;const i=document.createElement('input');i.name='website';i.tabIndex=-1;i.autocomplete='off';i.setAttribute('aria-hidden','true');i.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';f.appendChild(i)})}
+addHoneypot();
 $$('form[data-kind=proba]').forEach(syncBook);
 const visCards=()=>$$('#cards .card:not([hidden])');
 function buildDots(){const v=visCards(),d=$('#dots');d.hidden=v.length<2;d.innerHTML=v.map((c,i)=>`<button type="button" aria-label="Programul ${i+1} din ${v.length}" aria-current="${i===0}"></button>`).join('')}

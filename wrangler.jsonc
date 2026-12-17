@@ -1,6 +1,19 @@
 {
-  // Site static JustMove: Cloudflare servește folderul public/
+  // Site JustMove: Cloudflare servește folderul public/, iar worker/index.js trimite formularele pe email
   "name": "just-move-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Service: poate trimite doar către adresa lui Cătălin
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "catalin187@yahoo.com" }
+  ],
+  "vars": {
+    "TO_EMAIL": "catalin187@yahoo.com",
+    "FROM_EMAIL": "rezervari@justmove.ro"
+  }
 }
