@@ -1,0 +1,6 @@
+{
+  // Site static JustMove: Cloudflare servește folderul public/
+  "name": "just-move-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

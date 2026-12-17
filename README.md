@@ -3,18 +3,19 @@
 Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
 
 ## Cum e organizat
-- `public/` e ce se vede online (Cloudflare Pages servește acest folder): `index.html`, `media/`, `fonts/`.
+- `public/` e ce se vede online (Cloudflare servește acest folder): `index.html`, `media/`, `fonts/`.
 - `src/` e sursa: `template.html` (HTML + CSS) și `app.js` (date + logică).
 
 ## Cum faci o modificare
 1. Editezi `src/template.html` sau `src/app.js`.
 2. Rulezi `cd src && python3 build.py` (rescrie `public/index.html`).
-3. Commit + push pe `main`. Cloudflare Pages publică automat în ~1 minut.
+3. Commit + push pe `main`. Cloudflare publică automat în ~1 minut.
 
-## Setări Cloudflare Pages
-- Framework preset: None
+## Publicare pe Cloudflare
+Worker conectat la acest repo (Workers Builds), configurat prin `wrangler.jsonc`:
 - Build command: (gol)
-- Build output directory: `public`
+- Deploy command: `npx wrangler deploy`
+- Servește folderul `public/`.
 
 ## Reguli de conținut
 - Fără m-dash în texte.
