@@ -5,6 +5,7 @@ Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
 ## Cum e organizat
 - `public/` e ce se vede online (Cloudflare servește acest folder): `index.html`, `media/`, `fonts/`.
 - `src/` e sursa: `template.html` (HTML + CSS) și `app.js` (date + logică).
+- `src/legal/build_legal.py` generează `public/termeni.html` și `public/confidentialitate.html`.
 
 ## Cum faci o modificare
 1. Editezi `src/template.html` sau `src/app.js`.

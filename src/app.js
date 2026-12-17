@@ -47,34 +47,34 @@ const PROGRAME=[
   faq:[['Trebuie să am experiență?','Nu. Pornim de la nivelul tău și de la ce vrei să poți face mai bine.']]},
  {id:'workshopuri',lk:'#A8482A',tx:'#fff',ov:'rgba(184,73,42,.95)',grup:'adulti',c:'var(--mandarina)',t:'var(--t-mand)',img:'workshop',icon:'workshop',tag:'Orice, Oricând · workshop',badge:'În curând',titlu:'Workshopuri',sub:'2 ore de mișcare',barP:'250 lei / persoană',
   d:'Două ore în care corpul tău îți spune lucruri pe care nu le știai.',ct:'Workshopuri',
-  facts:[['ceas','2 ore'],['grup','Maximum 10 oameni'],['calendar','Data și tema: în curând']],pret:'250 lei',per:'de persoană',
+  facts:[['ceas','2 ore'],['grup','Maximum 10 oameni'],['calendar','Următorul: Coloana ta în 3D, în ianuarie']],pret:'250 lei',per:'de persoană',
   cta:'Anunță-mă la următorul workshop',ctaLung:'Anunță-mă la următorul workshop',form:'interes',
   intro:'Două ore în care corpul tău îți spune lucruri pe care nu le știai. Ritm, coordonare, echilibru, propriocepție, luptă prin joacă. Nu vii să copiezi o mișcare. Vii să o descoperi. Maximum 10 oameni, ca să am timp pentru fiecare.',
   inc:['Atelier practic de 2 ore','Maximum 10 oameni','Locul se rezervă cu avans','250 lei / persoană'],
   lucram:[['ritm','Ritm','Mișcare pe tempo, cu accente și pauze.'],['coordonare','Coordonare','Tipare care pun creierul la treabă.'],['echilibru','Echilibru','Și propriocepție: să-ți simți corpul în spațiu.'],['reactie','Luptă prin joacă','Reacții rapide, fără să pierzi controlul.']],
   pentru:'Adulți curioși, antrenori și atleți.',events:true,
-  pasi:[['Afli data și tema','Următorul workshop va fi anunțat în curând.'],['Rezervi cu avans','Locurile sunt maximum 10.'],['Vii să descoperi','Două ore de mișcare.']],
-  faq:[['Cum îmi rezerv locul?','Locul se rezervă cu avans. Sunt maximum 10 locuri la fiecare workshop.']]},
- {id:'mobilitate-online',lk:'#2C6E8F',tx:'#15232E',ov:'rgba(44,110,143,.95)',grup:'online',c:'var(--cer)',t:'var(--t-cer)',img:'online',icon:'online',tag:'Orice, Oricând · online',badge:'În curând',titlu:'Reboot 15',sub:'online',barP:'Preț anunțat în curând',
+  pasi:[['Afli data exactă','Următorul workshop, „Coloana ta în 3D”, are loc în ianuarie.'],['Rezervi cu avans','Locurile sunt maximum 10.'],['Vii să descoperi','Două ore de mișcare.']],
+  faq:[['Care e următorul workshop?','„Coloana ta în 3D”, în ianuarie. Data exactă o anunțăm în curând.'],['Cum îmi rezerv locul?','Locul se rezervă cu avans. Sunt maximum 10 locuri la fiecare workshop.']]},
+ {id:'mobilitate-online',lk:'#2C6E8F',tx:'#15232E',ov:'rgba(44,110,143,.95)',grup:'online',c:'var(--cer)',t:'var(--t-cer)',img:'online',icon:'online',tag:'Orice, Oricând · online',badge:'În curând',titlu:'Reboot 15',sub:'online',barP:'200 lei',
   d:'Un program de mișcare de 15 minute, pe care îl faci de oriunde.',ct:'Reboot 15',
-  facts:[['play','15 minute de mișcare'],['acasa','De oriunde'],['check','Prețul, anunțat în curând']],pret:'În curând',per:'prețul va fi anunțat',
+  facts:[['play','4 clipuri, câte unul pe săptămână'],['acasa','De oriunde'],['check','Plus un PDF de progres']],pret:'200 lei',per:'programul complet',
   cta:'Anunță-mă când e disponibil',ctaLung:'Anunță-mă când e disponibil',form:'interes',
-  intro:'Reboot 15 este programul online JustMove: un program de mișcare de 15 minute, pe care îl faci de oriunde. Prețul va fi anunțat în curând.',
-  inc:['Un program de mișcare de 15 minute','Îl faci de oriunde','Construit pe metoda NeuroFlow','Prețul: anunțat în curând'],
-  lucramT:'Cum e construit',lucram:[['ceas','15 minute','Un program scurt, de făcut oricând.'],['acasa','De oriunde','Acolo unde ești.']],
+  intro:'Reboot 15 este programul online JustMove: un program de mișcare de 15 minute, pe care îl faci de oriunde. Primești 4 clipuri, câte unul pe săptămână, și un PDF în care îți urmărești progresul. Lansarea o anunțăm în curând.',
+  inc:['4 clipuri de mișcare, câte unul pe săptămână','Un PDF de progres','Îl faci de oriunde, pe metoda NeuroFlow','200 lei, programul complet'],
+  lucramT:'Cum e construit',lucram:[['ceas','15 minute','Un program scurt, de făcut oricând.'],['acasa','De oriunde','Acolo unde ești.'],['play','Un clip pe săptămână','4 săptămâni, pas cu pas.'],['check','PDF de progres','Vezi cum avansezi.']],
   pentru:'Adulți care vor să se miște, oriunde ar fi.',
-  pasi:[['Te înscrii pe listă','Îți scriem când e gata.'],['Afli prețul și accesul','Le anunțăm în curând.'],['Te miști 15 minute','De oriunde.']],
-  faq:[['Când e disponibil?','Prețul și lansarea vor fi anunțate în curând.']]},
- {id:'nutritie-fara-dieta',lk:'#2C6E8F',tx:'#15232E',ov:'rgba(44,110,143,.95)',grup:'nutritie',c:'var(--cer)',t:'var(--t-cer)',img:'nutritie',icon:'nutritie',tag:'Nutriție · adulți și școli',titlu:'Nutriție fără dietă',sub:'by JustMove',barP:'Consultanță 1 la 1',
+  pasi:[['Te înscrii pe listă','Îți scriem când se lansează.'],['Primești un clip pe săptămână','4 săptămâni, de oriunde.'],['Îți urmărești progresul','În PDF-ul de progres.']],
+  faq:[['Când e disponibil?','Lansarea o anunțăm în curând. Înscrie-te pe listă și îți scriem.'],['Cât costă?','200 lei pentru tot programul: 4 clipuri și PDF-ul de progres.']]},
+ {id:'nutritie-fara-dieta',lk:'#2C6E8F',tx:'#15232E',ov:'rgba(44,110,143,.95)',grup:'nutritie',c:'var(--cer)',t:'var(--t-cer)',img:'nutritie',icon:'nutritie',tag:'Nutriție · adulți și școli',titlu:'Nutriție fără dietă',sub:'by JustMove',barP:'Consultanță gratuită',
   d:'Nu schimbi farfuria. Schimbi motivul pentru care mănânci.',ct:'Nutriție fără dietă',
-  facts:[['adult','Cu Cătălin Croitoru, nutriționist'],['check','Fără alimente interzise'],['copii','Și clase de nutriție la școală']],pret:'[DE COMPLETAT]',per:'consultanță 1 la 1',
+  facts:[['adult','Cu Cătălin Croitoru, nutriționist'],['check','Fără alimente interzise'],['copii','Și clase de nutriție la școală']],pret:'Gratuit',per:'consultanță 1 la 1 · 20 de minute',
   cta:'Programează o consultanță',ctaLung:'Programează o consultanță',form:'rezervare',formT:'Programează o consultanță',msgL:'Ce ai vrea să schimbi? Sau: școala pentru care cereți o ofertă. (opțional)',
   intro:'Felul în care mănânci spune multe despre tine. Nu există alimente interzise. Există motivele pentru care mănânci, iar de cele mai multe ori nu le observi: foamea, obiceiul, oboseala, emoția. Dieta luptă cu efectul. Noi lucrăm cu cauza. Când înțelegi de ce mănânci, slăbești mai ușor și ai energie, fără să te lupți cu tine.',
-  inc:['Consultanță 1 la 1: „Modul în care mănânci spune foarte multe despre tine”','Tarif consultanță: [DE COMPLETAT]','Clasă de nutriție la școala copilului tău','Pentru școli: preț pe bază de cerere de ofertă'],
+  inc:['Consultanță 1 la 1: „Modul în care mănânci spune foarte multe despre tine”','Consultanța e gratuită și durează 20 de minute','Clasă de nutriție la școala copilului tău','Pentru școli: preț pe bază de cerere de ofertă'],
   lucramT:'Cum lucrăm',lucram:[['atentie','Vezi motivele','Foamea, obiceiul, oboseala, emoția.'],['check','Fără interzise','Nu există alimente interzise.'],['stea','Lucrăm cu cauza','Dieta luptă cu efectul. Noi lucrăm cu cauza.'],['mobilitate','Energie','Slăbești mai ușor, fără să te lupți cu tine.']],
   pentru:'Adulți care vor să înțeleagă de ce mănâncă așa cum mănâncă, și școli care vor o clasă de nutriție pentru copii.',
   pasi:[['Programezi o consultanță','Sau cereți o ofertă pentru școală.'],['Vedem motivele','Ce te face să mănânci așa cum mănânci.'],['Lucrăm cu cauza','Nu cu efectul.']],
-  faq:[['Trebuie să țin dietă?','Nu. Nu există alimente interzise. Lucrăm cu motivele pentru care mănânci.'],['Cât costă consultanța?','[DE COMPLETAT]'],['Cum ajunge clasa de nutriție la școala copilului meu?','Cereți o ofertă. Vin la școală și țin o clasă de nutriție pentru copii, iar prețul se stabilește pe bază de cerere de ofertă.']]}
+  faq:[['Trebuie să țin dietă?','Nu. Nu există alimente interzise. Lucrăm cu motivele pentru care mănânci.'],['Cât costă consultanța?','Consultanța 1 la 1 este gratuită și durează 20 de minute.'],['Cum ajunge clasa de nutriție la școala copilului meu?','Cereți o ofertă. Vin la școală și țin o clasă de nutriție pentru copii, iar prețul se stabilește pe bază de cerere de ofertă.']]}
 ];
 const WORKSHOPURI=[];
 const GRUPE_EUPOT={zile:['Marți','Joi'],ore:[['16:30','16:30–18:00'],['18:00','18:00–19:30']]};
@@ -126,7 +126,7 @@ $('#cards').innerHTML=PROGRAME.map(p=>`<a class="card" href="#${p.id}" data-grup
 $('#chips').innerHTML=FILTRE.map(([k,v],i)=>`<button class="chip" data-f="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
 $('#sk6').innerHTML=SKILLS.map(([i,b,s],k)=>`<div><span class="tl" style="--tc:${TINTS[k%4]}">${ic(i)}</span><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('#formate').innerHTML=FORMATE.map(([i,m,n,d])=>`<div class="fmt"><span class="tl">${ic(i)}</span><span class="meta">${esc(m)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><span class="pr">Ofertă pe echipă</span></div>`).join('');
-const SOON=btn=>`<div class="event soon"><div class="date"><b>În curând</b></div><div><h3>Următorul workshop</h3><div class="meta"><span>${ic('calendar')}Data și tema vor fi anunțate în curând</span><span>${ic('pret')}250 lei / persoană</span><span>${ic('grup')}max. 10 oameni</span></div></div>${btn}</div>`;
+const SOON=btn=>`<div class="event soon"><div class="date"><b>În curând</b></div><div><h3>Coloana ta în 3D</h3><div class="meta"><span>${ic('calendar')}În ianuarie, data exactă vine în curând</span><span>${ic('pret')}250 lei / persoană</span><span>${ic('grup')}max. 10 oameni</span></div></div>${btn}</div>`;
 $('#events').innerHTML=WORKSHOPURI.length?WORKSHOPURI.map(w=>eventHTML(w,`<a class="btn btn-sun" href="#workshopuri">Detalii și înscriere</a>`)).join(''):SOON(`<a class="btn btn-sun" href="#workshopuri">Anunță-mă</a>`);
 $('#faq').innerHTML=FAQ.map(([q,a])=>`<details class="reveal"><summary>${esc(q)}</summary><p>${t(a)}</p></details>`).join('');
 
@@ -284,7 +284,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#menu a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');if(!m)return;m.hidden=false;
- m.innerHTML=f.dataset.kind==='oferta'?'Previzualizare: cererea de ofertă se trimite după lansare <span class="todo">[DE COMPLETAT] serviciu formulare</span>.':f.dataset.kind==='interes'?'Previzualizare: lista de așteptare se conectează la lansare <span class="todo">[DE COMPLETAT]</span>.':'Previzualizare: cererea se trimite după lansare <span class="todo">[DE COMPLETAT] serviciu formulare</span>. Până atunci, scrie-ne pe Instagram la @justmove.ro.'});
+ m.innerHTML=f.dataset.kind==='oferta'?'Cererile online pornesc în curând. Până atunci, sună-l pe Cătălin la <a class="link" href="tel:+40751997036">0751 997 036</a> sau scrie la <a class="link" href="mailto:catalin187@yahoo.com">catalin187@yahoo.com</a>.':f.dataset.kind==='interes'?'Lista de așteptare pornește în curând. Până atunci, urmărește-ne pe Instagram la <a class="link" href="https://www.instagram.com/justmove.ro/">@justmove.ro</a>.':'Rezervările online pornesc în curând. Până atunci, sună sau scrie pe WhatsApp la <a class="link" href="tel:+40751997036">0751 997 036</a>.'});
 $$('form[data-kind=proba]').forEach(syncBook);
 const visCards=()=>$$('#cards .card:not([hidden])');
 function buildDots(){const v=visCards(),d=$('#dots');d.hidden=v.length<2;d.innerHTML=v.map((c,i)=>`<button type="button" aria-label="Programul ${i+1} din ${v.length}" aria-current="${i===0}"></button>`).join('')}
