@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 Week Challenge</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E1F2E4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Challenge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-display:swap;src:url(fonts/jakarta-500.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(fonts/jakarta-600.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(fonts/jakarta-700.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(fonts/jakarta-800.woff2) format("woff2")}
+/* Brand DNA JustMove (ca pe justmove.ro, mereu luminos): nisip și hârtie ca bază, text noapte, muștar doar pe acțiuni și selecții.
+   Bricolage Grotesque pentru titluri, Plus Jakarta Sans pentru text. Dealul ca semnătură, poze de studio în pătrate rotunjite. */
+:root{color-scheme:light;
+--soare:#F2B33D;--soare-d:#E0A027;--mandarina:#E8693F;--iarba:#4FAE63;--brad:#17483A;--cer:#8CCBE8;
+--t-soare:#FCEFD2;--t-mand:#FBE3D9;--t-iarba:#E1F2E4;--t-cer:#E2F2FA;
+--nisip:#FBF6EE;--hartie:#FFFFFF;--noapte:#15232E;--ceata:#58636E;--linie:#EAE1D3;--crem:#F3EFE6;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nisip);color:var(--noapte);font:500 17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-family:var(--d);margin:0;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:640px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px/1.2 var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--soare));flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:12px 24px;border-radius:12px;border:0;background:var(--soare);color:var(--noapte);font:700 17px/1.2 var(--b);transition:background .15s,transform .15s}
+.btn:hover{background:var(--soare-d)}.btn:active{transform:translateY(1px)}
+.lnk{border:0;background:none;padding:6px 0;font:700 15px var(--b);color:var(--noapte);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;min-height:40px}
+:focus-visible{outline:3px solid var(--mandarina);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--t-iarba);padding:16px 0 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wm{font:800 22px/1 var(--d);letter-spacing:-.03em}
+.wm b{color:var(--mandarina);font-weight:800}
+.streak{display:flex;align-items:center;gap:6px;background:var(--hartie);border:1px solid var(--linie);border-radius:999px;padding:3px 14px 3px 3px}
+.streak img{width:34px;height:34px;border-radius:50%;background:var(--t-mand);padding:4px}
+.streak b{font:800 20px/1 var(--d)}
+.streak small{font:600 13px/1.15 var(--b);color:var(--ceata)}
+.hday{margin-top:18px}
+.hday h1{font-size:clamp(44px,13vw,60px);font-weight:800;line-height:.95;letter-spacing:-.035em;margin-top:10px}
+.hday h1 span{font-size:.42em;font-weight:700;color:var(--ceata);letter-spacing:-.01em;margin-left:6px}
+.sub{margin-top:8px;min-height:0}
+.back{border:0;background:var(--noapte);color:var(--nisip);border-radius:999px;padding:6px 16px;font:700 14px var(--b);min-height:36px}
+.prog{display:grid;gap:8px;margin-top:16px}
+.pl{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pl b{font:800 20px/1 var(--d);letter-spacing:-.02em}
+.pl span{color:var(--ceata);font:600 14px var(--b)}
+.pb{height:12px;border-radius:999px;background:var(--hartie);border:1px solid var(--linie);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--soare);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1),background .3s}
+.hero.full .pb i{background:var(--iarba)}
+.hero.pop .pl b{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.12)}}
+.trail{margin-top:20px}
+.trail .lg{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.trail .lg b{font:700 16px var(--d);letter-spacing:-.01em}
+.trail .lg span{font:600 13px var(--b);color:var(--ceata)}
+.days14{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px;align-items:center}
+.st{position:relative;justify-self:center;align-self:center;width:100%;max-width:42px;height:auto;aspect-ratio:1;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:conic-gradient(var(--soare-d) calc(var(--p,0) * 1%),rgba(21,35,46,.13) 0);transition:transform .15s}
+.st::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--hartie);transition:background .3s}
+.st b{position:relative;font:700 14px/1 var(--b);font-variant-numeric:tabular-nums;color:var(--ceata)}
+.st:active{transform:scale(.92)}
+.st.done{background:var(--iarba)}.st.done::before{background:var(--iarba)}.st.done b{color:#fff}
+.st.now b{color:var(--noapte);font-weight:800}
+.st.sel{transform:scale(1.14);box-shadow:0 8px 16px -8px rgba(21,35,46,.45)}
+.st.sel::before{background:var(--t-soare)}
+.st.sel b{color:var(--noapte);font-weight:800}
+.st.done.sel::before{background:var(--iarba)}
+.st.done.sel b{color:#fff}
+.edge{display:block;width:100%;height:44px;margin-top:18px}
+.edge path{fill:var(--nisip)}
+</style>
+<header class="hero" id="hero">
+  <div class="w">
+    <div class="topbar">
+      <div class="wm">2 Week <b>Challenge</b></div>
+      <div class="streak" title="Zile complete la rând"><img src="img/flacara.webp" alt="" width="34" height="34"><b id="streak">0</b><small id="streakL">zile la rând</small></div>
+    </div>
+    <div class="hday">
+      <p class="eyebrow" style="--c:var(--iarba)"><i></i><span id="eb">Azi</span></p>
+      <h1 id="dTitle">Ziua 1<span>din 14</span></h1>
+      <div class="sub" id="dSub"></div>
+    </div>
+    <div class="prog" aria-live="polite"><div class="pl"><b id="cnt">0 din 9</b><span id="cntL">bife azi</span></div><div class="pb"><i id="pbar"></i></div></div>
+    <div class="trail"><div class="lg"><b>Drumul de 14 zile</b><span>Atinge o zi ca s-o deschizi</span></div><div class="days14" id="stones" role="group" aria-label="Cele 14 zile"></div></div>
+  </div>
+  <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 260 20 520 20 760 46 S 1220 70 1440 30 V90 H0Z"/></svg>
+</header>
+
+<style>
+main.w{padding-top:6px;padding-bottom:8px;transition:opacity .2s}
+main.wait{opacity:.5;pointer-events:none}
+#now[hidden]{display:none}
+#now{background:var(--hartie);border:1px solid var(--linie);border-radius:22px;padding:18px;margin-bottom:30px;box-shadow:0 24px 48px -36px rgba(21,35,46,.45)}
+#now.swap .nrow{animation:in .35s cubic-bezier(.2,.8,.2,1)}
+.nrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 16px}
+.nimg{width:112px;height:112px;object-fit:cover;object-position:center 70%;border-radius:16px;background:var(--t-soare)}
+.nimg.ic{object-fit:contain;padding:14px;background:var(--t-iarba)}
+#now h2{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+#now .nh{color:var(--ceata);font-size:15.5px;margin-top:6px}
+.nbtns{display:grid;gap:4px}
+.nbtns .lnk{justify-self:center;color:var(--ceata)}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.sect h2{font-size:26px;font-weight:700;line-height:1.1}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--hartie);border:1px solid var(--linie);border-radius:14px;padding:4px;gap:4px;margin:0 0 16px}
+.seg .tab{border:0;background:transparent;border-radius:10px;padding:8px 4px;display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;transition:background .2s}
+.seg .tab b{font:700 16px/1.2 var(--b)}
+.seg .tab span{font:700 13px/1.2 var(--b);color:var(--ceata)}
+.seg .tab[aria-selected=true]{background:var(--soare)}
+.seg .tab[aria-selected=true] span{color:var(--noapte)}
+.seg .tab.ok span{color:var(--iarba)}
+.seg .tab.ok[aria-selected=true] span{color:var(--noapte)}
+.ph{display:none}.ph.on{display:block;animation:in .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{position:relative;border:1px solid var(--linie);border-radius:20px;background:var(--hartie);transition:background .25s,border-color .25s}
+.tile.on{background:var(--t-iarba);border-color:var(--iarba)}
+.tb{display:grid;justify-items:center;align-content:start;gap:3px;width:100%;border:0;background:none;padding:10px 10px 16px;text-align:center;border-radius:20px;transition:transform .12s}
+.c3 .tb{padding:8px 8px 14px}
+.tb:active{transform:scale(.97)}
+.pw{position:relative;display:block;width:100%;margin-bottom:10px}
+.pic{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 70%;border-radius:14px;background:var(--t-soare)}
+.tile.bump .pic{animation:bump .5s ease}
+@keyframes bump{35%{transform:scale(1.04)}}
+.tb b{font:700 17px/1.15 var(--d);letter-spacing:-.015em}
+.c3 .tb b{font-size:16px}
+.tb small{font:500 13.5px/1.3 var(--b);color:var(--ceata);text-wrap:balance}
+.ck{position:absolute;bottom:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(21,35,46,.18)}
+.ck img{width:36px;height:36px;max-width:none;margin:-5px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tile.on .ck{border-color:transparent;background:transparent;box-shadow:none}
+.tile.on .ck img{opacity:1;transform:none}
+.inf{position:absolute;top:16px;left:16px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--noapte);font:800 15px/1 var(--d);box-shadow:0 2px 8px rgba(21,35,46,.18);display:grid;place-items:center}
+.c3 .inf{top:13px;left:13px;width:28px;height:28px}
+.inf::before{content:"";position:absolute;inset:-8px}
+.blk{margin:30px 0 0}
+.blk h3{font-size:26px;font-weight:700;line-height:1.1;margin:10px 0 6px}
+.blk .lead{color:var(--ceata);font-size:15.5px;margin-bottom:14px}
+.card{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;padding:22px 18px}
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meal{border:1px solid var(--linie);background:var(--hartie);border-radius:20px;padding:16px;min-height:132px;text-align:start;display:grid;align-content:space-between;gap:10px;transition:border-color .2s}
+.meal .mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.meal b{font:700 20px/1.1 var(--d);letter-spacing:-.015em}
+.meal .tm{font:700 13px var(--b);color:var(--ceata)}
+.meal.has{border-color:var(--soare);background:var(--t-soare)}
+.mi{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.mi img{width:42px;height:42px}
+.mi i{font-style:normal;font:800 14px var(--b);margin-left:4px}
+.mn{font:600 13px/1.3 var(--b);color:var(--ceata)}
+.ask{display:inline-flex;align-items:center;gap:8px;font:700 14.5px var(--b);color:var(--noapte)}
+.plus{width:32px;height:32px;flex:none;border-radius:10px;background:var(--soare);display:grid;place-items:center;font:800 20px/1 var(--b)}
+.scl{margin:0 0 18px}
+.scl b{display:block;font:700 17px var(--d);letter-spacing:-.01em;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--nisip);border:1px solid var(--linie);border-radius:12px;padding:4px;gap:4px}
+.opts button{min-height:44px;border-radius:9px;border:0;background:transparent;font:700 16px var(--b);font-variant-numeric:tabular-nums;transition:background .2s}
+.opts button[aria-pressed=true]{background:var(--soare)}
+label.l{display:block;font:700 13px var(--b);margin:4px 0 8px;color:var(--noapte)}
+textarea,input.tx{width:100%;border-radius:12px;border:1px solid var(--linie);background:var(--hartie);color:var(--noapte);font:500 16px/1.5 var(--b);padding:12px 14px}
+textarea{min-height:96px;resize:vertical;background:var(--nisip)}
+input.tx{min-height:50px}
+.save{font:600 13px var(--b);color:var(--ceata);margin:16px 0 0;min-height:20px;text-align:center}
+</style>
+<main class="w wait" id="main">
+  <section id="now" aria-live="polite">
+    <p class="eyebrow"><i></i><span id="nowEb">Pasul următor</span></p>
+    <div class="nrow">
+      <img class="nimg" id="nowImg" src="img/p-dans.webp" alt="" width="112" height="112">
+      <div><h2 id="nowT">Se încarcă…</h2><p class="nh" id="nowH"></p></div>
+    </div>
+    <div class="nbtns"><button class="btn" id="nowGo">Gata ✓</button><button class="lnk" id="nowAlt">Cum se face</button></div>
+  </section>
+
+  <div class="sect"><h2 id="allT">Toată ziua</h2></div>
+  <nav class="seg" id="tabs" role="tablist" aria-label="Momentul zilei"></nav>
+  <div id="phases"></div>
+  <p class="save" id="save" aria-live="polite">Se încarcă datele…</p>
+
+<style>
+.jr{margin:44px 0 0}
+.jr h2{font-size:32px;font-weight:700;line-height:1.05;margin:10px 0 18px}
+.jc{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;padding:6px 18px;margin-bottom:14px}
+.jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 10px}
+.jh b{font:700 18px var(--d);letter-spacing:-.01em}
+.jh span{font:600 13px var(--b);color:var(--ceata)}
+.erow{display:grid;grid-template-columns:40px minmax(0,1fr) 76px 22px;align-items:center;gap:10px;padding:8px 0}
+.erow img{width:40px;height:40px}
+.erow b{font:700 15px/1.2 var(--b)}
+.etrack{height:8px;border-radius:999px;background:var(--nisip);overflow:hidden}
+.etrack i{display:block;height:100%;border-radius:999px;background:var(--soare);transition:width .5s}
+.erow span{font:700 15px var(--b);text-align:right;font-variant-numeric:tabular-nums;color:var(--ceata)}
+.jempty{font-size:15px;color:var(--ceata);padding:4px 0 16px}
+.jc .pad{height:8px}
+.drow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--linie);background:none;padding:12px 0;text-align:start}
+.drow:first-of-type{border-top:0}
+.dm{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--soare-d) calc(var(--p,0) * 1%),rgba(21,35,46,.13) 0)}
+.dm::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--hartie)}
+.dm b{position:relative;font:700 14px/1 var(--b);color:var(--ceata)}
+.dm.done{background:var(--iarba)}.dm.done::before{background:var(--iarba)}.dm.done b{color:#fff}
+.dt b{display:block;font:700 16px/1.2 var(--d);letter-spacing:-.01em}
+.dt small{display:block;font:600 13px/1.3 var(--b);color:var(--ceata);margin-top:2px}
+.dr{display:flex;align-items:center;gap:8px}
+.dr .ems{display:flex}
+.dr .ems img{width:30px;height:30px;margin-left:-6px}
+.dr .ems img:first-child{margin-left:0}
+.dr .sc{font:700 13px var(--b);color:var(--ceata);font-variant-numeric:tabular-nums}
+.dr .sc.ok{color:var(--iarba)}
+.srow{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--linie);font-size:15.5px}
+.srow:first-of-type{border-top:0}
+.srow>span{color:var(--ceata);font-weight:600}
+.srow>b{font:700 15.5px var(--b);text-align:right}
+.srow.tap b::after{content:"›";margin-left:8px;color:var(--ceata);font-weight:500}
+button.srow{width:100%;border-left:0;border-right:0;border-bottom:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.srow.rst>span{color:var(--noapte)}
+.srow.rst>b{color:var(--mandarina)}
+.cele .box.rbox{padding:30px 22px 14px;text-align:left}
+.cele .box.rbox h2{font-size:30px}
+.cele .box.rbox p{margin:10px 0 22px;text-wrap:pretty}
+.cele .box.rbox .lnk{display:block;margin:6px auto 0;color:var(--ceata)}
+.btn.warn{background:var(--mandarina);color:#fff}.btn.warn:hover{background:#D65A31}
+.srow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+</style>
+  <section class="jr" aria-labelledby="eh" style="--c:var(--mandarina)">
+    <p class="eyebrow"><i></i>Jurnal</p>
+    <h2 id="eh">Cum a mers până acum</h2>
+    <div class="jc">
+      <div class="jh"><b>Emoții după masă</b><span id="emoN"></span></div>
+      <div id="topem"></div>
+      <div class="pad"></div>
+    </div>
+    <div class="jc">
+      <div class="jh"><b>Zilele tale</b><span>Atinge ca s-o deschizi</span></div>
+      <div id="log"></div>
+    </div>
+    <div class="jc" aria-label="Setări">
+      <div class="jh"><b>Setări</b></div>
+      <label class="srow tap"><span>Prima zi</span><b id="startL">18 dec 2026</b><input type="date" id="start" aria-label="Prima zi a challenge-ului"></label>
+      <div class="srow"><span>Salvare</span><b id="where">Contul tău Claude</b></div>
+      <div class="srow"><span>Remindere</span><b>08:41 · 14:42 · 21:45</b></div>
+      <button class="srow rst" id="reset" type="button"><span>Ia-o de la capăt</span><b>Resetează</b></button>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{position:relative;background:var(--brad);color:var(--crem);margin-top:40px;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+footer svg{display:block;width:100%;height:48px;transform:translateY(-1px)}
+footer svg path{fill:var(--nisip)}
+footer p{font:500 15px/1.5 var(--b);opacity:.85;margin-top:14px}
+footer .wm{color:var(--crem)}footer .wm b{color:var(--soare)}
+</style>
+<footer>
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V30 C 1220 70 1000 46 760 46 S 260 20 0 60Z"/></svg>
+  <div class="w"><div class="wm">2 Week <b>Challenge</b></div><p>Ascultă-ți corpul. Dacă apar crampe sau diaree, redu dozele.</p></div>
+</footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;display:grid;align-items:end}
+.sheet[hidden],.cele[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(21,35,46,.5);animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.pane{position:relative;width:100%;max-width:640px;margin:0 auto;background:var(--nisip);border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;padding:10px 20px 0;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(50%)}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--linie);margin:0 auto 14px}
+.pane h3{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
+.pane .lead{color:var(--ceata);font-size:15.5px;margin-bottom:14px}
+.pane h4{font:700 18px var(--d);letter-spacing:-.01em;margin:22px 0 10px}
+.pane h4:first-of-type{margin-top:6px}
+.emos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.emo{position:relative;border:1px solid var(--linie);background:var(--hartie);border-radius:16px;padding:10px 4px 12px;display:grid;justify-items:center;gap:4px;min-height:112px;transition:background .2s,border-color .2s,transform .12s}
+.emo:active{transform:scale(.96)}
+.emo img{width:60px;height:60px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.emo span{font:700 13.5px/1.2 var(--b);text-align:center}
+.emo[aria-pressed=true]{background:var(--t-soare);border-color:var(--soare)}
+.emo[aria-pressed=true] img{transform:scale(1.08)}
+.emo .ec{position:absolute;top:6px;right:6px;width:26px;height:26px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.emo[aria-pressed=true] .ec{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--linie);background:var(--hartie);font:700 14.5px var(--b);transition:background .2s}
+.chip[aria-pressed=true]{background:var(--soare);border-color:var(--soare)}
+.pane .tx{margin-top:4px}
+.pane .foot{position:sticky;bottom:0;background:var(--nisip);padding:14px 0 calc(16px + env(safe-area-inset-bottom));margin-top:8px;display:grid;gap:4px}
+.pane .foot .lnk{justify-self:center;color:var(--ceata)}
+.ihero{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 65%;border-radius:18px;margin-bottom:16px}
+.facts{margin:6px 0 0;padding:0;list-style:none;background:var(--hartie);border:1px solid var(--linie);border-radius:16px}
+.facts li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--linie);font-size:16px;line-height:1.45}
+.facts li:first-child{border-top:0}
+.facts li b{font:700 13px/1.6 var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--ceata)}
+.facts li.warn{background:var(--t-mand)}
+.facts li.warn:last-child{border-radius:0 0 15px 15px}
+.cele{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:rgba(21,35,46,.55);animation:fade .2s ease}
+.cele .box{position:relative;background:var(--hartie);border-radius:24px;padding:0 22px 22px;text-align:center;width:min(360px,100%);overflow:hidden;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.cele .top{position:relative;margin:0 -22px 18px;padding:26px 0 0;background:var(--t-iarba)}
+.cele .top::before{content:"";position:absolute;left:50%;top:22px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:rgba(255,255,255,.7);animation:disc .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes disc{from{transform:scale(.3)}}
+.cele .top img{position:relative;width:170px;height:170px;margin:0 auto;animation:lift .7s cubic-bezier(.3,1.4,.5,1) .1s both}
+@keyframes lift{from{transform:translateY(40px) scale(.7);opacity:0}}
+.cele .top svg{display:block;width:100%;height:36px}
+.cele .top svg path{fill:var(--hartie)}
+.cele h2{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.cele p{margin:8px 0 18px;color:var(--ceata);font-size:16px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;z-index:35;background:var(--noapte);color:var(--crem);border-radius:16px;padding:10px 12px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 30px -12px rgba(0,0,0,.45);transform:translateY(150%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:none}
+.toast img{width:40px;height:40px;flex:none}
+.toast div{flex:1}
+.toast strong{display:block;font:700 17px/1.15 var(--d);color:var(--soare)}
+.toast small{display:block;font:600 13px var(--b);opacity:.8}
+.toast button{border:0;background:rgba(255,255,255,.12);color:var(--crem);border-radius:10px;padding:8px 12px;font:700 14px var(--b);min-height:40px}
+.toast button[hidden]{display:none}
+</style>
+<div class="sheet" id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="grab"></div>
+    <p class="eyebrow" style="--c:var(--mandarina)"><i></i><span id="shEb">După masă</span></p>
+    <h3 id="shT">Masa 1</h3>
+    <p class="lead">Alege oricâte. Nu există răspuns greșit.</p>
+    <h4>Ce simți acum?</h4>
+    <div class="emos" id="emos"></div>
+    <h4>De ce ai mâncat?</h4>
+    <div class="chips" id="why"></div>
+    <h4>Corpul</h4>
+    <div class="chips" id="body"></div>
+    <h4><label for="mnote">Un gând scurt, dacă vrei</label></h4>
+    <input class="tx" id="mnote" type="text" autocomplete="off">
+    <div class="foot"><button class="btn" data-close>Gata ✓</button></div>
+  </div>
+</div>
+<div class="sheet" id="info" hidden>
+  <div class="scrim" data-close></div>
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="inT">
+    <div class="grab"></div>
+    <img class="ihero" id="inImg" src="img/p-dans.webp" alt="" width="480" height="600">
+    <p class="eyebrow"><i></i><span id="inEb">Dimineața</span></p>
+    <h3 id="inT">Dans 5 min</h3>
+    <ul class="facts" id="inFacts"></ul>
+    <div class="foot"><button class="btn" id="inGo">Am făcut-o ✓</button><button class="lnk" data-close>Închide</button></div>
+  </div>
+</div>
+<div class="cele" id="cele" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="ceT">
+    <div class="top"><img src="img/trofeu.webp" alt="" width="170" height="170"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 260 20 520 20 760 46 S 1220 70 1440 30 V90 H0Z"/></svg></div>
+    <h2 id="ceT">Ziua 1 gata</h2>
+    <p id="ceP">Toate cele 9 bife.</p>
+    <button class="btn" id="ceOk">Mai departe</button>
+  </div>
+</div>
+<div class="cele" id="rst" hidden>
+  <div class="box rbox" role="alertdialog" aria-modal="true" aria-labelledby="rsT" aria-describedby="rsP">
+    <h2 id="rsT">Iei de la capăt?</h2>
+    <p id="rsP">Se șterg bifele, mesele și notițele din toate zilele. Ziua 1 devine azi.</p>
+    <button class="btn warn" id="rsGo">Da, resetează</button>
+    <button class="lnk" id="rsNo">Nu, păstrez tot</button>
+  </div>
+</div>
+<div class="toast" id="toast" aria-live="polite"><img src="img/check.webp" alt="" width="40" height="40"><div><strong id="toT"></strong><small id="toS"></small></div><button id="toU" hidden>Anulează</button></div>
+
+<script>
+{
+const PH=[
+  {k:"dim",t:"Dimineața",items:[
+    {id:"dans",t:"Dans 5 min",h:"pe muzica ta"},
+    {id:"turmeric",t:"Turmeric",h:"stomac gol"},
+    {id:"neem",t:"Neem",h:"pudră, cu apă"}]},
+  {k:"zi",t:"Peste zi",items:[
+    {id:"mese",t:"Doar 2 mese",h:"fără alte mese"},
+    {id:"raw",t:"50% raw",h:"jumătate crud"},
+    {id:"branza",t:"Fără brânză",h:"doar parmezan"},
+    {id:"ghimbir",t:"Ceai de ghimbir",h:"cald"}]},
+  {k:"sea",t:"Seara",items:[
+    {id:"stop",t:"Stop mâncare",h:"cu 4 ore înainte de somn"},
+    {id:"triphala",t:"Triphala",h:"înainte de culcare"}]}
+];
+const INFO={
+  dans:[["Când","Dimineața, după trezire"],["Cât","5 minute"],["Cum","Pui muzica ta și te miști liber. Fără pași, fără reguli."]],
+  turmeric:[["Când","Dimineața, pe stomacul gol"],["Cât","Un vârf de linguriță, cam 2 g, cum ți-ai notat"],["Cum","Pe limbă sau amestecat în puțină apă"],["!","Dacă îți irită stomacul, ia-l lângă micul dejun. Dacă iei anticoagulante, întreabă întâi farmacistul."]],
+  neem:[["Când","Dimineața"],["Cât","Un vârf de linguriță, cam 2 g"],["Cum","Pudră din frunze de neem, pe limbă sau cu apă"],["!","Doar pudră de frunze, niciodată ulei de neem înghițit. Dacă iei medicamente pentru glicemie, întreabă întâi farmacistul."]],
+  mese:[["Când","Toată ziua"],["Cât","2 mese"],["Cum","Mănânci de două ori pe zi. Între mese, doar apă și ceai."],["Bifezi","Seara, dacă ziua a avut doar 2 mese"]],
+  raw:[["Când","La fiecare masă"],["Cât","Jumătate din farfurie"],["Cum","Salate, legume crude, fructe, semințe. Restul poate fi gătit."],["Bifezi","Seara, dacă a ieșit jumătate crud"]],
+  branza:[["Când","Toată ziua"],["Cum","Scoți brânza din meniu. Singura excepție e parmezanul."],["Bifezi","Seara, dacă n-ai mâncat altă brânză"]],
+  ghimbir:[["Când","Oricând în timpul zilei"],["Cât","O cană sau mai multe"],["Cum","Câteva felii de ghimbir proaspăt în apă fierbinte, 5-10 minute. Lămâia e opțională."]],
+  stop:[["Când","Seara"],["Cât","Ultima masă cu 4 ore înainte de somn"],["Cum","Dacă te culci la 23:00, ultima masă e până la 19:00. După aceea, doar apă sau ceai."]],
+  triphala:[["Când","Seara, înainte de culcare"],["Cât","Un vârf de linguriță"],["Cum","Pe limbă sau cu apă"],["!","E ușor laxativă. Dacă apar crampe sau diaree, redu doza."]]
+};
+const EM=[["bucurie","Bucurie"],["liniste","Liniște"],["impacare","Împăcare"],["recunostinta","Recunoștință"],["usurare","Ușurare"],["afectiune","Nevoie de afecțiune"],["tristete","Tristețe"],["neliniste","Neliniște"],["vinovatie","Vinovăție"],["frustrare","Frustrare"],["nervi","Nervi"],["furie","Furie"]];
+const EMN=Object.fromEntries(EM);
+const WHY=[["foame","Foame reală"],["stres","Stres"],["plictiseala","Plictiseală"],["social","Social"],["obicei","Obicei"]];
+const WN=Object.fromEntries(WHY);
+const BODY=[["usor","Ușor"],["satul","Sătul"],["greu","Greu"],["balonat","Balonat"],["flamand","Încă flămând"]];
+const BN=Object.fromEntries(BODY);
+const SC=[{k:"e",t:"Energie"},{k:"d",t:"Digestie"},{k:"s",t:"Stare"}];
+const IDS=PH.flatMap(p=>p.items.map(i=>i.id));
+const ITEM=Object.fromEntries(PH.flatMap(p=>p.items.map(i=>[i.id,Object.assign({p:p},i)])));
+const N=IDS.length,LKEY="twc-v1";
+const SEQ={dim:["dans","turmeric","neem","ghimbir","m1","m2","raw","branza","mese","stop","triphala","review"],
+           zi:["ghimbir","m1","m2","raw","branza","mese","stop","triphala","review","dans","turmeric","neem"],
+           sea:["stop","m1","m2","ghimbir","raw","branza","mese","triphala","review","dans","turmeric","neem"]};
+const ORD={dim:0,zi:1,sea:2};
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const p=String(s).split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
+const today=()=>ymd(new Date());
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+const dayDiff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const LUNI=["ian","feb","mar","apr","mai","iun","iul","aug","sep","oct","nov","dec"];
+const ZILE=["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const fmt=s=>{const d=parse(s);return d.getDate()+" "+LUNI[d.getMonth()]};
+const dateOf=v=>{const d=parse(S.start||today());d.setDate(d.getDate()+v-1);return d};
+const zile=n=>n===1?"zi la rând":"zile la rând";
+
+const S={start:null,days:{}};
+let view=null,phase=null,db=null,mode="local",loaded=false,metaSaved=false,openMeal=0,openInfo=null,lastMeals="",nowStep=null,lastNowKey="";
+const skipped=new Set();
+const timers={},busy={},again={};
+
+const pick=(a,dict)=>Array.isArray(a)?a.filter(i=>dict[i]):[];
+const mealOf=x=>({em:pick(x&&x.em,EMN),w:pick(x&&x.w,WN),b:pick(x&&x.b,BN),n:x&&typeof x.n==="string"?x.n:"",t:x&&typeof x.t==="string"&&/^\d\d:\d\d$/.test(x.t)?x.t:""});
+const norm=x=>{x=x||{};const c={};if(x.c&&typeof x.c==="object")for(const k of IDS)if(x.c[k])c[k]=true;return{c,e:+x.e||0,d:+x.d||0,s:+x.s||0,n:typeof x.n==="string"?x.n:"",m1:mealOf(x.m1),m2:mealOf(x.m2)}};
+const get=n=>S.days[n]||norm();
+const own=n=>S.days[n]||(S.days[n]=norm());
+const done=n=>{const c=get(n).c;return IDS.filter(i=>c[i]).length};
+const pdone=(n,p)=>{const c=get(n).c;return p.items.filter(i=>c[i.id]).length};
+const cur=()=>dayDiff(S.start||today(),today())+1;
+const clamp=n=>Math.min(14,Math.max(1,n));
+const avg=n=>{const d=get(n),v=[d.e,d.d,d.s].filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+const autoPhase=()=>{const h=new Date().getHours();return h<11?"dim":h<18?"zi":"sea"};
+const hasMeal=m=>!!(m.em.length||m.w.length||m.b.length||m.n.trim()||m.t);
+const reviewed=n=>{const d=get(n);return !!(d.e||d.d||d.s)};
+const stepDone=(n,s)=>s==="m1"||s==="m2"?hasMeal(get(n)[s]):s==="review"?reviewed(n):!!get(n).c[s];
+
+function build(){
+  $("stones").innerHTML=Array.from({length:14},(_,i)=>'<button class="st" data-d="'+(i+1)+'"><b>'+(i+1)+'</b></button>').join("");
+  $("tabs").innerHTML=PH.map(p=>'<button class="tab" role="tab" data-p="'+p.k+'" aria-selected="false"><b>'+p.t+'</b><span>0 din '+p.items.length+'</span></button>').join("");
+  $("phases").innerHTML=PH.map(p=>{
+    let h='<div class="ph" data-p="'+p.k+'" role="tabpanel"><div class="tiles'+(p.items.length===3?' c3':'')+'">'+p.items.map(i=>'<div class="tile" data-id="'+i.id+'"><button class="tb" role="checkbox" aria-checked="false" data-id="'+i.id+'"><span class="pw"><img class="pic" src="img/p-'+i.id+'.webp" alt="" width="480" height="600" loading="lazy"><span class="ck" aria-hidden="true"><img src="img/check.webp" alt="" width="36" height="36"></span></span><b>'+i.t+'</b>'+(i.h?'<small>'+i.h+'</small>':'')+'</button><button class="inf" data-info="'+i.id+'" aria-label="Cum se face: '+i.t+'">i</button></div>').join("")+'</div>';
+    if(p.k==="zi")h+='<div class="blk" style="--c:var(--mandarina)"><p class="eyebrow"><i></i>După masă</p><h3>Cum te-ai simțit?</h3><p class="lead">După ce mănânci, atinge masa. Durează zece secunde.</p><div class="meals"><button class="meal" data-m="1"></button><button class="meal" data-m="2"></button></div></div>';
+    if(p.k==="sea")h+='<div class="blk card" id="review" style="--c:var(--cer)"><p class="eyebrow"><i></i>Încheierea zilei</p><h3>Cum a fost ziua?</h3><p class="lead">1 înseamnă slab, 5 înseamnă foarte bine.</p>'+SC.map(s=>'<div class="scl"><b>'+s.t+'</b><div class="opts" role="group" aria-label="'+s.t+'">'+[1,2,3,4,5].map(v=>'<button aria-pressed="false" data-k="'+s.k+'" data-v="'+v+'">'+v+'</button>').join("")+'</div></div>').join("")+'<label class="l" for="note">Notă scurtă</label><textarea id="note" placeholder="Corp, somn, poftă, minte."></textarea></div>';
+    return h+'</div>';
+  }).join("");
+  $("emos").innerHTML=EM.map(([k,t])=>'<button class="emo" aria-pressed="false" data-e="'+k+'"><img class="ec" src="img/check.webp" alt="" width="26" height="26"><img src="img/e-'+k+'.webp" alt="" width="60" height="60"><span>'+t+'</span></button>').join("");
+  $("why").innerHTML=WHY.map(([k,t])=>'<button class="chip" aria-pressed="false" data-w="'+k+'">'+t+'</button>').join("");
+  $("body").innerHTML=BODY.map(([k,t])=>'<button class="chip" aria-pressed="false" data-b="'+k+'">'+t+'</button>').join("");
+}
+
+function streak(){
+  const c=cur();if(c<1)return 0;
+  let d=clamp(c);if(done(d)<N)d--;
+  let k=0;while(d>=1&&done(d)===N){k++;d--}
+  return k;
+}
+
+function nextStep(){
+  const ap=autoPhase(),seq=SEQ[ap],v=view;
+  let list=seq.filter(s=>!stepDone(v,s));
+  if(!list.length)return null;
+  let avail=list.filter(s=>!skipped.has(s));
+  if(!avail.length){skipped.clear();avail=list}
+  return avail[0];
+}
+
+function paintNow(){
+  const sec=$("now"),c=cur();
+  if(view!==c||c<1||c>14){sec.hidden=true;$("allT").textContent="Ziua "+view;return}
+  sec.hidden=false;$("allT").textContent="Toată ziua";
+  const s=nextStep();nowStep=s;
+  const key=String(s);
+  if(key!==lastNowKey){lastNowKey=key;sec.classList.remove("swap");void sec.offsetWidth;sec.classList.add("swap")}
+  const img=$("nowImg"),eb=$("nowEb"),T=$("nowT"),H=$("nowH"),go=$("nowGo"),alt=$("nowAlt");
+  img.classList.remove("ic");alt.hidden=false;go.hidden=false;
+  const ap=autoPhase();
+  if(s===null){
+    img.src="img/trofeu.webp";img.classList.add("ic");
+    eb.textContent="Azi";T.textContent="Ziua e completă";H.textContent="Toate bifele, mesele și nota de seară. Mâine continui seria.";
+    go.hidden=true;alt.hidden=true;return;
+  }
+  if(s==="m1"||s==="m2"){
+    const k=s.slice(1);
+    img.src="img/p-mese.webp";
+    eb.textContent="După masă";T.textContent="Masa "+k;H.textContent="Când termini de mâncat, spune cum te simți.";
+    go.textContent="Am mâncat Masa "+k;alt.textContent="Mai târziu";return;
+  }
+  if(s==="review"){
+    img.src="img/e-liniste.webp";img.classList.add("ic");
+    eb.textContent="Încheierea zilei";T.textContent="Cum a fost ziua?";H.textContent="Trei note de la 1 la 5. Durează 20 de secunde.";
+    go.textContent="Notează";alt.textContent="Mai târziu";return;
+  }
+  const it=ITEM[s];
+  img.src="img/p-"+s+".webp";
+  eb.textContent=(ORD[it.p.k]<ORD[ap]?"Ai uitat să bifezi? · ":"Pasul următor · ")+it.p.t;
+  T.textContent=it.t;H.textContent=INFO[s]?INFO[s].find(r=>r[0]==="Cum")[1]:it.h;
+  go.textContent="Gata ✓";alt.textContent="Cum se face";
+}
+
+function mealHTML(k,m){
+  let h='<span class="mh"><b>Masa '+k+'</b>'+(m.t?'<span class="tm">'+m.t+'</span>':'')+'</span>';
+  if(!(m.em.length||m.w.length||m.b.length||m.n.trim()))return h+'<span class="ask"><span class="plus">+</span>'+(m.t?"Cum te simți?":"Am mâncat")+'</span>';
+  if(m.em.length)h+='<span class="mi">'+m.em.slice(0,4).map(e=>'<img src="img/e-'+e+'.webp" alt="" width="42" height="42">').join("")+(m.em.length>4?'<i>+'+(m.em.length-4)+'</i>':'')+'</span>';
+  const names=m.em.map(e=>EMN[e]).concat(m.w.map(w=>WN[w]),m.b.map(b=>BN[b]));
+  return h+'<span class="mn">'+(names.length?names.slice(0,3).join(", ")+(names.length>3?"…":""):"Ai scris un gând")+'</span>';
+}
+
+function paint(){
+  if(view==null)return;
+  const c=cur(),v=view,dn=done(v),full=dn===N,day=get(v);
+  const dt=dateOf(v);
+  $("eb").textContent=(v===c?"Azi · ":"")+ZILE[dt.getDay()]+" "+dt.getDate()+" "+LUNI[dt.getMonth()];
+  $("dTitle").firstChild.textContent="Ziua "+v;
+  const sub=$("dSub");sub.textContent="";
+  if(c<1&&v===1){const t=document.createElement("p");t.className="eyebrow";t.textContent="Începe pe "+fmt(S.start);sub.append(t)}
+  if(v!==c&&c>=1&&c<=14){const b=document.createElement("button");b.className="back";b.id="back";b.textContent="Înapoi la azi";sub.append(b)}
+  $("cnt").textContent=full?"Ziua e completă ✓":dn+" din "+N;
+  $("cntL").textContent=full?"":v===c?"bife azi":"bife";
+  $("pbar").style.width=(dn/N*100)+"%";
+  $("hero").classList.toggle("full",full);
+  const st=streak();$("streak").textContent=st;$("streakL").textContent=zile(st);
+  document.querySelectorAll(".st").forEach(b=>{
+    const d=+b.dataset.d,x=done(d);
+    b.style.setProperty("--p",Math.round(x/N*100));
+    b.classList.toggle("done",x===N);b.classList.toggle("sel",d===v);b.classList.toggle("now",d===c);
+    b.setAttribute("aria-label","Ziua "+d+", "+x+" din "+N+(d===c?", azi":""));
+    b.setAttribute("aria-pressed",d===v?"true":"false");
+  });
+  document.querySelectorAll(".tab").forEach(b=>{
+    const p=PH.find(q=>q.k===b.dataset.p),x=pdone(v,p),all=x===p.items.length;
+    b.setAttribute("aria-selected",p.k===phase?"true":"false");
+    b.classList.toggle("ok",all);
+    b.querySelector("span").textContent=all?"gata ✓":x+" din "+p.items.length;
+  });
+  document.querySelectorAll(".ph").forEach(el=>el.classList.toggle("on",el.dataset.p===phase));
+  document.querySelectorAll(".tile").forEach(t=>{const on=!!day.c[t.dataset.id];t.classList.toggle("on",on);t.querySelector(".tb").setAttribute("aria-checked",on?"true":"false")});
+  const mk=JSON.stringify([v,day.m1,day.m2]);
+  if(mk!==lastMeals){lastMeals=mk;document.querySelectorAll(".meal").forEach(b=>{const k=b.dataset.m,m=day["m"+k];b.innerHTML=mealHTML(k,m);b.classList.toggle("has",!!(m.em.length||m.w.length||m.b.length||m.n.trim()));b.setAttribute("aria-label","Masa "+k+(m.t?", ora "+m.t:"")+": cum te-ai simțit după")})}
+  document.querySelectorAll(".opts button").forEach(b=>b.setAttribute("aria-pressed",+day[b.dataset.k]===+b.dataset.v?"true":"false"));
+  const nt=$("note");if(document.activeElement!==nt&&nt.value!==day.n)nt.value=day.n;
+  if(openMeal)paintSheet();
+  if(openInfo)paintInfo();
+  $("start").value=S.start||today();
+  {const d=parse(S.start||today());$("startL").textContent=d.getDate()+" "+LUNI[d.getMonth()]+" "+d.getFullYear()}
+  paintNow();
+  evo(c);
+}
+
+function paintSheet(){
+  const m=get(view)["m"+openMeal];
+  $("shT").textContent="Masa "+openMeal;
+  $("shEb").textContent="După masă"+(m.t?" · "+m.t:"");
+  document.querySelectorAll(".emo").forEach(b=>b.setAttribute("aria-pressed",m.em.includes(b.dataset.e)?"true":"false"));
+  document.querySelectorAll("#why .chip").forEach(b=>b.setAttribute("aria-pressed",m.w.includes(b.dataset.w)?"true":"false"));
+  document.querySelectorAll("#body .chip").forEach(b=>b.setAttribute("aria-pressed",m.b.includes(b.dataset.b)?"true":"false"));
+  const t=$("mnote");if(document.activeElement!==t&&t.value!==m.n)t.value=m.n;
+}
+
+function paintInfo(){
+  const id=openInfo,it=ITEM[id],on=!!get(view).c[id];
+  $("inImg").src="img/p-"+id+".webp";
+  $("inEb").textContent=it.p.t;$("inT").textContent=it.t;
+  const ul=$("inFacts");ul.textContent="";
+  for(const [k,v] of INFO[id]){const li=document.createElement("li");if(k==="!")li.className="warn";const b=document.createElement("b");b.textContent=k==="!"?"Atenție":k;const s=document.createElement("span");s.textContent=v;li.append(b,s);ul.append(li)}
+  $("inGo").textContent=on?"Bifat ✓ · atinge ca să anulezi":"Am făcut-o ✓";
+}
+
+function evo(c){
+  const tally={};let meals=0;
+  for(let d=1;d<=14;d++){const x=get(d);for(const m of [x.m1,x.m2]){if(m.em.length)meals++;for(const e of m.em)tally[e]=(tally[e]||0)+1}}
+  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const te=$("topem");te.textContent="";
+  $("emoN").textContent=meals?(meals===1?"din 1 masă":"din "+meals+" mese"):"";
+  if(!top.length){const p=document.createElement("p");p.className="jempty";p.textContent="Apar aici după prima masă notată.";te.append(p)}
+  const max=top.length?top[0][1]:1;
+  for(const [k,n] of top){const r=document.createElement("div");r.className="erow";r.innerHTML='<img src="img/e-'+k+'.webp" alt="" width="40" height="40"><b>'+EMN[k]+'</b><div class="etrack"><i style="width:'+Math.round(n/max*100)+'%"></i></div><span>'+n+'</span>';te.append(r)}
+  const log=$("log");log.textContent="";
+  let any=false;
+  for(let d=Math.min(14,Math.max(1,c));d>=1;d--){
+    const x=get(d),ms=[x.m1,x.m2],dn=done(d);
+    if(!(dn||reviewed(d)||x.n.trim()||ms.some(hasMeal))&&d!==c)continue;
+    any=true;
+    const em=[...new Set(ms.flatMap(m=>m.em))].slice(0,3);
+    const dt=dateOf(d);
+    const btn=document.createElement("button");btn.className="drow";btn.dataset.d=d;
+    btn.innerHTML='<span class="dm'+(dn===N?' done':'')+'" style="--p:'+Math.round(dn/N*100)+'"><b>'+d+'</b></span><span class="dt"><b>'+(d===c?"Azi":ZILE[dt.getDay()].replace(/^./,ch=>ch.toUpperCase()))+'</b><small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+'</small></span><span class="dr"><span class="ems">'+em.map(e=>'<img src="img/e-'+e+'.webp" alt="" width="30" height="30">').join("")+'</span><span class="sc'+(dn===N?' ok':'')+'">'+(dn===N?"9/9 ✓":dn+"/"+N)+'</span></span>';
+    btn.setAttribute("aria-label","Ziua "+d+", "+dn+" din "+N);
+    log.append(btn);
+  }
+  if(!any){const p=document.createElement("p");p.className="jempty";p.textContent="Zilele apar aici pe măsură ce le completezi.";log.append(p)}
+}
+
+function setSave(t){$("save").textContent=t}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LKEY)||"null");if(r&&typeof r==="object"){if(typeof r.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.start))S.start=r.start;if(r.days&&typeof r.days==="object")for(const k in r.days){const n=+k;if(n>=1&&n<=14)S.days[n]=norm(r.days[k])}}}catch(e){}}
+function toLocal(){mode="local";saveLocal();$("where").textContent="Pe acest dispozitiv"}
+
+function ensureStart(){
+  if(!S.start)S.start=today();
+  if(mode==="db"&&!metaSaved){metaSaved=true;db.doc("meta/setup").set({start:S.start}).catch(e=>{metaSaved=false;if(e&&e.code==="invalid_argument")toLocal()})}
+}
+function queue(n,ms){
+  ensureStart();setSave("Se salvează…");
+  clearTimeout(timers[n]);
+  timers[n]=setTimeout(()=>{timers[n]=0;flush(n)},ms||450);
+}
+const mealOut=m=>({em:m.em.slice(),w:m.w.slice(),b:m.b.slice(),n:m.n,t:m.t});
+async function flush(n){
+  if(busy[n]){again[n]=1;return}
+  busy[n]=1;
+  const x=own(n);
+  const body={c:Object.assign({},x.c),e:x.e,d:x.d,s:x.s,n:x.n,m1:mealOut(x.m1),m2:mealOut(x.m2),t:new Date().toISOString()};
+  const put=()=>db.doc("days/d"+pad(n)).set(body);
+  try{
+    if(mode==="db")await put();else saveLocal();
+    setSave(mode==="db"?"Salvat ✓":"Salvat pe acest dispozitiv ✓");
+  }catch(e){
+    if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await put();setSave("Salvat ✓")}catch(e2){setSave("Nu s-a putut salva. Mai încearcă o dată.")}}
+    else if(e&&e.code==="invalid_argument"){toLocal();setSave("Salvat pe acest dispozitiv ✓")}
+    else setSave("Nu s-a putut salva. Mai încearcă o dată.");
+  }
+  busy[n]=0;
+  if(again[n]){again[n]=0;flush(n)}
+}
+const pending=n=>!!(timers[n]||busy[n]);
+
+function ready(){
+  loaded=true;
+  $("main").classList.remove("wait");
+  if(view==null)view=clamp(cur());
+  if(phase==null)phase=autoPhase();
+  $("where").textContent=mode==="db"?"Contul tău Claude":"Pe acest dispozitiv";
+  setSave(mode==="db"?"Salvat ✓":"");
+  paint();
+}
+function goLocal(){mode="local";loadLocal();ready()}
+
+async function connect(){
+  let api=null;
+  try{api=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){api=null}
+  if(!api){if(!loaded)goLocal();return}
+  db=api;mode="db";
+  let gotDays=false,gotMeta=false;
+  const tm=setTimeout(()=>{if(!loaded)setSave("Datele nu se încarcă încă. Verifică conexiunea.")},10000);
+  const check=()=>{if(gotDays&&gotMeta&&!loaded){clearTimeout(tm);ready()}};
+  const fail=()=>{clearTimeout(tm);if(!loaded){goLocal();setSave("Salvez pe acest dispozitiv.")}};
+  db.doc("meta/setup").onSnapshot(s=>{
+    if(s.exists){const d=s.data()||{};if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start)){S.start=d.start;metaSaved=true}}
+    if(!s.metadata.fromCache)gotMeta=true;
+    if(loaded)paint();else check();
+  },fail);
+  db.collection("days").onSnapshot(q=>{
+    for(const d of q.docs){
+      const n=parseInt(String(d.id).slice(1),10);
+      if(!(n>=1&&n<=14)||pending(n))continue;
+      S.days[n]=norm(d.data());
+    }
+    if(!q.metadata.fromCache)gotDays=true;
+    if(loaded)paint();else check();
+  },fail);
+}
+
+function resetAll(){
+  for(const k in timers){clearTimeout(timers[k]);timers[k]=0}
+  const had=Object.keys(S.days).map(Number).filter(n=>n>=1&&n<=14);
+  S.days={};S.start=today();
+  view=1;phase=autoPhase();skipped.clear();lastMeals="";lastNowKey="";
+  if(mode==="db"){
+    metaSaved=true;
+    db.doc("meta/setup").set({start:S.start}).catch(()=>{});
+    for(const n of had)db.doc("days/d"+pad(n)).delete().catch(()=>{});
+    setSave("Salvat ✓");
+  }else{saveLocal();setSave("")}
+  paint();
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast("Challenge resetat ✓","Ziua 1 începe azi.");
+}
+
+let toastT=0,undoFn=null;
+function toast(txt,sm,undo){
+  $("toT").textContent=txt;$("toS").textContent=sm||"";
+  undoFn=undo||null;$("toU").hidden=!undo;
+  const t=$("toast");t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove("on");undoFn=null},undo?4000:2400);
+}
+
+function celebrate(v){
+  const st=streak(),last=v===14;
+  $("ceT").textContent=last?"Challenge complet":"Ziua "+v+" gata";
+  $("ceP").textContent=last?"14 zile. Ai dus-o până la capăt.":(v===cur()&&st>1?st+" zile la rând. Mâine continui seria.":"Toate cele "+N+" bife. Bravo.");
+  $("cele").hidden=false;
+  try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(_){}
+  $("ceOk").focus();
+}
+
+const NEXT={dim:"Urmează: Peste zi",zi:"Urmează: Seara",sea:""};
+function toggle(id,from){
+  if(!loaded)return;
+  const x=own(view),was=done(view),p=ITEM[id].p,pw=pdone(view,p),on=!x.c[id];
+  if(on)x.c[id]=true;else delete x.c[id];
+  const t=document.querySelector('.tile[data-id="'+id+'"]');
+  if(on&&t){t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump")}
+  try{on&&navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+  paint();queue(view);
+  if(!on){toast(ITEM[id].t+": bifa scoasă","",()=>toggle(id));return}
+  if(was<N&&done(view)===N){const h=$("hero");h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");setTimeout(()=>celebrate(view),400)}
+  else if(pw<p.items.length&&pdone(view,p)===p.items.length)toast(p.t+" gata ✓",NEXT[p.k]);
+  else toast(ITEM[id].t+" ✓",from==="now"?"Urmează pasul următor":"",()=>toggle(id));
+}
+
+function openSheet(k){
+  const m=own(view)["m"+k];
+  if(!m.t&&view===cur()){m.t=nowHM();queue(view)}
+  openMeal=k;paintSheet();$("sheet").hidden=false;document.body.style.overflow="hidden";
+}
+function closeSheet(){if(!openMeal)return;openMeal=0;$("sheet").hidden=true;document.body.style.overflow="";lastMeals="";paint()}
+function openInfoSheet(id){openInfo=id;paintInfo();$("info").hidden=false;document.body.style.overflow="hidden"}
+function closeInfo(){if(!openInfo)return;openInfo=null;$("info").hidden=true;document.body.style.overflow=""}
+
+function bind(){
+  $("phases").addEventListener("click",e=>{
+    if(!loaded)return;
+    const inf=e.target.closest(".inf");if(inf){openInfoSheet(inf.dataset.info);return}
+    const t=e.target.closest(".tb");if(t){toggle(t.dataset.id);return}
+    const m=e.target.closest(".meal");if(m){openSheet(m.dataset.m);return}
+    const o=e.target.closest(".opts button");
+    if(o){const x=own(view),k=o.dataset.k,v=+o.dataset.v;x[k]=x[k]===v?0:v;paint();queue(view)}
+  });
+  $("phases").addEventListener("input",e=>{if(e.target.id==="note"&&loaded){own(view).n=e.target.value;queue(view,900)}});
+  $("phases").addEventListener("focusout",e=>{if(e.target.id==="note")paint()});
+  $("nowGo").addEventListener("click",()=>{
+    const s=nowStep;if(!loaded||s===null)return;
+    if(s==="m1"||s==="m2"){phase="zi";openSheet(s.slice(1));return}
+    if(s==="review"){phase="sea";paint();$("review").scrollIntoView({behavior:"smooth",block:"start"});return}
+    toggle(s,"now");
+  });
+  $("nowAlt").addEventListener("click",()=>{
+    const s=nowStep;if(!loaded||s===null)return;
+    if(s==="m1"||s==="m2"||s==="review"){skipped.add(s);paint();return}
+    openInfoSheet(s);
+  });
+  $("start").addEventListener("click",e=>{try{e.target.showPicker&&e.target.showPicker()}catch(_){}});
+  $("log").addEventListener("click",e=>{const r=e.target.closest(".drow");if(!r)return;view=+r.dataset.d;lastMeals="";paint();window.scrollTo({top:0,behavior:"smooth"})});
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;phase=b.dataset.p;paint()});
+  $("stones").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;view=+b.dataset.d;lastMeals="";paint()});
+  $("dSub").addEventListener("click",e=>{if(e.target.id==="back"){view=clamp(cur());phase=autoPhase();lastMeals="";paint()}});
+  $("emos").addEventListener("click",e=>{
+    const b=e.target.closest(".emo");if(!b||!openMeal)return;
+    const m=own(view)["m"+openMeal],k=b.dataset.e,i=m.em.indexOf(k);
+    if(i>=0)m.em.splice(i,1);else m.em.push(k);
+    paintSheet();queue(view);
+  });
+  for(const [id,key] of [["why","w"],["body","b"]])$(id).addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b||!openMeal)return;
+    const m=own(view)["m"+openMeal],k=b.dataset[key],arr=m[key],i=arr.indexOf(k);
+    if(i>=0)arr.splice(i,1);else arr.push(k);
+    paintSheet();queue(view);
+  });
+  $("mnote").addEventListener("input",e=>{if(!openMeal)return;own(view)["m"+openMeal].n=e.target.value;queue(view,900)});
+  $("sheet").addEventListener("click",e=>{if(e.target.closest("[data-close]")){const k=openMeal;closeSheet();if(k)toast("Masa "+k+" notată ✓","")}});
+  $("info").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeInfo()});
+  $("inGo").addEventListener("click",()=>{const id=openInfo;closeInfo();if(id)toggle(id)});
+  $("toU").addEventListener("click",()=>{const f=undoFn;undoFn=null;$("toast").classList.remove("on");if(f)f()});
+  $("ceOk").addEventListener("click",()=>{$("cele").hidden=true});
+  $("reset").addEventListener("click",()=>{if(loaded){$("rst").hidden=false;$("rsNo").focus()}});
+  $("rsNo").addEventListener("click",()=>{$("rst").hidden=true});
+  $("rst").addEventListener("click",e=>{if(e.target.id==="rst")$("rst").hidden=true});
+  $("rsGo").addEventListener("click",()=>{$("rst").hidden=true;resetAll()});
+  $("cele").addEventListener("click",e=>{if(e.target.id==="cele")$("cele").hidden=true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rst").hidden)$("rst").hidden=true;else if(!$("cele").hidden)$("cele").hidden=true;else if(openInfo)closeInfo();else closeSheet()}});
+  $("start").addEventListener("change",e=>{
+    const v=e.target.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!loaded)return;
+    S.start=v;view=clamp(cur());lastMeals="";
+    if(mode==="db"){metaSaved=true;db.doc("meta/setup").set({start:v}).then(()=>setSave("Salvat ✓")).catch(()=>setSave("Nu s-a putut salva data."))}
+    else saveLocal();
+    paint();
+  });
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)paint()});
+}
+
+function boot(d){
+  if(d&&d.view>=1&&d.view<=14)view=d.view;
+  if(d&&PH.some(p=>p.k===d.phase))phase=d.phase;
+  build();bind();
+  connect();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({view:view,phase:phase}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
+}
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});</script>
+</body>
+</html>

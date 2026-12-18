@@ -6,6 +6,7 @@ Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
 - `public/` e ce se vede online (Cloudflare servește acest folder): `index.html`, `media/`, `fonts/`.
 - `src/` e sursa: `template.html` (HTML + CSS) și `app.js` (date + logică).
 - `src/legal/build_legal.py` generează `public/termeni.html` și `public/confidentialitate.html`.
+- `public/challenge/` e trackerul personal „2 Week Challenge” (justmove.ro/challenge), nelegat din meniu, noindex. Se poate pune pe ecranul telefonului; datele stau doar pe telefonul fiecăruia (localStorage), nu pe server.
 
 ## Cum faci o modificare
 1. Editezi `src/template.html` sau `src/app.js`.
