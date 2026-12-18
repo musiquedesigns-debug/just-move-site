@@ -12,6 +12,10 @@
   "send_email": [
     { "name": "EMAIL", "destination_address": "catalin187@yahoo.com" }
   ],
+  // Clipurile Reboot 15 (privat, servite doar prin /api/r15/media cu cod de acces)
+  "r2_buckets": [
+    { "binding": "VIDEO", "bucket_name": "justmove-video" }
+  ],
   "vars": {
     "TO_EMAIL": "catalin187@yahoo.com",
     "FROM_EMAIL": "rezervari@justmove.ro"

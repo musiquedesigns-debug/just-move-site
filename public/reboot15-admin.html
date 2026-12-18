@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reboot 15 · Admin clipuri · JustMove</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Bricolage;font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:500;font-display:swap;src:url(fonts/jakarta-500.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:700;font-display:swap;src:url(fonts/jakarta-700.woff2) format("woff2")}
+:root{--nisip:#FBF6EE;--hartie:#fff;--noapte:#15232E;--ceata:#58636E;--linie:#EAE1D3;--soare:#F2B33D;--mand:#E8693F;--iarba:#4FAE63;--d:Bricolage,system-ui,sans-serif;--b:Jakarta,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--nisip);color:var(--noapte);font:500 16px/1.55 var(--b)}
+main{max-width:860px;margin:0 auto;padding:36px 20px 80px}
+h1{font:800 34px/1.1 var(--d);margin:0 0 6px}h1 b{color:var(--mand)}
+h2{font:800 22px/1.2 var(--d);margin:0 0 4px}
+.sub{color:var(--ceata);margin:0 0 24px}
+.card{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;padding:22px;margin-top:16px}
+.card>p{color:var(--ceata);margin:0 0 14px;font-size:15px}
+label{display:block;font:700 14px var(--b)}
+input[type=text],input[type=password],textarea{display:block;width:100%;margin-top:6px;min-height:46px;font:600 16px var(--b);color:var(--noapte);background:var(--nisip);border:1px solid var(--linie);border-radius:10px;padding:10px 12px}
+textarea{min-height:70px;resize:vertical;text-transform:uppercase}
+input[type=file]{margin-top:8px;font:600 14px var(--b);max-width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--soare);color:var(--noapte);font:700 15px var(--b);cursor:pointer;text-decoration:none}
+.btn.gh{background:transparent;border:1px solid var(--linie)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.st{font-size:14px;color:var(--ceata)}.st.ok{color:#2E7445;font-weight:700}
+.bar{height:10px;border-radius:6px;background:#EFE8DC;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--iarba);transition:width .3s}
+.ptxt{font:600 13.5px var(--b);color:var(--ceata);margin-top:6px}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+.nr{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#E1F1F9;color:#2C6E8F;font:800 22px var(--d)}
+.link{font:600 14px var(--b);background:var(--nisip);border:1px dashed var(--linie);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;margin-top:10px}
+.err{color:#B3261E;font-weight:700;font-size:14px}
+</style></head>
+<body><main>
+<h1>Reboot 15 <b>· clipuri</b></h1>
+<p class="sub">Aici urci clipurile și setezi codul de acces pentru cursanți. Pagina cursanților: <a href="/reboot15">justmove.ro/reboot15</a></p>
+
+<section class="card" id="keybox">
+ <h2>Cheia de admin</h2>
+ <p>O scrii o singură dată pe acest calculator.</p>
+ <label>Cheie<input type="password" id="key" autocomplete="off"></label>
+ <div class="row"><button class="btn" id="keygo">Intră</button><span class="err" id="keyerr"></span></div>
+</section>
+
+<div id="panel" hidden>
+ <section class="card">
+  <h2>Codul de acces pentru cursanți</h2>
+  <p>Cursantul primește codul (sau direct linkul de mai jos) după ce plătește. Poți pune mai multe coduri, câte unul pe rând. Dacă ștergi un cod, cine îl folosea nu mai are acces.</p>
+  <label>Coduri<textarea id="coduri" spellcheck="false"></textarea></label>
+  <div class="row"><button class="btn" id="savecod">Salvează codurile</button><span class="st" id="codst"></span></div>
+  <div class="link" id="share"></div>
+ </section>
+ <div id="slots"></div>
+</div>
+</main>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var KEY='',cfg=null,busy=false,PART=50*1024*1024;
+ function fmt(s){s=Math.round(s);var m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')}
+ function mb(b){return (b/1048576).toFixed(0)+' MB'}
+ function api(path,body,method){
+  return fetch('/api/r15/admin/'+path,{method:method||(body?'POST':'GET'),headers:{'x-admin-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().then(function(d){if(!d.ok)throw new Error(d.error||r.status);return d})});
+ }
+ function start(k){
+  KEY=k;api('config').then(function(d){
+   try{localStorage.setItem('jm_admin',k)}catch(e){}
+   cfg=d.cfg;$('keybox').hidden=true;$('panel').hidden=false;draw();
+  }).catch(function(){$('keyerr').textContent='Cheia nu e bună.';$('keybox').hidden=false});
+ }
+ $('keygo').onclick=function(){start($('key').value.trim())};
+ try{var k=localStorage.getItem('jm_admin');if(k)start(k)}catch(e){}
+
+ function share(){
+  var c=cfg.coduri[0];
+  $('share').textContent=c?'Link pentru cursanți: https://justmove.ro/reboot15?cod='+c:'Nu ai încă niciun cod. Scrie unul mai sus, de exemplu REBOOT-K7P2QX.';
+ }
+ function save(){return api('config',cfg).then(function(d){cfg=d.cfg;return d})}
+ $('savecod').onclick=function(){
+  cfg.coduri=$('coduri').value.split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean);
+  $('codst').textContent='Se salvează…';
+  save().then(function(){$('coduri').value=cfg.coduri.join('\n');$('codst').textContent='Salvat ✓';share()}).catch(function(e){$('codst').textContent='Eroare: '+e.message});
+ };
+
+ function draw(){
+  $('coduri').value=cfg.coduri.join('\n');share();
+  var box=$('slots');box.innerHTML='';
+  cfg.clipuri.forEach(function(c){
+   var s=document.createElement('section');s.className='card slot';
+   s.innerHTML='<div class="nr">'+c.n+'</div><div><h2>Clipul '+c.n+'</h2>'+
+    '<p class="st'+(c.video?' ok':'')+'">'+(c.video?'Urcat ✓ · '+(c.durata||''):'Gol, încă nu e urcat')+'</p>'+
+    '<label>Titlu<input type="text" class="t" maxlength="80"></label>'+
+    '<label style="margin-top:12px">Fișier video (MP4)<input type="file" class="f" accept="video/mp4,video/quicktime,.mp4,.mov"></label>'+
+    '<div class="row"><button class="btn up">'+(c.video?'Înlocuiește clipul':'Urcă clipul')+'</button><button class="btn gh sv">Salvează doar titlul</button></div>'+
+    '<div class="bar" hidden><i></i></div><div class="ptxt"></div></div>';
+   s.querySelector('.t').value=c.titlu||'';
+   s.querySelector('.sv').onclick=function(){c.titlu=s.querySelector('.t').value.trim();save().then(function(){s.querySelector('.ptxt').textContent='Titlu salvat ✓'})};
+   s.querySelector('.up').onclick=function(){
+    var f=s.querySelector('.f').files[0];
+    if(!f){s.querySelector('.ptxt').textContent='Alege întâi fișierul video.';return}
+    if(busy){s.querySelector('.ptxt').textContent='Așteaptă să se termine celălalt upload.';return}
+    upload(c,f,s);
+   };
+   box.appendChild(s);
+  });
+ }
+
+ function probe(file){
+  return new Promise(function(res){
+   var u=URL.createObjectURL(file),vd=document.createElement('video');vd.muted=true;vd.preload='auto';vd.playsInline=true;vd.src=u;
+   var done=function(dur,blob){URL.revokeObjectURL(u);res({dur:dur,poster:blob})};
+   vd.onloadedmetadata=function(){vd.currentTime=Math.min(8,vd.duration*.1)};
+   vd.onseeked=function(){
+    var w=720,h=Math.round(w*vd.videoHeight/vd.videoWidth),cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(vd,0,0,w,h);cv.toBlob(function(b){done(vd.duration,b)},'image/jpeg',.86);
+   };
+   vd.onerror=function(){done(0,null)};
+   setTimeout(function(){done(vd.duration||0,null)},20000);
+  });
+ }
+ function sendPart(name,uploadId,file,n,onprog){
+  var blob=file.slice((n-1)*PART,Math.min(n*PART,file.size));
+  return new Promise(function(res,rej){
+   var tries=0;
+   (function go(){
+    var x=new XMLHttpRequest();
+    x.open('PUT','/api/r15/admin/up/part?name='+encodeURIComponent(name)+'&uploadId='+encodeURIComponent(uploadId)+'&n='+n);
+    x.setRequestHeader('x-admin-key',KEY);
+    x.upload.onprogress=function(e){onprog(n,e.loaded)};
+    x.onload=function(){var d;try{d=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&d&&d.ok){onprog(n,blob.size);res(d.part)}else retry()};
+    x.onerror=retry;
+    function retry(){onprog(n,0);if(++tries<5)setTimeout(go,2000*tries);else rej(new Error('partea '+n))}
+    x.send(blob);
+   })();
+  });
+ }
+ function upload(c,file,s){
+  busy=true;var btn=s.querySelector('.up'),bar=s.querySelector('.bar'),fill=bar.querySelector('i'),txt=s.querySelector('.ptxt');
+  btn.disabled=true;bar.hidden=false;fill.style.width='0';txt.textContent='Pregătesc clipul…';
+  window.onbeforeunload=function(){return 'Upload în curs'};
+  var name='clip-'+c.n+'-'+Date.now().toString(36),info,up,total=Math.ceil(file.size/PART),sent={},t0=Date.now();
+  function prog(n,b){sent[n]=b;var all=0;for(var k in sent)all+=sent[k];var p=all/file.size,sec=(Date.now()-t0)/1000,sp=all/Math.max(sec,1);
+   fill.style.width=(p*100).toFixed(1)+'%';txt.textContent=mb(all)+' din '+mb(file.size)+' · '+Math.round(p*100)+'%'+(all>0&&p<1?' · mai durează cam '+fmt((file.size-all)/sp):'')}
+  probe(file).then(function(i){info=i;return api('up/start',{name:name+'.mp4',type:file.type==='video/quicktime'?'video/quicktime':'video/mp4'})})
+  .then(function(d){
+   up=d;var next=1,parts=[];
+   function lane(){if(next>total)return Promise.resolve();var n=next++;return sendPart(name+'.mp4',up.uploadId,file,n,prog).then(function(p){parts.push(p);return lane()})}
+   return Promise.all([lane(),lane(),lane()]).then(function(){parts.sort(function(a,b){return a.partNumber-b.partNumber});txt.textContent='Finalizez…';return api('up/done',{name:name+'.mp4',uploadId:up.uploadId,parts:parts})});
+  })
+  .then(function(){
+   if(!info.poster)return null;
+   return fetch('/api/r15/admin/put?name='+name+'.jpg&type=image/jpeg',{method:'PUT',headers:{'x-admin-key':KEY},body:info.poster}).then(function(r){return r.json()});
+  })
+  .then(function(p){
+   c.titlu=s.querySelector('.t').value.trim();c.durata=info.dur?fmt(info.dur):c.durata;
+   c.video='reboot15/'+name+'.mp4';c.poster=p&&p.ok?'reboot15/'+name+'.jpg':'';
+   return save();
+  })
+  .then(function(){busy=false;window.onbeforeunload=null;draw();var t=$('slots').children[c.n-1].querySelector('.ptxt');t.textContent='Gata ✓ Clipul '+c.n+' e pe site.'})
+  .catch(function(e){busy=false;window.onbeforeunload=null;btn.disabled=false;txt.innerHTML='<span class="err">Nu a mers ('+e.message+'). Verifică internetul și apasă din nou.</span>';
+   if(up)api('up/abort',{name:name+'.mp4',uploadId:up.uploadId}).catch(function(){})});
+ }
+})();
+</script>
+</body></html>

@@ -1,5 +1,8 @@
 // Worker JustMove: servește site-ul din public/ și trimite formularele pe email.
 // POST /api/form -> email către TO_EMAIL prin Cloudflare Email Service (binding EMAIL).
+// /api/r15/*      -> clipurile Reboot 15 din R2 (vezi reboot15.js).
+
+import { handleReboot15 } from './reboot15.js';
 
 const KINDS = {
   proba: 'Rezervare EU POT (prima ședință gratuită)',
@@ -105,6 +108,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/form') return handleForm(request, env);
+    if (url.pathname.startsWith('/api/r15/')) return handleReboot15(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

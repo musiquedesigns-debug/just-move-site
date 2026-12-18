@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reboot 15 · Clipurile tale · JustMove</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Bricolage;font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format("woff2")}
+@font-face{font-family:Bricolage;font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:500;font-display:swap;src:url(fonts/jakarta-500.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:600;font-display:swap;src:url(fonts/jakarta-600.woff2) format("woff2")}
+@font-face{font-family:Jakarta;font-weight:700;font-display:swap;src:url(fonts/jakarta-700.woff2) format("woff2")}
+:root{--nisip:#FBF6EE;--hartie:#fff;--noapte:#15232E;--ceata:#58636E;--linie:#EAE1D3;--soare:#F2B33D;--mand:#E8693F;--iarba:#4FAE63;--brad:#17483A;--cer:#8CCBE8;--t-soare:#FCE9C2;--t-iarba:#DDF0E1;--t-cer:#E1F1F9;--d:Bricolage,system-ui,sans-serif;--b:Jakarta,system-ui,sans-serif;--pad:max(5vw,20px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--nisip);color:var(--noapte);font:500 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+header{position:sticky;top:0;z-index:5;background:rgba(251,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+header .in{max-width:1100px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{font:800 26px/1 var(--d);letter-spacing:-.02em;text-decoration:none}.wm b{color:var(--mand)}
+.back{font:700 15px var(--b);text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:12px;font:700 16px var(--b);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn-sun{background:var(--soare);color:var(--noapte)}.btn-sun:hover{filter:brightness(.96)}
+.btn[disabled]{opacity:.6;cursor:wait}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,56px) var(--pad) 72px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 13px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--ceata)}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--cer)}
+h1{font:800 clamp(34px,5.4vw,56px)/1.04 var(--d);letter-spacing:-.025em;margin:0}
+h1 span{color:#2C6E8F}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--ceata);max-width:560px;margin:14px 0 0}
+.wait{margin:40px 0;color:var(--ceata);font-weight:600}
+
+/* intrare cu cod */
+.login{max-width:520px;margin-top:32px;background:var(--hartie);border:1px solid var(--linie);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.login h2{font:800 26px/1.15 var(--d);margin:0 0 6px}
+.login>p{color:var(--ceata);margin:0 0 18px;font-size:16px}
+form{display:grid;gap:12px}
+label{display:block;font:700 14px var(--b)}
+input{display:block;width:100%;margin-top:6px;min-height:54px;font:700 20px var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--noapte);background:var(--nisip);border:1px solid var(--linie);border-radius:12px;padding:12px 14px}
+input::placeholder{color:#A9A196;letter-spacing:.04em}
+input:focus{outline:2px solid var(--soare);outline-offset:1px}
+.msg{font:600 15px/1.45 var(--b);border-radius:12px;padding:12px 14px;background:#FBE3DC;color:#8E2F14;margin:0}
+.fine{font-size:14px;color:var(--ceata);margin:16px 0 0}
+.fine a{color:#B8492A;font-weight:700;text-underline-offset:3px}
+
+/* playerul */
+.stage{display:grid;grid-template-columns:minmax(260px,min(calc((100svh - 250px) * 9 / 16),460px)) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
+.player{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0E171E;box-shadow:0 30px 60px -34px rgba(21,35,46,.55)}
+.player video{display:block;width:100%;height:100%;object-fit:contain;background:#0E171E}
+.resume{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(14,23,30,.82);color:#fff;font:600 14px/1.3 var(--b);backdrop-filter:blur(6px)}
+.resume button{flex:none;border:0;border-radius:9px;padding:8px 12px;background:rgba(255,255,255,.14);color:#fff;font:700 13px var(--b);cursor:pointer}
+.side h2{font:800 clamp(26px,3vw,34px)/1.1 var(--d);letter-spacing:-.015em;margin:0}
+.side .meta{color:var(--ceata);margin:6px 0 0;font-size:15.5px}
+.clips{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.clip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--hartie);border:1px solid var(--linie);font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.clip:hover{box-shadow:0 14px 26px -22px rgba(21,35,46,.5)}
+.clip.on{border-color:var(--noapte);box-shadow:0 0 0 1px var(--noapte)}
+.clip .nr{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--t-cer);color:#2C6E8F;font:800 17px var(--d)}
+.clip.done .nr{background:var(--iarba);color:#fff}
+.clip b{display:block;font:700 17px/1.25 var(--d)}
+.clip small{display:block;font-size:14px;color:var(--ceata);margin-top:2px}
+.clip[disabled]{cursor:default;background:transparent;border-style:dashed}
+.clip[disabled] .nr{background:#EFE8DC;color:#9A9083}
+.clip[disabled] b{color:#8A8378}
+.tip{margin-top:20px;padding:18px 20px;border-radius:18px;background:var(--t-soare)}
+.tip b{display:block;font:700 16px var(--d);margin-bottom:4px}
+.tip p{margin:0;font-size:15px;color:#5A4A2B}
+.out{margin-top:20px;background:none;border:0;padding:0;font:700 14px var(--b);color:var(--ceata);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer{background:var(--brad);color:#E8F0EA;padding:24px var(--pad);font-size:14px;text-align:center}
+footer a{color:#fff;text-underline-offset:3px}
+@media (max-width:760px){
+ .stage{grid-template-columns:minmax(0,1fr);gap:22px}
+ .player{width:min(100%,calc((100svh - 120px) * 9 / 16));margin:0 auto}
+}
+</style></head>
+<body>
+<header><div class="in"><a class="wm" href="/">Just<b>Move</b></a><a class="back" href="/">← Înapoi la site</a></div></header>
+<main>
+ <p class="eyebrow"><i></i>Reboot 15 · online</p>
+ <h1>Clipurile tale, <span>de oriunde.</span></h1>
+
+ <p class="wait" id="wait">Se încarcă…</p>
+
+ <section class="login" id="login" hidden aria-labelledby="lt">
+  <h2 id="lt">Intră cu codul tău</h2>
+  <p>Codul l-ai primit de la noi după înscrierea la Reboot 15. Îl scrii o singură dată pe fiecare telefon sau laptop.</p>
+  <form id="lf" novalidate>
+   <label>Cod de acces<input name="cod" required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="REBOOT-XXXXXX"></label>
+   <p class="msg" id="lmsg" role="alert" hidden></p>
+   <button class="btn btn-sun" type="submit">Intră la clipuri</button>
+  </form>
+  <p class="fine">Nu ai cod sau nu merge? <a href="/contact">Scrie-ne</a> și te ajutăm.</p>
+ </section>
+
+ <section id="app" hidden>
+  <div class="stage">
+   <div class="player">
+    <video id="v" controls playsinline preload="metadata" controlslist="nodownload" oncontextmenu="return false"></video>
+    <div class="resume" id="resume" hidden><span id="rtext"></span><button type="button" id="rstart">De la început</button></div>
+   </div>
+   <div class="side">
+    <h2 id="ct"></h2>
+    <p class="meta" id="cm"></p>
+    <ol class="clips" id="list"></ol>
+    <div class="tip"><b>Înainte să începi</b><p>Fă-ți puțin loc în jur, pune telefonul sau laptopul la nivelul ochilor și ia o sticlă de apă lângă tine. Mergi în ritmul tău.</p></div>
+    <button class="out" type="button" id="out">Ieși de pe acest dispozitiv</button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>JustMove · Academia de Mișcare · <a href="/contact">Contact</a></footer>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var v=$('v'),clips=[],cur=null,lastSave=0;
+ function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ function getP(n){try{return JSON.parse(localStorage.getItem('r15:'+n))||{}}catch(e){return{}}}
+ function setP(n,p){try{localStorage.setItem('r15:'+n,JSON.stringify(p))}catch(e){}}
+
+ function show(list){
+  clips=list;$('wait').hidden=true;$('login').hidden=true;$('app').hidden=false;
+  var first=clips.find(function(c){return c.gata&&!getP(c.n).done})||clips.find(function(c){return c.gata});
+  render();if(first)pick(first.n,false);
+  else{$('ct').textContent='Primul clip vine în curând';$('cm').textContent='Te anunțăm când e gata.'}
+ }
+ function render(){
+  var ol=$('list');ol.innerHTML='';
+  clips.forEach(function(c){
+   var p=getP(c.n),li=document.createElement('li'),b=document.createElement('button');
+   b.type='button';b.className='clip'+(cur===c.n?' on':'')+(p.done?' done':'');
+   var st=!c.gata?'În curând':p.done?'Făcut ✓':(p.t>10?'Continui de la '+fmt(p.t):c.durata);
+   b.innerHTML='<span class="nr">'+(p.done?'✓':c.n)+'</span><span><b></b><small></small></span>';
+   b.querySelector('b').textContent=c.gata?(c.titlu||'Clipul '+c.n):'Clipul '+c.n;
+   b.querySelector('small').textContent=st;
+   if(!c.gata)b.disabled=true;else b.onclick=function(){pick(c.n,true)};
+   li.appendChild(b);ol.appendChild(li);
+  });
+ }
+ function pick(n,play){
+  var c=clips.find(function(x){return x.n===n});if(!c||!c.gata)return;
+  cur=n;$('ct').textContent=c.titlu||('Clipul '+n);
+  $('cm').textContent='Clipul '+n+' din '+clips.length+(c.durata?' · '+c.durata:'');
+  $('resume').hidden=true;
+  v.poster=c.poster||'';v.src=c.video;v.load();
+  var p=getP(n);
+  v.onloadedmetadata=function(){
+   if(p.t>10&&!p.done&&p.t<v.duration-20){v.currentTime=p.t;$('rtext').textContent='Continui de la '+fmt(p.t);$('resume').hidden=false}
+  };
+  if(play)v.play().catch(function(){});
+  render();
+  if(play&&window.innerWidth<760)document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ $('rstart').onclick=function(){v.currentTime=0;$('resume').hidden=true;v.play().catch(function(){})};
+ v.addEventListener('play',function(){setTimeout(function(){$('resume').hidden=true},2500)});
+ v.addEventListener('timeupdate',function(){
+  if(!cur||!v.duration)return;var now=Date.now();if(now-lastSave<4000)return;lastSave=now;
+  var p=getP(cur);p.t=v.currentTime;if(v.currentTime>v.duration*.92&&!p.done){p.done=true;setP(cur,p);render();return}setP(cur,p);
+ });
+ v.addEventListener('ended',function(){var p=getP(cur);p.done=true;p.t=0;setP(cur,p);render()});
+
+ function login(cod){
+  var btn=document.querySelector('#lf button'),m=$('lmsg');m.hidden=true;btn.disabled=true;
+  return fetch('/api/r15/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cod:cod})})
+   .then(function(r){return r.json()})
+   .then(function(d){btn.disabled=false;if(d.ok)show(d.clipuri);else{$('wait').hidden=true;$('login').hidden=false;m.textContent='Codul nu e corect. Verifică literele și încearcă din nou.';m.hidden=false}})
+   .catch(function(){btn.disabled=false;$('wait').hidden=true;$('login').hidden=false;m.textContent='Nu am putut verifica acum. Verifică internetul și încearcă din nou.';m.hidden=false});
+ }
+ $('lf').onsubmit=function(e){e.preventDefault();var c=this.cod.value.trim();if(c)login(c);else this.cod.focus()};
+ $('out').onclick=function(){fetch('/api/r15/iesire',{method:'POST'}).then(function(){location.reload()})};
+
+ var q=new URLSearchParams(location.search).get('cod');
+ if(q){history.replaceState(null,'',location.pathname);login(q);}
+ else fetch('/api/r15/clipuri').then(function(r){return r.json()}).then(function(d){if(d.ok)show(d.clipuri);else{$('wait').hidden=true;$('login').hidden=false}})
+  .catch(function(){$('wait').hidden=true;$('login').hidden=false});
+})();
+</script>
+</body></html>

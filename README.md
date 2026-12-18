@@ -28,3 +28,11 @@ Worker conectat la acest repo (Workers Builds), configurat prin `wrangler.jsonc`
 ## Reguli de conținut
 - Fără m-dash în texte.
 - Testimoniale și cifre doar reale; placeholderele rămân marcate `[DE COMPLETAT]`.
+
+## Reboot 15 (clipuri video pentru cursanți)
+
+- Clipurile stau în R2, bucket `justmove-video` (binding `VIDEO`), privat. Se servesc doar prin `/api/r15/media/...`, cu suport Range, și doar cu cookie de acces.
+- `/reboot15`: pagina cursanților. Intră cu un cod de acces (sau direct cu linkul `justmove.ro/reboot15?cod=COD`). Progresul (unde a rămas, clip făcut) se ține în browser.
+- `/reboot15-admin`: pagina de admin (noindex). Cu cheia de admin: urci clipurile 1-4 (în bucăți de 50 MB, poster și durată se fac automat) și setezi codurile de acces. Cheia nu e în repo, doar hash-ul ei în `worker/reboot15.js`.
+- Configurația (coduri + clipuri) e în R2: `reboot15/config.json`.
+- Clipurile se pregătesc pentru web cu ffmpeg: H.264 CRF 22, max 6 Mbps, AAC 128k, `+faststart` (~500 MB pentru 20 de minute la 1080p).
