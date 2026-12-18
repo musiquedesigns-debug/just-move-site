@@ -34,15 +34,27 @@ async function loadVoice() {
 function CFG_PATH(p) { return (window.JM.base || '') + p; }
 async function unlockAudio() {
   try {
-    V.ctx = V.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    // iPhone: fără asta, vocea tace când telefonul e pe silențios
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+    if (!V.ctx) { V.ctx = new (window.AudioContext || window.webkitAudioContext)(); V.ctx.onstatechange = soundState; }
+    // un sunet mut pornit chiar în atingere deblochează audio pe iOS
+    const b = V.ctx.createBuffer(1, 1, 22050), z = V.ctx.createBufferSource(); z.buffer = b; z.connect(V.ctx.destination); z.start(0);
     await V.ctx.resume();
     if (!V.buf && V.raw) V.buf = await V.ctx.decodeAudioData(V.raw.slice(0));
   } catch (e) { console.warn(e); }
+  soundState();
 }
+// dacă browserul a oprit sunetul (de ex. după întrebarea pentru cameră), apare butonul „Pornește sunetul"
+function soundState() { const b = $('sndBtn'); if (b) b.hidden = V.muted || (V.ctx && V.ctx.state === 'running' && !!V.buf) || mode === 'home' || mode === 'res'; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && V.ctx && V.ctx.state !== 'running') V.ctx.resume().catch(() => { }).finally(soundState); });
 // pri: 1 sfat, 2 numărătoare, 3 sistem. O replică nouă de prioritate mai mică nu o întrerupe pe cea curentă.
 function say(id, pri = 1, gap = 0) {
-  if (window.JM.debug) console.log('say', id, !!V.buf, !!V.map?.[id]);
-  if (V.muted || !V.buf || !V.map?.[id]) return 0;
+  if (window.JM.debug) console.log('say', id, !!V.buf, !!V.map?.[id], V.ctx?.state);
+  if (!V.map?.[id]) return 0;
+  if (V.muted || !V.buf || V.ctx?.state !== 'running') { // nu se aude acum: păstrăm ritmul, cerem o atingere pentru sunet
+    if (V.ctx && V.ctx.state !== 'running') V.ctx.resume().catch(() => { }).finally(soundState);
+    soundState(); return V.map[id][1];
+  }
   const t = now();
   if (gap && t - (V.last[id] || -99) < gap) return 0;
   if (t < V.until && pri < V.pri) return 0;
@@ -107,8 +119,8 @@ const R = { st: 'up', d: 0, peak: null, tPeak: 0, still: 0 };
 let smooth = null;
 
 function clock() { // cu video-antrenor (Cătălin), ceasul e chiar video-ul
-  if (ex.video && (mode === 'run' || mode === 'pause')) return $('coachVid').currentTime - (ex.video.start || 0);
-  return (mode === 'pause' ? pausedAt : now()) - t0 - pausedTot;
+  if (ex.video && (mode === 'run' || mode === 'pause' || mode === 'menu')) return $('coachVid').currentTime - (ex.video.start || 0);
+  return (mode === 'pause' || mode === 'menu' ? pausedAt : now()) - t0 - pausedTot;
 }
 function bottoms() { return ex.video?.bottoms || Array.from({ length: ex.reps }, (_, k) => k * ex.T + ex.bot); }
 
@@ -121,6 +133,7 @@ async function startCamera() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     vid.srcObject = stream; vid.muted = true; await vid.play();
+    try { await V.ctx?.resume(); } catch (e) { }
     live = true; enterSetup();
   } catch (e) {
     console.warn(e);
@@ -145,7 +158,8 @@ function resetGame() {
   popup('', ''); drawBar(-1); $('combo').textContent = ''; $('pauseBox').hidden = true;
 }
 function enterSetup() {
-  resetGame(); show('play'); mountCoach($('coachSlot')); sizeOv();
+  resetGame(); show('play'); mountCoach($('coachSlot')); sizeOv(); $('menuBox').hidden = true; soundState();
+  try { if (history.state?.jm !== 1) history.pushState({ jm: 1 }, ''); } catch (e) { }
   const cv = $('coachVid'); cv.hidden = !ex.video; if (ex.video && !cv.src.endsWith(ex.video.src)) cv.src = ex.video.src;
   vid.classList.toggle('m', live);
   mode = 'setup'; setStage('setup');
@@ -158,12 +172,34 @@ function stopAll() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   vid.pause(); vid.removeAttribute('src'); vid.srcObject = null; vid.load();
   try { V.src?.stop(); } catch (e) { }
-  mode = 'home'; show('home'); coach.setExercise(exId);
+  mode = 'home'; show('home'); coach.setExercise(exId); soundState();
 }
-$('stop').addEventListener('click', stopAll);
+/* ---------- pauză / ieșire ---------- */
+let menuPrev = null;
+function openMenu() {
+  if (!['setup', 'intro', 'count', 'run', 'pause'].includes(mode)) return;
+  menuPrev = mode; if (mode === 'run') pausedAt = now();
+  mode = 'menu'; $('menuBox').hidden = false; $('pauseBox').hidden = true;
+  try { V.src?.stop(); } catch (e) { } V.until = 0;
+  if (ex.video) $('coachVid').pause(); if (!live) vid.pause();
+}
+function closeMenu() {
+  const t = now(); $('menuBox').hidden = true; if (!live) vid.play().catch(() => { });
+  if (menuPrev === 'run' || menuPrev === 'pause') { pausedTot += t - pausedAt; mode = 'run'; lostSince = 0; say('resume', 3); if (ex.video) $('coachVid').play().catch(() => { }); }
+  else if (menuPrev === 'intro' || menuPrev === 'count') { mode = 'count'; cdStart = t; setStage('count'); popup('', ''); }
+  else mode = menuPrev || 'setup';
+}
+$('pauseBtn').addEventListener('click', openMenu);
+$('mResume').addEventListener('click', closeMenu);
+$('mRestart').addEventListener('click', () => { $('menuBox').hidden = true; if (!live) { vid.currentTime = 0; vid.play().catch(() => { }); } enterSetup(); });
+$('mExit').addEventListener('click', () => { $('menuBox').hidden = true; stopAll(); });
+$('sndBtn').addEventListener('click', async () => { await unlockAudio(); if (mode === 'setup') say(ex.kind === 'hold' ? 'plank_place' : 'place', 3); });
+addEventListener('keydown', e => { if ((e.key === 'Escape' || e.key === ' ') && !$('play').hidden) { e.preventDefault(); mode === 'menu' ? closeMenu() : openMenu(); } });
+// butonul „înapoi" al telefonului deschide pauza, nu închide pagina
+addEventListener('popstate', () => { if (!$('play').hidden && mode !== 'res') { openMenu(); try { history.pushState({ jm: 1 }, ''); } catch (e) { } } });
 $('back').addEventListener('click', stopAll);
 $('again').addEventListener('click', () => { if (live) startCamera(); else { vid.currentTime = 0; vid.play().catch(() => { }); enterSetup(); } });
-$('mute').addEventListener('click', () => { V.muted = !V.muted; $('mute').setAttribute('aria-pressed', V.muted); if (V.muted) try { V.src?.stop(); } catch (e) { } });
+$('mute').addEventListener('click', async () => { V.muted = !V.muted; $('mute').setAttribute('aria-pressed', V.muted); if (V.muted) { try { V.src?.stop(); } catch (e) { } V.until = 0; } else await unlockAudio(); soundState(); });
 
 /* ---------- ecranul de pregătire ---------- */
 const HINT = { back: ['Fă un pas în spate', 'back'], closer: ['Vino un pas mai aproape', 'closer'], center: ['Mută-te spre mijloc', 'center'],
@@ -454,6 +490,7 @@ function loop() {
     if (popT && t > popT) { popup('', ''); popT = 0; }
   }
   // HUD
+  $('mute').classList.toggle('talk', !V.muted && t < V.until);
   shown += (score - shown) * .2; if (Math.abs(score - shown) < 1) shown = score;
   $('score').textContent = Math.round(shown).toLocaleString('ro-RO');
   $('combo').textContent = combo >= 2 ? `Combo x${combo}` : '';
