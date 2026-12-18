@@ -6,7 +6,11 @@ Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
 - `public/` e ce se vede online (Cloudflare servește acest folder): `index.html`, `media/`, `fonts/`.
 - `src/` e sursa: `template.html` (HTML + CSS) și `app.js` (date + logică).
 - `src/legal/build_legal.py` generează `public/termeni.html` și `public/confidentialitate.html`.
-- `public/challenge/` e trackerul personal „2 Week Challenge” (justmove.ro/challenge), nelegat din meniu, noindex. Se poate pune pe ecranul telefonului; datele stau doar pe telefonul fiecăruia (localStorage), nu pe server.
+- `public/challenge/` e aplicația „Challenge” (justmove.ro/challenge), nelegată din meniu, noindex. Se instalează pe telefon; datele stau doar pe telefonul fiecăruia (localStorage), nu pe server.
+  - `challenge/creeaza/` e pagina antrenorului: alege numele, durata (7/14/21/30 zile), obiceiurile și mesele, apoi primește linkul personal + cod QR.
+  - Planul clientului stă în link (`?p=` = JSON în base64url). `challenge/lib.js` are biblioteca de obiceiuri, cu poza fiecăruia în `challenge/img/p-<id>.webp`.
+  - `/api/challenge-manifest` (în `worker/index.js`) dă manifestul cu linkul personal, ca aplicația instalată să se deschidă cu planul clientului.
+  - Butonul „Accountability” face o poză PNG cu ziua sau săptămâna și o trimite prin share (WhatsApp).
 
 ## Cum faci o modificare
 1. Editezi `src/template.html` sau `src/app.js`.

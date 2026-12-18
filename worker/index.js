@@ -104,11 +104,44 @@ ${tel ? `<p style="margin:18px 0 0"><a href="tel:${esc(tel)}" style="display:inl
   }
 }
 
+// Manifestul aplicației Challenge pentru linkul personal al fiecărui client (/challenge/?p=...):
+// telefonul instalează aplicația cu planul clientului în link, ca să se deschidă mereu cu el.
+const CH_TITLE = { 7: '1 Week Challenge', 14: '2 Week Challenge', 21: '3 Week Challenge', 30: '30 Day Challenge' };
+export function challengeManifest(url) {
+  const p = url.searchParams.get('p') || '';
+  const ok = /^[A-Za-z0-9_-]{8,2400}$/.test(p);
+  let name = 'Challenge', id = '/challenge/';
+  if (ok) {
+    id = '/challenge/?p=' + p.slice(0, 40);
+    try {
+      const bin = atob(p.replace(/-/g, '+').replace(/_/g, '/'));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+      const n = clean(o && o.n, 30).replace(/[<>]/g, '');
+      const t = CH_TITLE[+(o && o.d)] || CH_TITLE[14];
+      name = n ? `${t} · ${n}` : t;
+      if (o && typeof o.i === 'string' && /^[a-z0-9]{4,16}$/.test(o.i)) id = '/challenge/?i=' + o.i;
+    } catch { /* link stricat: manifest simplu */ }
+  }
+  const manifest = {
+    name, short_name: 'Challenge', id, start_url: ok ? '/challenge/?p=' + p : '/challenge/', scope: '/challenge/',
+    display: 'standalone', background_color: '#FBF6EE', theme_color: '#E1F2E4', lang: 'ro',
+    icons: [
+      { src: '/challenge/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/challenge/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/challenge/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+  return new Response(JSON.stringify(manifest), {
+    headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=3600' },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/form') return handleForm(request, env);
     if (url.pathname.startsWith('/api/r15/')) return handleReboot15(request, env, url);
+    if (url.pathname === '/api/challenge-manifest') return challengeManifest(url);
     return env.ASSETS.fetch(request);
   },
 };

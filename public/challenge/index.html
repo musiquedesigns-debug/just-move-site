@@ -6,7 +6,8 @@
 <title>2 Week Challenge</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E1F2E4">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" id="mf" href="manifest.webmanifest">
+<script>try{var q=new URLSearchParams(location.search).get("p");if(q&&/^[A-Za-z0-9_-]{8,2400}$/.test(q))document.getElementById("mf").href="/api/challenge-manifest?p="+q}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -29,6 +30,7 @@
 --d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--nisip);color:var(--noapte);font:500 17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{font-family:var(--d);margin:0;letter-spacing:-.025em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
@@ -89,7 +91,7 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}button{font:inherit
 <header class="hero" id="hero">
   <div class="w">
     <div class="topbar">
-      <div class="wm">2 Week <b>Challenge</b></div>
+      <div class="wm" id="wm">2 Week <b>Challenge</b></div>
       <div class="streak" title="Zile complete la rând"><img src="img/flacara.webp" alt="" width="34" height="34"><b id="streak">0</b><small id="streakL">zile la rând</small></div>
     </div>
     <div class="hday">
@@ -98,7 +100,7 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}button{font:inherit
       <div class="sub" id="dSub"></div>
     </div>
     <div class="prog" aria-live="polite"><div class="pl"><b id="cnt">0 din 9</b><span id="cntL">bife azi</span></div><div class="pb"><i id="pbar"></i></div></div>
-    <div class="trail"><div class="lg"><b>Drumul de 14 zile</b><span>Atinge o zi ca s-o deschizi</span></div><div class="days14" id="stones" role="group" aria-label="Cele 14 zile"></div></div>
+    <div class="trail"><div class="lg"><b id="trailL">Drumul de 14 zile</b><span>Atinge o zi ca s-o deschizi</span></div><div class="days14" id="stones" role="group" aria-label="Zilele challenge-ului"></div></div>
   </div>
   <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 260 20 520 20 760 46 S 1220 70 1440 30 V90 H0Z"/></svg>
 </header>
@@ -221,7 +223,7 @@ input.tx{min-height:50px}
 .dr .sc{font:700 13px var(--b);color:var(--ceata);font-variant-numeric:tabular-nums}
 .dr .sc.ok{color:var(--iarba)}
 .srow{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--linie);font-size:15.5px}
-.srow:first-of-type{border-top:0}
+.jh+.srow{border-top:0}
 .srow>span{color:var(--ceata);font-weight:600}
 .srow>b{font:700 15.5px var(--b);text-align:right}
 .srow.tap b::after{content:"›";margin-left:8px;color:var(--ceata);font-weight:500}
@@ -235,6 +237,38 @@ button.srow{width:100%;border-left:0;border-right:0;border-bottom:0;background:n
 .btn.warn{background:var(--mandarina);color:#fff}.btn.warn:hover{background:#D65A31}
 .srow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 </style>
+<style>
+.acc{margin:40px 0 0;background:var(--hartie);border:1px solid var(--linie);border-radius:24px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.acc::before{content:"";position:absolute;right:-56px;top:-56px;width:120px;height:120px;border-radius:50%;background:var(--t-iarba)}
+.acc>*{position:relative}
+.acc h2{font-size:28px;font-weight:700;line-height:1.08;margin:10px 0 6px;max-width:15em}
+.acc .lead{color:var(--ceata);font-size:15.5px;margin-bottom:16px}
+.accb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.alt{background:var(--hartie);border:1.5px solid var(--linie)}.btn.alt:hover{background:var(--nisip)}
+.sxp{background:var(--hartie);border:1px solid var(--linie);border-radius:18px;padding:10px;margin:4px 0 0;display:grid;place-items:center;min-height:200px}
+.sxp img{width:100%;max-height:52vh;object-fit:contain;border-radius:10px}
+.sxp p{color:var(--ceata);font-size:15px}
+.seg.two{grid-template-columns:1fr 1fr;margin-bottom:12px}
+.seg.two .tab{min-height:48px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--hartie);border:1px solid var(--linie);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--soare);display:grid;place-items:center;font:800 16px var(--d)}
+.steps b{font-weight:700}
+.hnote{font-size:14px;color:var(--ceata);margin:12px 0 0}
+.meals.m3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meals.m3 .meal{padding:12px;min-height:120px;border-radius:16px}
+.meals.m3 .meal b{font-size:17px}
+.meals.m3 .mh{flex-direction:column;align-items:flex-start;gap:0}
+.meals.m3 .mi img{width:32px;height:32px}
+.tiles.c1{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+</style>
+  <section class="acc" id="acc" aria-labelledby="accT">
+    <p class="eyebrow" style="--c:var(--iarba)"><i></i>Accountability</p>
+    <h2 id="accT">Arată-i lui Cătălin cum merge</h2>
+    <p class="lead">Trimiți o poză cu progresul tău. Notițele rămân doar la tine.</p>
+    <div class="accb"><button class="btn" id="shDay">Ziua de azi</button><button class="btn alt" id="shWeek">Săptămâna</button></div>
+  </section>
+
   <section class="jr" aria-labelledby="eh" style="--c:var(--mandarina)">
     <p class="eyebrow"><i></i>Jurnal</p>
     <h2 id="eh">Cum a mers până acum</h2>
@@ -250,8 +284,11 @@ button.srow{width:100%;border-left:0;border-right:0;border-bottom:0;background:n
     <div class="jc" aria-label="Setări">
       <div class="jh"><b>Setări</b></div>
       <label class="srow tap"><span>Prima zi</span><b id="startL">18 dec 2026</b><input type="date" id="start" aria-label="Prima zi a challenge-ului"></label>
-      <div class="srow"><span>Salvare</span><b id="where">Contul tău Claude</b></div>
-      <div class="srow"><span>Remindere</span><b>08:41 · 14:42 · 21:45</b></div>
+      <div class="srow"><span>Durata</span><b id="durL">14 zile</b></div>
+      <div class="srow" id="coachR"><span>Antrenor</span><b id="coachL">Cătălin</b></div>
+      <div class="srow"><span>Salvare</span><b id="where">Pe acest telefon</b></div>
+      <div class="srow" id="remR"><span>Remindere</span><b>08:41 · 14:42 · 21:45</b></div>
+      <button class="srow tap" id="instR" type="button" hidden><span>Aplicația</span><b>Pune-o pe telefon</b></button>
       <button class="srow rst" id="reset" type="button"><span>Ia-o de la capăt</span><b>Resetează</b></button>
     </div>
   </section>
@@ -266,7 +303,7 @@ footer .wm{color:var(--crem)}footer .wm b{color:var(--soare)}
 </style>
 <footer>
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V30 C 1220 70 1000 46 760 46 S 260 20 0 60Z"/></svg>
-  <div class="w"><div class="wm">2 Week <b>Challenge</b></div><p>Ascultă-ți corpul. Dacă apar crampe sau diaree, redu dozele.</p></div>
+  <div class="w"><div class="wm" id="fwm">2 Week <b>Challenge</b></div><p id="fnote">Ascultă-ți corpul. Dacă apar crampe sau diaree, redu dozele.</p></div>
 </footer>
 
 <style>
@@ -369,35 +406,62 @@ footer .wm{color:var(--crem)}footer .wm b{color:var(--soare)}
     <button class="lnk" id="rsNo">Nu, păstrez tot</button>
   </div>
 </div>
+<div class="sheet" id="share" hidden>
+  <div class="scrim" data-close></div>
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="sxT">
+    <div class="grab"></div>
+    <p class="eyebrow" style="--c:var(--iarba)"><i></i>Accountability</p>
+    <h3 id="sxT">Trimite-i lui Cătălin</h3>
+    <p class="lead" id="sxL">Alegi ce trimiți. Notițele tale nu apar în poză.</p>
+    <nav class="seg two" id="sxSeg"><button class="tab" data-k="day" aria-selected="true"><b>Ziua de azi</b></button><button class="tab" data-k="week" aria-selected="false"><b>Săptămâna</b></button></nav>
+    <div class="sxp"><img id="sxImg" alt="Poza care se trimite" hidden><p id="sxWait">Se pregătește poza…</p></div>
+    <div class="foot"><button class="btn" id="sxGo" disabled>Trimite</button><button class="lnk" id="sxSave">Salvează poza</button></div>
+  </div>
+</div>
+<div class="sheet" id="hello" hidden>
+  <div class="scrim" data-close></div>
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="hiT">
+    <div class="grab"></div>
+    <p class="eyebrow"><i></i>Bun venit</p>
+    <h3 id="hiT">Salut!</h3>
+    <p class="lead" id="hiP"></p>
+    <h4>Pune-l pe ecranul telefonului</h4>
+    <ol class="steps" id="hiSteps"></ol>
+    <p class="hnote">Datele tale rămân doar pe telefonul tău. Bifează din aplicația de pe ecran, nu din browser, ca să nu ai progresul în două locuri.</p>
+    <div class="foot"><button class="btn" id="hiInst" hidden>Instalează aplicația</button><button class="btn" id="hiOk">Am înțeles</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" aria-live="polite"><img src="img/check.webp" alt="" width="40" height="40"><div><strong id="toT"></strong><small id="toS"></small></div><button id="toU" hidden>Anulează</button></div>
 
+<script src="lib.js"></script>
 <script>
 {
-const PH=[
-  {k:"dim",t:"Dimineața",items:[
-    {id:"dans",t:"Dans 5 min",h:"pe muzica ta"},
-    {id:"turmeric",t:"Turmeric",h:"stomac gol"},
-    {id:"neem",t:"Neem",h:"pudră, cu apă"}]},
-  {k:"zi",t:"Peste zi",items:[
-    {id:"mese",t:"Doar 2 mese",h:"fără alte mese"},
-    {id:"raw",t:"50% raw",h:"jumătate crud"},
-    {id:"branza",t:"Fără brânză",h:"doar parmezan"},
-    {id:"ghimbir",t:"Ceai de ghimbir",h:"cald"}]},
-  {k:"sea",t:"Seara",items:[
-    {id:"stop",t:"Stop mâncare",h:"cu 4 ore înainte de somn"},
-    {id:"triphala",t:"Triphala",h:"înainte de culcare"}]}
-];
-const INFO={
-  dans:[["Când","Dimineața, după trezire"],["Cât","5 minute"],["Cum","Pui muzica ta și te miști liber. Fără pași, fără reguli."]],
-  turmeric:[["Când","Dimineața, pe stomacul gol"],["Cât","Un vârf de linguriță, cam 2 g, cum ți-ai notat"],["Cum","Pe limbă sau amestecat în puțină apă"],["!","Dacă îți irită stomacul, ia-l lângă micul dejun. Dacă iei anticoagulante, întreabă întâi farmacistul."]],
-  neem:[["Când","Dimineața"],["Cât","Un vârf de linguriță, cam 2 g"],["Cum","Pudră din frunze de neem, pe limbă sau cu apă"],["!","Doar pudră de frunze, niciodată ulei de neem înghițit. Dacă iei medicamente pentru glicemie, întreabă întâi farmacistul."]],
-  mese:[["Când","Toată ziua"],["Cât","2 mese"],["Cum","Mănânci de două ori pe zi. Între mese, doar apă și ceai."],["Bifezi","Seara, dacă ziua a avut doar 2 mese"]],
-  raw:[["Când","La fiecare masă"],["Cât","Jumătate din farfurie"],["Cum","Salate, legume crude, fructe, semințe. Restul poate fi gătit."],["Bifezi","Seara, dacă a ieșit jumătate crud"]],
-  branza:[["Când","Toată ziua"],["Cum","Scoți brânza din meniu. Singura excepție e parmezanul."],["Bifezi","Seara, dacă n-ai mâncat altă brânză"]],
-  ghimbir:[["Când","Oricând în timpul zilei"],["Cât","O cană sau mai multe"],["Cum","Câteva felii de ghimbir proaspăt în apă fierbinte, 5-10 minute. Lămâia e opțională."]],
-  stop:[["Când","Seara"],["Cât","Ultima masă cu 4 ore înainte de somn"],["Cum","Dacă te culci la 23:00, ultima masă e până la 19:00. După aceea, doar apă sau ceai."]],
-  triphala:[["Când","Seara, înainte de culcare"],["Cât","Un vârf de linguriță"],["Cum","Pe limbă sau cu apă"],["!","E ușor laxativă. Dacă apar crampe sau diaree, redu doza."]]
-};
+const L=window.TWC_LIB,HAB=Object.fromEntries(L.habits.map(x=>[x.id,x]));
+const fromB64=q=>new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
+const clip=(v,n)=>typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,n):"";
+const CFG={n:"",s:"",d:L.def.d,h:L.def.h.slice(),m:L.def.m,w:"",c:L.def.c,i:""};
+let CUSTOM=false,BADLINK=false;
+try{
+  const q=new URLSearchParams(location.search).get("p");
+  if(q){
+    const o=JSON.parse(fromB64(q));
+    if(!o||typeof o!=="object")throw 0;
+    const h=Array.isArray(o.h)?[...new Set(o.h.filter(x=>HAB[x]))].slice(0,12):[];
+    if(!h.length)throw 0;
+    CFG.h=h;CFG.n=clip(o.n,30);CFG.c=clip(o.c,30);
+    CFG.d=L.durations.includes(+o.d)?+o.d:14;
+    CFG.m=h.includes("mese")?2:(+o.m===3?3:2);
+    CFG.w=typeof o.w==="string"?o.w.replace(/\D/g,"").slice(0,15):"";
+    CFG.s=typeof o.s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.s)?o.s:"";
+    CFG.i=typeof o.i==="string"&&/^[a-z0-9]{4,16}$/.test(o.i)?o.i:"";
+    if(!CFG.i){let x=0;for(const ch of q)x=(x*31+ch.charCodeAt(0))>>>0;CFG.i="h"+x.toString(36)}
+    CUSTOM=true;
+  }
+}catch(e){BADLINK=true}
+const D=CFG.d,MK=Array.from({length:CFG.m},(_,i)=>"m"+(i+1)),COACH=CFG.c||"antrenorul tău",LUI=CFG.c?"lui "+CFG.c:"antrenorului tău";
+const PH=L.phases.map(([k,t])=>({k,t,items:CFG.h.filter(id=>HAB[id].p===k).map(id=>({id,t:HAB[id].t,h:HAB[id].h}))})).filter(p=>p.items.length||p.k!=="dim");
+const INFO=Object.fromEntries(CFG.h.map(id=>[id,HAB[id].f]));
+const TITLE=D===7?["1 Week","Challenge"]:D===14?["2 Week","Challenge"]:D===21?["3 Week","Challenge"]:["30 Day","Challenge"];
 const EM=[["bucurie","Bucurie"],["liniste","Liniște"],["impacare","Împăcare"],["recunostinta","Recunoștință"],["usurare","Ușurare"],["afectiune","Nevoie de afecțiune"],["tristete","Tristețe"],["neliniste","Neliniște"],["vinovatie","Vinovăție"],["frustrare","Frustrare"],["nervi","Nervi"],["furie","Furie"]];
 const EMN=Object.fromEntries(EM);
 const WHY=[["foame","Foame reală"],["stres","Stres"],["plictiseala","Plictiseală"],["social","Social"],["obicei","Obicei"]];
@@ -407,10 +471,12 @@ const BN=Object.fromEntries(BODY);
 const SC=[{k:"e",t:"Energie"},{k:"d",t:"Digestie"},{k:"s",t:"Stare"}];
 const IDS=PH.flatMap(p=>p.items.map(i=>i.id));
 const ITEM=Object.fromEntries(PH.flatMap(p=>p.items.map(i=>[i.id,Object.assign({p:p},i)])));
-const N=IDS.length,LKEY="twc-v1";
-const SEQ={dim:["dans","turmeric","neem","ghimbir","m1","m2","raw","branza","mese","stop","triphala","review"],
-           zi:["ghimbir","m1","m2","raw","branza","mese","stop","triphala","review","dans","turmeric","neem"],
-           sea:["stop","m1","m2","ghimbir","raw","branza","mese","triphala","review","dans","turmeric","neem"]};
+const N=IDS.length,LKEY=CUSTOM?"twc-c-"+CFG.i:"twc-v1";
+const GRP=k=>{const p=PH.find(x=>x.k===k),h=p?p.items.map(i=>i.id):[];return k==="zi"?MK.concat(h):k==="sea"?h:h};
+const SEQ={dim:[...GRP("dim"),...GRP("zi"),...GRP("sea"),"review"],
+           zi:[...GRP("zi"),...GRP("sea"),"review",...GRP("dim")],
+           sea:[...GRP("sea"),...GRP("zi"),"review",...GRP("dim")]};
+const isMeal=s=>/^m[1-3]$/.test(s);
 const ORD={dim:0,zi:1,sea:2};
 const $=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,"0");
@@ -432,25 +498,25 @@ const timers={},busy={},again={};
 
 const pick=(a,dict)=>Array.isArray(a)?a.filter(i=>dict[i]):[];
 const mealOf=x=>({em:pick(x&&x.em,EMN),w:pick(x&&x.w,WN),b:pick(x&&x.b,BN),n:x&&typeof x.n==="string"?x.n:"",t:x&&typeof x.t==="string"&&/^\d\d:\d\d$/.test(x.t)?x.t:""});
-const norm=x=>{x=x||{};const c={};if(x.c&&typeof x.c==="object")for(const k of IDS)if(x.c[k])c[k]=true;return{c,e:+x.e||0,d:+x.d||0,s:+x.s||0,n:typeof x.n==="string"?x.n:"",m1:mealOf(x.m1),m2:mealOf(x.m2)}};
+const norm=x=>{x=x||{};const c={};if(x.c&&typeof x.c==="object")for(const k of IDS)if(x.c[k])c[k]=true;return{c,e:+x.e||0,d:+x.d||0,s:+x.s||0,n:typeof x.n==="string"?x.n:"",m1:mealOf(x.m1),m2:mealOf(x.m2),m3:mealOf(x.m3)}};
 const get=n=>S.days[n]||norm();
 const own=n=>S.days[n]||(S.days[n]=norm());
 const done=n=>{const c=get(n).c;return IDS.filter(i=>c[i]).length};
 const pdone=(n,p)=>{const c=get(n).c;return p.items.filter(i=>c[i.id]).length};
 const cur=()=>dayDiff(S.start||today(),today())+1;
-const clamp=n=>Math.min(14,Math.max(1,n));
+const clamp=n=>Math.min(D,Math.max(1,n));
 const avg=n=>{const d=get(n),v=[d.e,d.d,d.s].filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
-const autoPhase=()=>{const h=new Date().getHours();return h<11?"dim":h<18?"zi":"sea"};
+const autoPhase=()=>{const h=new Date().getHours(),k=h<11?"dim":h<18?"zi":"sea";return PH.some(p=>p.k===k)?k:"zi"};
 const hasMeal=m=>!!(m.em.length||m.w.length||m.b.length||m.n.trim()||m.t);
 const reviewed=n=>{const d=get(n);return !!(d.e||d.d||d.s)};
-const stepDone=(n,s)=>s==="m1"||s==="m2"?hasMeal(get(n)[s]):s==="review"?reviewed(n):!!get(n).c[s];
+const stepDone=(n,s)=>isMeal(s)?hasMeal(get(n)[s]):s==="review"?reviewed(n):!!get(n).c[s];
 
 function build(){
-  $("stones").innerHTML=Array.from({length:14},(_,i)=>'<button class="st" data-d="'+(i+1)+'"><b>'+(i+1)+'</b></button>').join("");
+  $("stones").innerHTML=Array.from({length:D},(_,i)=>'<button class="st" data-d="'+(i+1)+'"><b>'+(i+1)+'</b></button>').join("");
   $("tabs").innerHTML=PH.map(p=>'<button class="tab" role="tab" data-p="'+p.k+'" aria-selected="false"><b>'+p.t+'</b><span>0 din '+p.items.length+'</span></button>').join("");
   $("phases").innerHTML=PH.map(p=>{
     let h='<div class="ph" data-p="'+p.k+'" role="tabpanel"><div class="tiles'+(p.items.length===3?' c3':'')+'">'+p.items.map(i=>'<div class="tile" data-id="'+i.id+'"><button class="tb" role="checkbox" aria-checked="false" data-id="'+i.id+'"><span class="pw"><img class="pic" src="img/p-'+i.id+'.webp" alt="" width="480" height="600" loading="lazy"><span class="ck" aria-hidden="true"><img src="img/check.webp" alt="" width="36" height="36"></span></span><b>'+i.t+'</b>'+(i.h?'<small>'+i.h+'</small>':'')+'</button><button class="inf" data-info="'+i.id+'" aria-label="Cum se face: '+i.t+'">i</button></div>').join("")+'</div>';
-    if(p.k==="zi")h+='<div class="blk" style="--c:var(--mandarina)"><p class="eyebrow"><i></i>După masă</p><h3>Cum te-ai simțit?</h3><p class="lead">După ce mănânci, atinge masa. Durează zece secunde.</p><div class="meals"><button class="meal" data-m="1"></button><button class="meal" data-m="2"></button></div></div>';
+    if(p.k==="zi")h+='<div class="blk" style="--c:var(--mandarina)"><p class="eyebrow"><i></i>După masă</p><h3>Cum te-ai simțit?</h3><p class="lead">După ce mănânci, atinge masa. Durează zece secunde.</p><div class="meals'+(MK.length===3?' m3':'')+'">'+MK.map(k=>'<button class="meal" data-m="'+k.slice(1)+'"></button>').join("")+'</div></div>';
     if(p.k==="sea")h+='<div class="blk card" id="review" style="--c:var(--cer)"><p class="eyebrow"><i></i>Încheierea zilei</p><h3>Cum a fost ziua?</h3><p class="lead">1 înseamnă slab, 5 înseamnă foarte bine.</p>'+SC.map(s=>'<div class="scl"><b>'+s.t+'</b><div class="opts" role="group" aria-label="'+s.t+'">'+[1,2,3,4,5].map(v=>'<button aria-pressed="false" data-k="'+s.k+'" data-v="'+v+'">'+v+'</button>').join("")+'</div></div>').join("")+'<label class="l" for="note">Notă scurtă</label><textarea id="note" placeholder="Corp, somn, poftă, minte."></textarea></div>';
     return h+'</div>';
   }).join("");
@@ -477,7 +543,7 @@ function nextStep(){
 
 function paintNow(){
   const sec=$("now"),c=cur();
-  if(view!==c||c<1||c>14){sec.hidden=true;$("allT").textContent="Ziua "+view;return}
+  if(view!==c||c<1||c>D){sec.hidden=true;$("allT").textContent="Ziua "+view;return}
   sec.hidden=false;$("allT").textContent="Toată ziua";
   const s=nextStep();nowStep=s;
   const key=String(s);
@@ -488,9 +554,9 @@ function paintNow(){
   if(s===null){
     img.src="img/trofeu.webp";img.classList.add("ic");
     eb.textContent="Azi";T.textContent="Ziua e completă";H.textContent="Toate bifele, mesele și nota de seară. Mâine continui seria.";
-    go.hidden=true;alt.hidden=true;return;
+    go.textContent="Trimite-i "+LUI+" ziua";alt.hidden=true;return;
   }
-  if(s==="m1"||s==="m2"){
+  if(isMeal(s)){
     const k=s.slice(1);
     img.src="img/p-mese.webp";
     eb.textContent="După masă";T.textContent="Masa "+k;H.textContent="Când termini de mâncat, spune cum te simți.";
@@ -521,10 +587,10 @@ function paint(){
   const c=cur(),v=view,dn=done(v),full=dn===N,day=get(v);
   const dt=dateOf(v);
   $("eb").textContent=(v===c?"Azi · ":"")+ZILE[dt.getDay()]+" "+dt.getDate()+" "+LUNI[dt.getMonth()];
-  $("dTitle").firstChild.textContent="Ziua "+v;
+  $("dTitle").firstChild.textContent="Ziua "+v;$("dTitle").lastChild.textContent="din "+D;
   const sub=$("dSub");sub.textContent="";
   if(c<1&&v===1){const t=document.createElement("p");t.className="eyebrow";t.textContent="Începe pe "+fmt(S.start);sub.append(t)}
-  if(v!==c&&c>=1&&c<=14){const b=document.createElement("button");b.className="back";b.id="back";b.textContent="Înapoi la azi";sub.append(b)}
+  if(v!==c&&c>=1&&c<=D){const b=document.createElement("button");b.className="back";b.id="back";b.textContent="Înapoi la azi";sub.append(b)}
   $("cnt").textContent=full?"Ziua e completă ✓":dn+" din "+N;
   $("cntL").textContent=full?"":v===c?"bife azi":"bife";
   $("pbar").style.width=(dn/N*100)+"%";
@@ -537,15 +603,15 @@ function paint(){
     b.setAttribute("aria-label","Ziua "+d+", "+x+" din "+N+(d===c?", azi":""));
     b.setAttribute("aria-pressed",d===v?"true":"false");
   });
-  document.querySelectorAll(".tab").forEach(b=>{
-    const p=PH.find(q=>q.k===b.dataset.p),x=pdone(v,p),all=x===p.items.length;
+  document.querySelectorAll("#tabs .tab").forEach(b=>{
+    const p=PH.find(q=>q.k===b.dataset.p),n=p.items.length,x=pdone(v,p),all=n>0&&x===n;
     b.setAttribute("aria-selected",p.k===phase?"true":"false");
     b.classList.toggle("ok",all);
-    b.querySelector("span").textContent=all?"gata ✓":x+" din "+p.items.length;
+    b.querySelector("span").textContent=n===0?(p.k==="sea"?"nota zilei":"mesele"):all?"gata ✓":x+" din "+n;
   });
   document.querySelectorAll(".ph").forEach(el=>el.classList.toggle("on",el.dataset.p===phase));
   document.querySelectorAll(".tile").forEach(t=>{const on=!!day.c[t.dataset.id];t.classList.toggle("on",on);t.querySelector(".tb").setAttribute("aria-checked",on?"true":"false")});
-  const mk=JSON.stringify([v,day.m1,day.m2]);
+  const mk=JSON.stringify([v].concat(MK.map(k=>day[k])));
   if(mk!==lastMeals){lastMeals=mk;document.querySelectorAll(".meal").forEach(b=>{const k=b.dataset.m,m=day["m"+k];b.innerHTML=mealHTML(k,m);b.classList.toggle("has",!!(m.em.length||m.w.length||m.b.length||m.n.trim()));b.setAttribute("aria-label","Masa "+k+(m.t?", ora "+m.t:"")+": cum te-ai simțit după")})}
   document.querySelectorAll(".opts button").forEach(b=>b.setAttribute("aria-pressed",+day[b.dataset.k]===+b.dataset.v?"true":"false"));
   const nt=$("note");if(document.activeElement!==nt&&nt.value!==day.n)nt.value=day.n;
@@ -578,7 +644,7 @@ function paintInfo(){
 
 function evo(c){
   const tally={};let meals=0;
-  for(let d=1;d<=14;d++){const x=get(d);for(const m of [x.m1,x.m2]){if(m.em.length)meals++;for(const e of m.em)tally[e]=(tally[e]||0)+1}}
+  for(let d=1;d<=D;d++){const x=get(d);for(const m of MK.map(k=>x[k])){if(m.em.length)meals++;for(const e of m.em)tally[e]=(tally[e]||0)+1}}
   const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
   const te=$("topem");te.textContent="";
   $("emoN").textContent=meals?(meals===1?"din 1 masă":"din "+meals+" mese"):"";
@@ -587,14 +653,14 @@ function evo(c){
   for(const [k,n] of top){const r=document.createElement("div");r.className="erow";r.innerHTML='<img src="img/e-'+k+'.webp" alt="" width="40" height="40"><b>'+EMN[k]+'</b><div class="etrack"><i style="width:'+Math.round(n/max*100)+'%"></i></div><span>'+n+'</span>';te.append(r)}
   const log=$("log");log.textContent="";
   let any=false;
-  for(let d=Math.min(14,Math.max(1,c));d>=1;d--){
-    const x=get(d),ms=[x.m1,x.m2],dn=done(d);
+  for(let d=Math.min(D,Math.max(1,c));d>=1;d--){
+    const x=get(d),ms=MK.map(k=>x[k]),dn=done(d);
     if(!(dn||reviewed(d)||x.n.trim()||ms.some(hasMeal))&&d!==c)continue;
     any=true;
     const em=[...new Set(ms.flatMap(m=>m.em))].slice(0,3);
     const dt=dateOf(d);
     const btn=document.createElement("button");btn.className="drow";btn.dataset.d=d;
-    btn.innerHTML='<span class="dm'+(dn===N?' done':'')+'" style="--p:'+Math.round(dn/N*100)+'"><b>'+d+'</b></span><span class="dt"><b>'+(d===c?"Azi":ZILE[dt.getDay()].replace(/^./,ch=>ch.toUpperCase()))+'</b><small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+'</small></span><span class="dr"><span class="ems">'+em.map(e=>'<img src="img/e-'+e+'.webp" alt="" width="30" height="30">').join("")+'</span><span class="sc'+(dn===N?' ok':'')+'">'+(dn===N?"9/9 ✓":dn+"/"+N)+'</span></span>';
+    btn.innerHTML='<span class="dm'+(dn===N?' done':'')+'" style="--p:'+Math.round(dn/N*100)+'"><b>'+d+'</b></span><span class="dt"><b>'+(d===c?"Azi":ZILE[dt.getDay()].replace(/^./,ch=>ch.toUpperCase()))+'</b><small>'+dt.getDate()+" "+LUNI[dt.getMonth()]+'</small></span><span class="dr"><span class="ems">'+em.map(e=>'<img src="img/e-'+e+'.webp" alt="" width="30" height="30">').join("")+'</span><span class="sc'+(dn===N?' ok':'')+'">'+(dn===N?N+"/"+N+" ✓":dn+"/"+N)+'</span></span>';
     btn.setAttribute("aria-label","Ziua "+d+", "+dn+" din "+N);
     log.append(btn);
   }
@@ -603,8 +669,8 @@ function evo(c){
 
 function setSave(t){$("save").textContent=t}
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
-function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LKEY)||"null");if(r&&typeof r==="object"){if(typeof r.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.start))S.start=r.start;if(r.days&&typeof r.days==="object")for(const k in r.days){const n=+k;if(n>=1&&n<=14)S.days[n]=norm(r.days[k])}}}catch(e){}}
-function toLocal(){mode="local";saveLocal();$("where").textContent="Pe acest dispozitiv"}
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LKEY)||"null");if(r&&typeof r==="object"){if(typeof r.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.start))S.start=r.start;if(r.days&&typeof r.days==="object")for(const k in r.days){const n=+k;if(n>=1&&n<=30)S.days[n]=norm(r.days[k])}}}catch(e){}}
+function toLocal(){mode="local";saveLocal();$("where").textContent=HERE}
 
 function ensureStart(){
   if(!S.start)S.start=today();
@@ -620,7 +686,7 @@ async function flush(n){
   if(busy[n]){again[n]=1;return}
   busy[n]=1;
   const x=own(n);
-  const body={c:Object.assign({},x.c),e:x.e,d:x.d,s:x.s,n:x.n,m1:mealOut(x.m1),m2:mealOut(x.m2),t:new Date().toISOString()};
+  const body={c:Object.assign({},x.c),e:x.e,d:x.d,s:x.s,n:x.n,m1:mealOut(x.m1),m2:mealOut(x.m2),m3:mealOut(x.m3),t:new Date().toISOString()};
   const put=()=>db.doc("days/d"+pad(n)).set(body);
   try{
     if(mode==="db")await put();else saveLocal();
@@ -640,11 +706,12 @@ function ready(){
   $("main").classList.remove("wait");
   if(view==null)view=clamp(cur());
   if(phase==null)phase=autoPhase();
-  $("where").textContent=mode==="db"?"Contul tău Claude":"Pe acest dispozitiv";
+  $("where").textContent=mode==="db"?"Contul tău Claude":HERE;
   setSave(mode==="db"?"Salvat ✓":"");
   paint();
+  greet();
 }
-function goLocal(){mode="local";loadLocal();ready()}
+function goLocal(){mode="local";loadLocal();if(!S.start&&CFG.s)S.start=CFG.s;ready()}
 
 async function connect(){
   let api=null;
@@ -663,7 +730,7 @@ async function connect(){
   db.collection("days").onSnapshot(q=>{
     for(const d of q.docs){
       const n=parseInt(String(d.id).slice(1),10);
-      if(!(n>=1&&n<=14)||pending(n))continue;
+      if(!(n>=1&&n<=30)||pending(n))continue;
       S.days[n]=norm(d.data());
     }
     if(!q.metadata.fromCache)gotDays=true;
@@ -673,7 +740,7 @@ async function connect(){
 
 function resetAll(){
   for(const k in timers){clearTimeout(timers[k]);timers[k]=0}
-  const had=Object.keys(S.days).map(Number).filter(n=>n>=1&&n<=14);
+  const had=Object.keys(S.days).map(Number).filter(n=>n>=1&&n<=30);
   S.days={};S.start=today();
   view=1;phase=autoPhase();skipped.clear();lastMeals="";lastNowKey="";
   if(mode==="db"){
@@ -695,9 +762,9 @@ function toast(txt,sm,undo){
 }
 
 function celebrate(v){
-  const st=streak(),last=v===14;
+  const st=streak(),last=v===D;
   $("ceT").textContent=last?"Challenge complet":"Ziua "+v+" gata";
-  $("ceP").textContent=last?"14 zile. Ai dus-o până la capăt.":(v===cur()&&st>1?st+" zile la rând. Mâine continui seria.":"Toate cele "+N+" bife. Bravo.");
+  $("ceP").textContent=last?D+" zile. Ai dus-o până la capăt.":(v===cur()&&st>1?st+" zile la rând. Mâine continui seria.":"Toate cele "+N+" bife. Bravo.");
   $("cele").hidden=false;
   try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(_){}
   $("ceOk").focus();
@@ -739,14 +806,15 @@ function bind(){
   $("phases").addEventListener("input",e=>{if(e.target.id==="note"&&loaded){own(view).n=e.target.value;queue(view,900)}});
   $("phases").addEventListener("focusout",e=>{if(e.target.id==="note")paint()});
   $("nowGo").addEventListener("click",()=>{
-    const s=nowStep;if(!loaded||s===null)return;
-    if(s==="m1"||s==="m2"){phase="zi";openSheet(s.slice(1));return}
+    const s=nowStep;if(!loaded)return;
+    if(s===null){openShare("day");return}
+    if(isMeal(s)){phase="zi";openSheet(s.slice(1));return}
     if(s==="review"){phase="sea";paint();$("review").scrollIntoView({behavior:"smooth",block:"start"});return}
     toggle(s,"now");
   });
   $("nowAlt").addEventListener("click",()=>{
     const s=nowStep;if(!loaded||s===null)return;
-    if(s==="m1"||s==="m2"||s==="review"){skipped.add(s);paint();return}
+    if(isMeal(s)||s==="review"){skipped.add(s);paint();return}
     openInfoSheet(s);
   });
   $("start").addEventListener("click",e=>{try{e.target.showPicker&&e.target.showPicker()}catch(_){}});
@@ -788,10 +856,213 @@ function bind(){
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)paint()});
 }
 
+const HERE=matchMedia("(pointer:coarse)").matches?"Doar pe acest telefon":"Doar în acest browser";
+const STANDALONE=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let instEv=null;
+function syncInst(){const b=$("hiInst"),o=$("hiOk");if(!b||!o)return;b.hidden=!instEv;o.className=instEv?"lnk":"btn";o.textContent=instEv?"Mai târziu":"Am înțeles"}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;syncInst()});
+addEventListener("appinstalled",()=>{instEv=null;syncInst();const r=$("instR");if(r)r.hidden=true});
+const longDate=s=>{const d=parse(s);return ZILE[d.getDay()]+", "+d.getDate()+" "+LUNI[d.getMonth()]};
+
+function setupUI(){
+  const ttl=TITLE.join(" ");
+  document.title=CFG.n?ttl+" · "+CFG.n:ttl;
+  for(const id of ["wm","fwm"]){const el=$(id);el.textContent=TITLE[0]+" ";const b=document.createElement("b");b.textContent=TITLE[1];el.append(b)}
+  $("trailL").textContent="Drumul de "+D+" zile";
+  $("durL").textContent=D+" zile";
+  $("coachR").hidden=!CFG.c;$("coachL").textContent=CFG.c;
+  $("remR").hidden=CUSTOM;
+  $("instR").hidden=STANDALONE();
+  $("accT").textContent="Arată-i "+LUI+" cum merge";
+  $("sxT").textContent="Trimite-i "+LUI;
+  $("fnote").textContent=CFG.h.some(x=>L.sup.includes(x))?"Ascultă-ți corpul. Dacă apar crampe sau diaree, redu dozele.":"Ascultă-ți corpul. Puțin în fiecare zi contează mai mult decât perfect.";
+  if(PH.length===2)$("tabs").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+}
+
+function helloSteps(){
+  const ol=$("hiSteps");ol.textContent="";
+  const add=h=>{const li=document.createElement("li"),sp=document.createElement("span");sp.innerHTML=h;li.append(sp);ol.append(li)};
+  if(IOS){add("Deschide linkul în <b>Safari</b>.");add("Apasă <b>Partajează</b>, pătratul cu săgeata în sus.");add("Alege <b>Adaugă pe ecranul principal</b>, apoi <b>Adaugă</b>.")}
+  else{add("Deschide linkul în <b>Chrome</b>.");add("Apasă meniul <b>⋮</b> din dreapta sus.");add("Alege <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul de pornire</b>.")}
+  add("De acum deschizi challenge-ul de la <b>iconița nouă</b> de pe ecran.");
+}
+function openHello(){
+  $("hiT").textContent=CFG.n?"Salut, "+CFG.n:"Salut!";
+  const st=S.start||CFG.s||today();
+  $("hiP").textContent=(CFG.c?CFG.c+" ți-a pregătit":"Ai")+" un challenge de "+D+" zile, cu "+N+(N===1?" obicei":" obiceiuri")+". "+(dayDiff(today(),st)>0?"Începe "+longDate(st)+".":"Începi de azi.");
+  helloSteps();syncInst();
+  $("hello").hidden=false;document.body.style.overflow="hidden";
+}
+function closeHello(){if($("hello").hidden)return;$("hello").hidden=true;document.body.style.overflow="";try{localStorage.setItem(LKEY+"-hi","1")}catch(e){}}
+function greet(){
+  if(BADLINK){toast("Linkul nu s-a putut citi","Cere-i antrenorului un link nou.");return}
+  let seen=false;try{seen=!!localStorage.getItem(LKEY+"-hi")}catch(e){}
+  if(CUSTOM&&!seen&&!STANDALONE())setTimeout(openHello,500);
+}
+
+/* Accountability: cardul zilei și rezumatul săptămânii, ca poză PNG */
+const CC={sd:"#E0A027",mand:"#E8693F",iarba:"#4FAE63",brad:"#17483A",ti:"#E1F2E4",nisip:"#FBF6EE",alb:"#FFFFFF",noapte:"#15232E",ceata:"#58636E",linie:"#EAE1D3",crem:"#F3EFE6",soare:"#F2B33D"};
+const FD='"Bricolage Grotesque",system-ui,sans-serif',FB='"Plus Jakarta Sans",system-ui,sans-serif';
+const ZS=["D","L","Ma","Mi","J","V","S"];
+let fontsP=null;
+const fontsReady=()=>fontsP||(fontsP=Promise.all(['800 40px "Bricolage Grotesque"','700 40px "Bricolage Grotesque"','800 30px "Plus Jakarta Sans"','700 30px "Plus Jakarta Sans"','600 30px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f))).catch(()=>{}));
+const imgP={};
+const loadImg=src=>imgP[src]||(imgP[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function box(g,x,y,w,h){rrect(g,x,y,w,h,36);g.fillStyle=CC.alb;g.fill();g.lineWidth=2;g.strokeStyle=CC.linie;g.stroke()}
+function fit(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"}
+function tx(g,t,x,y,font,col,al,w){g.font=font;g.fillStyle=col;g.textAlign=al||"left";g.fillText(w?fit(g,t,w):t,x,y)}
+function ring(g,cx,cy,r,lw,p,col){g.lineCap="round";g.lineWidth=lw;g.strokeStyle="rgba(21,35,46,.10)";g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.stroke();if(p>0){g.strokeStyle=col;g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,p));g.stroke()}}
+function tick(g,cx,cy,r,on){
+  if(on){g.fillStyle=CC.iarba;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();g.strokeStyle="#fff";g.lineWidth=r*.2;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(cx-r*.42,cy+r*.02);g.lineTo(cx-r*.1,cy+r*.34);g.lineTo(cx+r*.45,cy-r*.3);g.stroke()}
+  else{g.strokeStyle=CC.linie;g.lineWidth=4;g.beginPath();g.arc(cx,cy,r-2,0,Math.PI*2);g.stroke()}
+}
+function waveTop(g,y,col){const sx=1080/1440,sy=60/90;g.beginPath();g.moveTo(0,y+60*sy);g.bezierCurveTo(260*sx,y+20*sy,520*sx,y+20*sy,760*sx,y+46*sy);g.bezierCurveTo(1000*sx,y+72*sy,1220*sx,y+70*sy,1080,y+30*sy);g.lineTo(1080,y+70);g.lineTo(0,y+70);g.closePath();g.fillStyle=col;g.fill()}
+function waveDown(g,y,col){const sx=1080/1440,sy=40/90;g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.lineTo(1080,y+30*sy);g.bezierCurveTo(1220*sx,y+70*sy,1000*sx,y+46*sy,760*sx,y+46*sy);g.bezierCurveTo(520*sx,y+46*sy,260*sx,y+20*sy,0,y+60*sy);g.closePath();g.fillStyle=col;g.fill()}
+function weekOf(){const c=clamp(cur()),wk=Math.ceil(c/7),a=(wk-1)*7+1,b=Math.min(wk*7,D);return{wk,a,b,last:Math.min(b,c),c}}
+
+async function drawCard(kind){
+  await fontsReady();
+  const flac=await loadImg("img/flacara.webp");
+  const c=clamp(cur()),cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const g=cv.getContext("2d");
+  g.fillStyle=CC.nisip;g.fillRect(0,0,1080,1350);
+  const TB=450;g.fillStyle=CC.ti;g.fillRect(0,0,1080,TB+30);waveTop(g,TB-36,CC.nisip);
+  g.font="800 44px "+FD;const w1=g.measureText(TITLE[0]+" ").width;
+  tx(g,TITLE[0]+" ",72,104,"800 44px "+FD,CC.noapte);tx(g,TITLE[1],72+w1,104,"800 44px "+FD,CC.mand);
+  const wk=weekOf(),dt=dateOf(c);
+  const eb=kind==="day"?"Ziua "+c+" din "+D+" · "+ZILE[dt.getDay()]+" "+dt.getDate()+" "+LUNI[dt.getMonth()]:"Săptămâna "+wk.wk+" · zilele "+wk.a+"-"+wk.b;
+  g.fillStyle=CC.iarba;g.beginPath();g.arc(80,183,8,0,Math.PI*2);g.fill();
+  try{g.letterSpacing="3px"}catch(e){}
+  tx(g,eb.toUpperCase(),100,192,"800 24px "+FB,CC.ceata,"left",560);
+  try{g.letterSpacing="0px"}catch(e){}
+  tx(g,CFG.n||("Ziua "+c),72,282,"800 84px "+FD,CC.noapte,"left",560);
+  const st=streak(),sl=st+" "+zile(st);
+  if(st>0){
+    g.font="700 28px "+FB;const pw=g.measureText(sl).width+96;
+    rrect(g,72,318,pw,64,32);g.fillStyle=CC.alb;g.fill();g.lineWidth=2;g.strokeStyle=CC.linie;g.stroke();
+    g.fillStyle="#FBE3D9";g.beginPath();g.arc(104,350,26,0,Math.PI*2);g.fill();
+    if(flac)g.drawImage(flac,84,330,40,40);
+    tx(g,sl,140,360,"700 28px "+FB,CC.noapte);
+  }
+  const RX=850,RY=250;
+  if(kind==="day"){
+    const dn=done(c),full=dn===N,day=get(c);
+    ring(g,RX,RY,124,30,dn/N,full?CC.iarba:CC.sd);
+    tx(g,dn+"/"+N,RX,RY+18,"800 70px "+FD,CC.noapte,"center");
+    tx(g,full?"zi completă":"bife",RX,RY+58,"700 26px "+FB,CC.ceata,"center");
+    const y0=TB+40,rows=Math.ceil(N/2),rh=Math.min(84,Math.floor(380/rows)),hh=92+rows*rh+20;
+    box(g,72,y0,936,hh);
+    tx(g,"Obiceiurile zilei",112,y0+66,"700 34px "+FD,CC.noapte);
+    tx(g,dn+" din "+N,968,y0+64,"700 26px "+FB,full?CC.iarba:CC.ceata,"right");
+    IDS.forEach((id,i)=>{const col=i%2,row=Math.floor(i/2),x=112+col*440,y=y0+92+row*rh+rh/2,on=!!day.c[id];
+      tick(g,x+22,y,22,on);tx(g,ITEM[id].t,x+62,y+10,"700 28px "+FB,on?CC.noapte:CC.ceata,"left",340)});
+    const y1=y0+hh+24;
+    box(g,72,y1,456,210);box(g,552,y1,456,210);
+    tx(g,"După mese",104,y1+58,"700 30px "+FD,CC.noapte);
+    const ems=[...new Set(MK.flatMap(k=>day[k].em))].slice(0,5),noted=MK.filter(k=>hasMeal(day[k])).length;
+    if(ems.length){const ims=await Promise.all(ems.map(e=>loadImg("img/e-"+e+".webp")));ims.forEach((im,i)=>{if(im)g.drawImage(im,98+i*78,y1+78,76,76)})}
+    else tx(g,"Nicio emoție notată",104,y1+124,"600 26px "+FB,CC.ceata);
+    tx(g,noted+" din "+MK.length+" mese notate",104,y1+186,"600 24px "+FB,CC.ceata);
+    tx(g,"Seara",584,y1+58,"700 30px "+FD,CC.noapte);
+    SC.forEach((sc,i)=>{const y=y1+104+i*40,v=+day[sc.k]||0;tx(g,sc.t,584,y+8,"600 24px "+FB,CC.ceata);
+      for(let j=0;j<5;j++){g.beginPath();g.arc(812+j*36,y,11,0,Math.PI*2);g.fillStyle=j<v?CC.sd:"rgba(21,35,46,.10)";g.fill()}});
+  }else{
+    let tot=0,doneC=0,mealsN=0,mealsT=0;const tally={},sums={e:[],d:[],s:[]};
+    for(let d=wk.a;d<=wk.last;d++){const x=get(d),dn=done(d);tot+=dn;if(dn===N)doneC++;for(const k of MK){mealsT++;if(hasMeal(x[k]))mealsN++;for(const e of x[k].em)tally[e]=(tally[e]||0)+1}for(const k of ["e","d","s"])if(x[k])sums[k].push(x[k])}
+    const cnt=wk.last-wk.a+1,pct=Math.round(tot/(N*cnt)*100);
+    ring(g,RX,RY,124,30,pct/100,pct===100?CC.iarba:CC.sd);
+    tx(g,pct+"%",RX,RY+18,"800 66px "+FD,CC.noapte,"center");
+    tx(g,"din bife",RX,RY+58,"700 26px "+FB,CC.ceata,"center");
+    const y0=TB+40;box(g,72,y0,936,262);
+    tx(g,"Zilele săptămânii",112,y0+66,"700 34px "+FD,CC.noapte);
+    tx(g,doneC+" din "+cnt+" complete",968,y0+64,"700 26px "+FB,CC.ceata,"right");
+    for(let i=0;i<7;i++){const d=wk.a+i,x=173+i*122,y=y0+150;
+      if(d>wk.b)continue;
+      const fut=d>wk.last,dn=fut?0:done(d),full=!fut&&dn===N;
+      if(full){g.fillStyle=CC.iarba;g.beginPath();g.arc(x,y,46,0,Math.PI*2);g.fill()}
+      else if(fut){g.setLineDash([6,8]);g.lineWidth=3;g.strokeStyle="rgba(21,35,46,.25)";g.beginPath();g.arc(x,y,44,0,Math.PI*2);g.stroke();g.setLineDash([])}
+      else ring(g,x,y,40,12,dn/N,CC.sd);
+      tx(g,String(d),x,y+11,"800 32px "+FB,full?"#fff":fut?"rgba(21,35,46,.4)":CC.noapte,"center");
+      tx(g,ZS[dateOf(d).getDay()],x,y+86,"600 22px "+FB,CC.ceata,"center")}
+    const y1=y0+286;box(g,72,y1,936,170);
+    [[doneC+"/"+cnt,"zile complete"],[tot+"/"+(N*cnt),"bife"],[mealsN+"/"+mealsT,"mese notate"]].forEach(([a,b],i)=>{const x=228+i*312;tx(g,a,x,y1+96,"800 56px "+FD,CC.noapte,"center");tx(g,b,x,y1+136,"600 24px "+FB,CC.ceata,"center")});
+    const y2=y1+194;box(g,72,y2,456,220);box(g,552,y2,456,220);
+    tx(g,"Media serii",104,y2+58,"700 30px "+FD,CC.noapte);
+    SC.forEach((sc,i)=>{const y=y2+104+i*42,a=sums[sc.k],m=a.length?a.reduce((p,q)=>p+q,0)/a.length:0;
+      tx(g,sc.t,104,y+8,"600 24px "+FB,CC.ceata);
+      rrect(g,262,y-8,170,16,8);g.fillStyle="rgba(21,35,46,.10)";g.fill();
+      if(m){rrect(g,262,y-8,Math.max(16,170*m/5),16,8);g.fillStyle=CC.sd;g.fill()}
+      tx(g,m?m.toFixed(1).replace(".",","):"-",496,y+9,"700 24px "+FB,CC.noapte,"right")});
+    tx(g,"Emoții după masă",584,y2+58,"700 30px "+FD,CC.noapte);
+    const top=Object.entries(tally).sort((p,q)=>q[1]-p[1]).slice(0,3);
+    if(top.length){const ims=await Promise.all(top.map(([e])=>loadImg("img/e-"+e+".webp")));top.forEach(([e,n],i)=>{const x=584+i*136;if(ims[i])g.drawImage(ims[i],x,y2+80,84,84);tx(g,"×"+n,x+42,y2+196,"700 24px "+FB,CC.ceata,"center")})}
+    else tx(g,"Nicio masă notată",584,y2+124,"600 26px "+FB,CC.ceata);
+  }
+  g.fillStyle=CC.brad;g.fillRect(0,1240,1080,110);waveDown(g,1240,CC.nisip);
+  tx(g,"JustMove · Academia de Mișcare",72,1318,"700 26px "+FB,CC.crem);
+  if(CFG.c)tx(g,"Antrenor: "+CFG.c,1008,1318,"600 24px "+FB,"rgba(243,239,230,.75)","right",360);
+  return cv;
+}
+
+let shareKind="day",shareFile=null,shareTok=0;
+const canFiles=()=>{try{return !!(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]}))}catch(e){return false}};
+function shareText(){
+  const c=clamp(cur()),who=CFG.n?CFG.n+", ":"";
+  if(shareKind==="day")return who+"ziua "+c+" din "+D+": "+done(c)+" din "+N+" bife.";
+  const w=weekOf();let full=0;for(let d=w.a;d<=w.last;d++)if(done(d)===N)full++;
+  return who+"săptămâna "+w.wk+": "+full+" din "+(w.last-w.a+1)+" zile complete.";
+}
+function openShare(kind){
+  if(cur()<1){toast("Încă n-ai început","Challenge-ul începe pe "+fmt(S.start||CFG.s||today())+".");return}
+  shareKind=kind;$("share").hidden=false;document.body.style.overflow="hidden";renderShare();
+}
+function closeShare(){if($("share").hidden)return;$("share").hidden=true;document.body.style.overflow=""}
+async function renderShare(){
+  const tok=++shareTok,img=$("sxImg"),go=$("sxGo");
+  document.querySelectorAll("#sxSeg .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===shareKind?"true":"false"));
+  go.disabled=true;img.hidden=true;$("sxWait").hidden=false;$("sxWait").textContent="Se pregătește poza…";shareFile=null;
+  try{
+    const cv=await drawCard(shareKind);
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    if(tok!==shareTok||!blob)return;
+    shareFile=new File([blob],"challenge-"+(shareKind==="day"?"ziua-"+clamp(cur()):"saptamana-"+weekOf().wk)+".png",{type:"image/png"});
+    if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);
+    img.dataset.u=URL.createObjectURL(blob);img.src=img.dataset.u;img.hidden=false;$("sxWait").hidden=true;
+    go.disabled=false;go.textContent=canFiles()?"Trimite":CFG.w?"Trimite pe WhatsApp":"Salvează poza";
+    $("sxSave").hidden=!canFiles();
+  }catch(e){$("sxWait").textContent="Nu s-a putut face poza. Mai încearcă o dată."}
+}
+function savePic(){if(!shareFile)return;const a=document.createElement("a");a.href=$("sxImg").dataset.u;a.download=shareFile.name;document.body.append(a);a.click();a.remove()}
+function sendShare(){
+  if(!shareFile)return;
+  if(canFiles()){
+    navigator.share({files:[shareFile],text:shareText()}).then(()=>{closeShare();toast("Trimis ✓","Bravo că ții ritmul.")}).catch(e=>{if(!e||e.name!=="AbortError")savePic()});
+    return;
+  }
+  savePic();
+  if(CFG.w)window.open("https://wa.me/"+CFG.w+"?text="+encodeURIComponent(shareText()+" Atașez poza."),"_blank","noopener");
+  toast("Poza e salvată ✓",CFG.w?"Atașeaz-o în WhatsApp.":"O găsești în descărcări.");
+}
+function bindExtra(){
+  $("shDay").addEventListener("click",()=>openShare("day"));
+  $("shWeek").addEventListener("click",()=>openShare("week"));
+  $("sxSeg").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b||b.dataset.k===shareKind)return;shareKind=b.dataset.k;renderShare()});
+  $("sxGo").addEventListener("click",sendShare);
+  $("sxSave").addEventListener("click",savePic);
+  $("share").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeShare()});
+  $("hello").addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeHello()});
+  $("hiOk").addEventListener("click",closeHello);
+  $("hiInst").addEventListener("click",()=>{if(!instEv)return;instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;syncInst();closeHello()})});
+  $("instR").addEventListener("click",openHello);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShare();closeHello()}});
+}
+
 function boot(d){
-  if(d&&d.view>=1&&d.view<=14)view=d.view;
+  if(d&&d.view>=1&&d.view<=D)view=d.view;
   if(d&&PH.some(p=>p.k===d.phase))phase=d.phase;
-  build();bind();
+  build();setupUI();bind();bindExtra();
   connect();
 }
 const hot=window.claude&&window.claude.hot;
