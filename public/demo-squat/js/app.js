@@ -57,7 +57,12 @@ function blip(f, d = .09, v = .05) {
 }
 
 /* ---------- antrenorul 3D ---------- */
-const coach = createCoach();
+let coach;
+try { coach = createCoach(); } catch (e) { // fără WebGL: aplicația merge mai departe, doar fără antrenorul 3D
+  console.warn('WebGL indisponibil', e);
+  coach = { el: document.createElement('div'), mount() { }, fit() { }, setExercise() { }, pose() { return 0; }, render() { },
+    snapshot(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; } };
+}
 let exId = 'squat', ex = EX.squat;
 function mountCoach(el) { coach.mount(el); }
 function pickExercise(id) {
