@@ -12,6 +12,7 @@ const RAT = [
   { n: 'OK', c: '#F4A67F', t: '#15232E', p: 80, q: .36 },
   { n: 'X', c: '#B8492A', t: '#fff', p: 0, q: -1 }
 ];
+const nb = t => String(t || '').replace(/ (\S+)$/, '\u00a0$1'); // fără cuvânt singur pe ultimul rând
 const hexCss = h => '#' + h.toString(16).padStart(6, '0');
 
 /* ---------- voce (ElevenLabs, un singur fișier audio cu toate replicile) ---------- */
@@ -65,16 +66,26 @@ try { coach = createCoach(); } catch (e) { // fără WebGL: aplicația merge mai
 }
 let exId = 'squat', ex = EX.squat;
 function mountCoach(el) { coach.mount(el); }
+// pozele și iconițele JustMove (pe justmove.ro vin din site, în Claude sunt fișiere ale paginii)
+const PH = id => window.JM.photos[id], IC = n => window.JM.icons + n + '.webp';
+const LK = { squat: '#2C6E8F', lunge: '#9A6510', jacks: '#B8492A', plank: '#17483A' };
+document.querySelectorAll('img[data-ph]').forEach(i => { i.src = PH(i.dataset.ph); i.loading = 'lazy'; });
+document.querySelectorAll('img[data-ic]').forEach(i => { i.src = IC(i.dataset.ic); });
 function pickExercise(id) {
   exId = id; ex = EX[id]; coach.setExercise(id);
-  document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === id));
-  const meta = ex.kind === 'hold' ? `${ex.secs} secunde` : `${ex.reps} repetări · ${Math.round(ex.reps * ex.T)} s`;
-  $('heroName').textContent = ex.name; $('heroMeta').textContent = meta;
-  document.documentElement.style.setProperty('--wall', hexCss(WALLS[id])); document.body.dataset.kind = ex.kind;
+  document.querySelectorAll('.wcard').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === id));
+  const meta = ex.kind === 'hold' ? `${ex.secs} de secunde` : `${ex.reps} repetări`;
+  const hi = $('heroImg'); if (!hi.src.endsWith(PH(id))) { hi.style.opacity = .35; const n = new Image(); n.onload = () => { hi.src = n.src; hi.style.opacity = 1; }; n.src = PH(id); }
+  const hw = $('heroWord'); hw.textContent = ex.name; hw.style.fontSize = `min(${(12.4 * 12 / Math.max(12, ex.name.length)).toFixed(1)}vw, 84px)`;
+  $('bbName').textContent = ex.name; $('bbMeta').textContent = `${meta} · JustMove Challenge`;
+  const r = document.documentElement.style; r.setProperty('--wall', hexCss(WALLS[id])); r.setProperty('--lk', LK[id]);
+  document.body.dataset.kind = ex.kind;
 }
-document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => pickExercise(b.dataset.ex)));
-mountCoach($('stage')); pickExercise('squat');
-new ResizeObserver(() => coach.fit()).observe($('stage')); new ResizeObserver(() => coach.fit()).observe($('coachSlot'));
+document.querySelectorAll('.wcard').forEach(b => b.addEventListener('click', () => pickExercise(b.dataset.ex)));
+pickExercise('squat');
+new ResizeObserver(() => coach.fit()).observe($('coachSlot'));
+const nav = $('nav'), heroEl = document.querySelector('.hero');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > heroEl.offsetHeight - 90), { passive: true });
 window.JM.voiceReady = () => !!V.buf;
 let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { coach.fit(); sizeOv(); }); });
 
@@ -138,6 +149,7 @@ function enterSetup() {
   const cv = $('coachVid'); cv.hidden = !ex.video; if (ex.video && !cv.src.endsWith(ex.video.src)) cv.src = ex.video.src;
   vid.classList.toggle('m', live);
   mode = 'setup'; setStage('setup');
+  $('hintKick').innerHTML = '<i></i>Pregătire'; $('repsLbl').textContent = ex.kind === 'hold' ? 'Secunde' : 'Repetări';
   $('hint').textContent = ex.kind === 'hold' ? 'Telefonul jos, tu din profil' : 'Telefonul jos, tu la 2-3 pași';
   setChecks({});
   if (live) say(ex.kind === 'hold' ? 'plank_place' : 'place', 3);
@@ -146,7 +158,7 @@ function stopAll() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   vid.pause(); vid.removeAttribute('src'); vid.srcObject = null; vid.load();
   try { V.src?.stop(); } catch (e) { }
-  mode = 'home'; show('home'); mountCoach($('stage')); coach.setExercise(exId);
+  mode = 'home'; show('home'); coach.setExercise(exId);
 }
 $('stop').addEventListener('click', stopAll);
 $('back').addEventListener('click', stopAll);
@@ -164,7 +176,7 @@ function setupStep(L, W, t) {
   if (!live) { if (fc.parts.hips && fc.parts.knees) { cal.push(sample(L, W)); if (cal.length > 12) { B = calibrate(cal); startRun(); } } return; }
   if (!fc.ok) {
     okSince = 0; cal = [];
-    const [txt, v] = HINT[hint] || HINT.none; $('hint').textContent = txt;
+    const [txt, v] = HINT[hint] || HINT.none; $('hint').textContent = nb(txt);
     if (t - hintAt > 4.5 && V.until < t) { say(v, 1); hintAt = t; }
     return;
   }
@@ -174,8 +186,8 @@ function setupStep(L, W, t) {
 }
 function enterIntro(t) {
   mode = 'intro'; setStage('intro');
-  $('hint').textContent = ex.name;
-  $('introCue').textContent = ex.kind === 'hold' ? 'Uită-te la antrenor, apoi coboară în plank' : 'Uită-te la antrenor, apoi faci odată cu el';
+  $('hintKick').innerHTML = '<i style="--c:var(--iarba)"></i>Urmărește antrenorul'; $('hint').textContent = ex.name;
+  $('introCue').textContent = nb(ex.kind === 'hold' ? 'Uită-te la antrenor, apoi coboară în plank' : 'Uită-te la antrenor, apoi faci odată cu el');
   const d = say(ex.intro, 3) || 3.5;
   introEnd = t + d + .5;
   if (ex.video) { const cv = $('coachVid'); cv.loop = true; cv.currentTime = 0; cv.play().catch(() => { }); }
@@ -225,7 +237,7 @@ function rate(mv, r, tip) {
 let popT = 0;
 function popup(big, sub, r) {
   const b = $('big'); b.textContent = big; b.style.color = r ? r.c : '#fff';
-  $('sub').textContent = sub || '';
+  $('sub').textContent = nb(sub);
   if (big) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   popT = now() + 1.4;
 }
@@ -271,15 +283,16 @@ function finish() {
   const pct = score / max, st = pct >= .85 ? 5 : pct >= .68 ? 4 : pct >= .48 ? 3 : pct >= .28 ? 2 : 1;
   res.st = st;
   $('rTitle').textContent = ['Mai încearcă', 'Bun început', 'Foarte bine', 'Excelent', 'Legendar'][st - 1];
-  $('rEx').textContent = ex.name;
-  $('stars').innerHTML = starsSvg(st);
+  $('rEx').textContent = 'Rezultat · ' + ex.name; $('rImg').src = PH(exId);
+  $('stars').innerHTML = Array.from({ length: 5 }, (_, i) => `<img src="${IC('stea')}" alt="" class="${i < st ? '' : 'off'}">`).join('');
   $('rScore').textContent = score.toLocaleString('ro-RO');
   $('rChips').className = ex.reps > 10 ? 'many' : '';
   $('rChips').innerHTML = moves.map((m, k) => `<span style="background:${m.r.c};color:${m.r.t}"><small>${k + 1}</small>${m.r.n}</span>`).join('');
   const good = moves.filter(m => m.r.n !== 'X').length;
   const avgD = depths.length ? Math.round(Math.min(1.2, depths.reduce((a, b) => a + b, 0) / depths.length) * 100) : 0;
-  $('rStats').innerHTML = [[ex.kind === 'hold' ? 'Intervale bune' : 'Repetări bune', `${good}/${ex.reps}`], ['Combo maxim', best],
-    ex.kind === 'hold' ? ['Timp', ex.secs + ' s'] : ['Adâncime medie', avgD + '%']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('rStats').innerHTML = [['check', ex.kind === 'hold' ? 'Intervale bune' : 'Repetări bune', `${good}/${ex.reps}`], ['reactie', 'Combo maxim', best],
+    ex.kind === 'hold' ? ['ceas', 'Timp', ex.secs + ' s'] : ['ceas', 'Adâncime medie', avgD + '%']].map(([i, a, b]) => `<div><img src="${IC(i)}" alt=""><dd>${b}</dd><dt>${a}</dt></div>`).join('');
+  $('res').scrollTop = 0;
   show('res'); setTimeout(() => say(st >= 4 ? 'end_great' : st >= 3 ? 'end_good' : 'end_ok', 3), 250);
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
 }
@@ -298,27 +311,29 @@ $('share').addEventListener('click', async () => {
 });
 $('cardClose').addEventListener('click', () => { $('cardBox').hidden = true; });
 async function scoreCard() {
-  try { await Promise.all(['800 120px Bricolage', '800 40px Jakarta', '800 120px "Bricolage Grotesque"', '700 40px "Plus Jakarta Sans"'].map(f => document.fonts.load(f))); } catch (e) { }
+  try { await Promise.all(['800 120px Bricolage', '700 40px Jakarta', '800 120px "Bricolage Grotesque"', '700 40px "Plus Jakarta Sans"'].map(f => document.fonts.load(f))); } catch (e) { }
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const D = '"Bricolage", "Bricolage Grotesque", system-ui, sans-serif', BF = '"Jakarta", "Plus Jakarta Sans", system-ui, sans-serif';
   g.fillStyle = hexCss(WALLS[exId]); g.fillRect(0, 0, W, H);
-  // antrenorul în colț
-  coach.setExercise(exId); coach.pose(ex.kind === 'hold' ? 0 : (ex.bot || 0), ex.T || 3, 0, 1);
-  const sw = 430, sh = 640, snap = coach.snapshot(sw, sh);
-  g.save(); g.beginPath(); g.roundRect(W - sw - 56, 250, sw, sh, 36); g.clip(); g.drawImage(snap, W - sw - 56, 250, sw, sh); g.restore();
-  g.fillStyle = '#15232E'; g.font = `800 64px ${D}`; g.fillText('Just', 72, 130); const jw = g.measureText('Just').width;
-  g.fillStyle = '#FBF6EE'; g.fillText('Move', 72 + jw, 130);
-  g.fillStyle = '#15232E'; g.font = `700 34px ${BF}`; g.fillText(ex.name, 72, 360);
-  g.font = `800 150px ${D}`; g.fillText(score.toLocaleString('ro-RO'), 64, 540);
-  g.font = `700 34px ${BF}`; g.fillText('puncte', 72, 620);
-  // stelele
-  for (let i = 0; i < 5; i++) { star(g, 108 + i * 84, 700, 34, i < res.st ? '#15232E' : 'rgba(21,35,46,.2)'); }
-  // repetările
-  const n = ex.reps, cw = Math.min(84, (W - 144 - (n - 1) * 10) / n);
-  moves.forEach((m, k) => { g.fillStyle = m.r.c; g.beginPath(); g.roundRect(72 + k * (cw + 10), 990, cw, 54, 14); g.fill(); });
-  g.fillStyle = '#FBF6EE'; g.fillRect(0, H - 190, W, 190);
-  g.fillStyle = '#15232E'; g.font = `800 48px ${D}`; g.fillText('Fă și tu provocarea', 72, H - 108);
-  g.font = `700 34px ${BF}`; g.fillStyle = '#58636E'; g.fillText('justmove.ro/demo-squat', 72, H - 58);
+  try { // poza exercițiului pe tot cardul
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.src = PH(exId); await img.decode();
+    // poza coboară puțin, ca textul de sus să nu atingă niciodată capul omului
+    const tc = document.createElement('canvas'); tc.width = tc.height = 1; const tx = tc.getContext('2d'); tx.drawImage(img, img.width * .45, 2, img.width * .1, 4, 0, 0, 1, 1);
+    const [r, gg, bb] = tx.getImageData(0, 0, 1, 1).data; g.fillStyle = `rgb(${r},${gg},${bb})`; g.fillRect(0, 0, W, H);
+    const s = Math.max(W / img.width, (H - 190) / img.height), off = 170; g.drawImage(img, (W - img.width * s) / 2, off, img.width * s, img.height * s);
+    const sg = g.createLinearGradient(0, off - 2, 0, off + 180); sg.addColorStop(0, `rgba(${r},${gg},${bb},1)`); sg.addColorStop(1, `rgba(${r},${gg},${bb},0)`); g.fillStyle = sg; g.fillRect(0, off - 2, W, 182);
+  } catch (e) { console.warn(e); }
+  const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, LK[exId] + 'cc'); gr.addColorStop(1, LK[exId] + '00'); g.fillStyle = gr; g.fillRect(0, 0, W, 640);
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.shadowColor = 'rgba(21,35,46,.25)'; g.shadowBlur = 24;
+  g.font = `700 32px ${BF}`; g.fillText(`JUSTMOVE CHALLENGE · ${ex.name.toUpperCase()}`, W / 2, 100);
+  g.font = `800 210px ${D}`; g.fillText(score.toLocaleString('ro-RO'), W / 2, 300);
+  g.font = `700 38px ${BF}`; g.fillText('puncte', W / 2, 356); g.shadowBlur = 0;
+  for (let i = 0; i < 5; i++) star(g, W / 2 - 160 + i * 80, 420, 28, i < res.st ? '#F2B33D' : 'rgba(255,255,255,.45)');
+  g.textAlign = 'left'; g.fillStyle = '#FBF6EE'; g.fillRect(0, H - 190, W, 190);
+  g.fillStyle = '#15232E'; g.font = `800 58px ${D}`; g.fillText('Just', 64, H - 108); const jw = g.measureText('Just').width;
+  g.fillStyle = '#E8693F'; g.fillText('Move', 64 + jw, H - 108);
+  g.fillStyle = '#58636E'; g.font = `700 30px ${BF}`; g.fillText('Fă și tu provocarea', 64, H - 56);
+  g.textAlign = 'right'; g.fillStyle = '#15232E'; g.font = `800 34px ${BF}`; g.fillText('justmove.ro/demo-squat', W - 64, H - 82);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 function star(g, x, y, r, col) {
@@ -387,7 +402,7 @@ function loop() {
   let tt = 0, k = 0;
   if (mode === 'home' || mode === 'intro' || mode === 'setup') { tt = t % (ex.T || 3); k = Math.floor(t / (ex.T || 3)); if (mode === 'setup' && ex.kind !== 'hold') tt = 0; }
   else if (mode === 'run' || mode === 'pause') { const c = clock(); if (ex.kind !== 'hold') { k = Math.floor(c / ex.T); tt = k < ex.reps && c >= 0 ? c - k * ex.T : 0; } }
-  if (!ex.video || mode === 'home') { coach.pose(tt, ex.T || 3, k, t); coach.render(); }
+  if (mode !== 'home' && !ex.video) { coach.pose(tt, ex.T || 3, k, t); coach.render(); }
   if (mode === 'home' || mode === 'res') return;
 
   if (live) checkLight(t);
