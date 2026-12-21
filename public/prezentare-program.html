@@ -38,9 +38,10 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .sec-h p{color:var(--ceata);margin:14px 0 0;font-size:17.5px}
 .tl{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--tc,var(--t-soare))}.tl img{width:72%;height:72%;object-fit:contain}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"." "txt" "cta" "facts" ".";column-gap:clamp(28px,5vw,72px);padding-top:clamp(36px,6vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"." "txt" "cta" "facts" ".";column-gap:clamp(28px,3.5vw,52px);padding-top:clamp(36px,6vw,72px)}
 .hero>.h-txt{grid-area:txt}.hero>.cta{grid-area:cta}.hero>.facts{grid-area:facts}
-.hero>.arch{grid-column:2;grid-row:1/-1;align-self:center}
+.hero>.arch{grid-column:2;grid-row:1/-1;align-self:stretch;justify-self:stretch;max-width:none;min-height:440px}
+.hero>.arch img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .cta{display:flex;gap:12px;margin-top:28px}
 .cta .btn{line-height:1.2;text-align:center;text-wrap:balance}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:14px 0 0;padding:0}
@@ -169,7 +170,8 @@ footer a{color:#fff;text-underline-offset:3px}
  .free{font-size:16px;padding:7px 16px 7px 9px}.free img{width:28px;height:28px}
  .vnav{gap:10px}.dots{flex-wrap:nowrap;max-width:calc(100% - 112px)}.vnav .dots button{width:15px}.vnav .dots button[aria-current="true"]{width:30px}.vnav .dots button[aria-current="true"]::before{width:22px}.vnav .dots button::before{width:8px;height:8px}
  .hero{grid-template-rows:none;grid-template-areas:"txt" "img" "cta" "facts"}
- .hero>.arch{grid-area:img;grid-column:auto;grid-row:auto;margin-top:30px}
+ .hero>.arch{grid-area:img;grid-column:auto;grid-row:auto;margin-top:30px;min-height:0;justify-self:center;max-width:380px}
+ .hero>.arch img{position:relative;inset:auto;height:auto;aspect-ratio:4/5}
  .arch{justify-self:center;max-width:380px}
  .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.cta .btn{white-space:normal;min-height:56px;padding:10px 12px;font-size:15px}
  .facts{gap:8px}
@@ -198,7 +200,7 @@ footer a{color:#fff;text-underline-offset:3px}
   <li><img src="media/icons/ceas.webp" alt=""><span>90 de minute</span></li>
   <li><img src="media/icons/grup.webp" alt=""><span>Maximum 10 copii în grupă</span></li>
  </ul>
- <div class="arch"><img src="media/program-hero.webp" alt="Copii care se joacă: o fată prinde mingea, un băiat aleargă pe scara de coordonare" width="800" height="1000"></div>
+ <div class="arch"><img src="media/program-hero.webp?v=2" alt="Copii care se joacă: o fată prinde mingea, un băiat aleargă pe scara de coordonare" width="1000" height="1307"></div>
 </section>
 
 <section class="in sec" id="clipuri" aria-labelledby="h-vid">
