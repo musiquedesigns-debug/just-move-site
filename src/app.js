@@ -3,14 +3,14 @@
 const PROGRAME=[
  {id:'eu-pot',lk:'#9A6510',tx:'#15232E',ov:'rgba(154,101,16,.95)',grup:'copii',c:'var(--soare)',t:'var(--t-soare)',img:'copii',icon:'copii',tag:'Copii 6–14 ani',badge:'Prima ședință gratis',titlu:'EU POT',sub:'by JustMove',
   d:'Programul NeuroFlow pentru copii, în grupe mici.',ct:'EU POT',
-  facts:[['check','Prima ședință gratuită',1],['ceas','90 de minute'],['grup','Max. 10 copii în grupă']],pret:'500 lei',per:'abonament · 8 ședințe',
+  facts:[['check','Prima ședință gratuită',1],['ceas','90 de minute'],['grup','Max. 10 copii în grupă']],pret:'350 lei',per:'abonament · 8 ședințe',
   cta:'Rezervă ședința gratuită',ctaLung:'Rezervă ședința gratuită',form:'proba',
   intro:'EU POT este programul NeuroFlow pentru copii. În grupe mici, de maximum 10 copii, lucrăm coordonarea, atenția, încrederea, felul în care copilul trece peste eșec și cum își gestionează emoțiile. Copilul nu învață să câștige. Învață să nu renunțe. Totul prin joacă, într-un cadru calm și cu reguli clare.',
-  inc:['Prima ședință e gratuită','8 ședințe: 500 lei','12 ședințe: 660 lei','Grupe mici, maximum 10 copii','Loc fix în grupă'],
+  inc:['Prima ședință e gratuită','O ședință: 50 lei','8 ședințe: 350 lei','Grupe mici, maximum 10 copii','Loc fix în grupă'],
   lucram:[['coordonare','Coordonare','Mâini, picioare și privire care lucrează împreună.'],['atentie','Atenție','Reguli clare și sarcini duse până la capăt.'],['stea','Încredere','Curaj să vorbească și să prezinte în fața grupului.'],['echipa','Emoții','Ce simte când pierde, când greșește, când reușește.']],
   pentru:'Copii de 6–14 ani. Copilul care nu stă locului nu are o problemă. Are nevoie de mișcare.',
   pasi:[['Rezervi prima ședință','Este gratuită, ca să vedeți amândoi cum e.'],['Copilul participă','Iar la final primiți un feedback scurt.'],['Dacă vi se potrivește','Alegeți abonamentul și un loc fix în grupă.']],
-  rowsT:'Program, tarife și detalii',rows:[['Prima ședință','Gratuită'],['Zile','Marți și joi'],['Grupa 1','16:30–18:00'],['Grupa 2','18:00–19:30'],['Locuri','Maximum 10 copii în fiecare grupă'],['Abonament','500 lei / 8 ședințe sau 660 lei / 12 ședințe'],['Bine de știut','Rezervarea vă păstrează locul în grupă. Pentru cele mai bune rezultate și ca să încurajăm consecvența și disciplina copiilor, ședințele ratate nu se recuperează. Puteți începe de la prima ședință liberă.'],['Plata','Prin transfer bancar'],['Unde','Str. Compasului nr. 8, lângă Plaza România, București']],
+  rowsT:'Program, tarife și detalii',rows:[['Prima ședință','Gratuită'],['Zile','Marți și joi'],['Grupa 1','16:30–18:00'],['Grupa 2','18:00–19:30'],['Locuri','Maximum 10 copii în fiecare grupă'],['O ședință','50 lei'],['Abonament','350 lei / 8 ședințe'],['Bine de știut','Rezervarea vă păstrează locul în grupă. Pentru cele mai bune rezultate și ca să încurajăm consecvența și disciplina copiilor, ședințele ratate nu se recuperează. Puteți începe de la prima ședință liberă.'],['Plata','Prin transfer bancar'],['Unde','Str. Compasului nr. 8, lângă Plaza România, București']],
   faq:[['Copilul meu e timid sau nu știe să piardă.','Atunci e locul potrivit. În joc, pierderea vine des și trece repede. Copilul învață că greșeala nu e un capăt, ci un pas. Iar în grupe mici, de maximum 10 copii, cel timid prinde curaj în ritmul lui.'],['Este sport de performanță?','Nu. Nu antrenăm campioni la o singură probă. Antrenăm copii care se descurcă în orice mișcare. Dacă mai târziu aleg un sport de performanță, pleacă de aici cu o bază solidă.'],['Ce se întâmplă dacă lipsim?','Ședințele ratate nu se recuperează. Facem asta pentru progresul copilului: grupa merge mai departe împreună, iar continuitatea e cea care aduce rezultate. Rezervarea vă păstrează locul în grupă.'],['Ce trebuie să aducă copilul?','Haine comode în care se poate mișca liber și o sticlă cu apă. În picioare: adidași de schimb curați, șosete antiderapante sau desculț, cum îi e mai bine.'],['Cum aflu cum progresează copilul?','Facem evaluări periodice și vă dau feedback individual despre ce s-a schimbat și ce urmează.']]},
  {id:'vacanta-activa',lk:'#2E7445',tx:'#15232E',ov:'rgba(46,116,69,.95)',grup:'copii',c:'var(--iarba)',t:'var(--t-iarba)',img:'vacanta-activa',icon:'soare',tag:'Copii · în vacanțe',titlu:'Vacanța Activă',sub:'by JustMove',barP:'350 lei / săptămână',
   d:'Patru ore fără ecrane: luni, miercuri și vineri, 09:00–13:00.',ct:'Vacanța Activă',
@@ -83,7 +83,7 @@ const FAQ=[['Îmi fac griji că nu va face față.','Fiecare copil începe de un
  ['Este sport de performanță?','Nu. Nu antrenăm campioni la o singură probă. Antrenăm copii care se descurcă în orice mișcare. Dacă mai târziu aleg un sport de performanță, pleacă de aici cu o bază solidă.'],
  ['Copilul meu e timid sau nu știe să piardă.','Atunci e locul potrivit. În joc, pierderea vine des și trece repede. Copilul învață că greșeala nu e un capăt, ci un pas. Iar în grupe mici, de maximum 10 copii, cel timid prinde curaj în ritmul lui.'],
  ['Copilul meu nu s-a regăsit în sportul clasic.','Mulți copii nu se regăsesc într-un singur sport. Aici nu există o singură mișcare corectă. Combinăm trasee, echilibru, jocuri de echipă și luptă prin joacă. Fiecare copil își găsește locul.'],
- ['Cât costă?','Prima ședință este gratuită. Apoi abonamentul este de 500 lei pentru 8 ședințe sau 660 lei pentru 12 ședințe.'],
+ ['Cât costă?','Prima ședință este gratuită. Apoi o ședință costă 50 lei, iar abonamentul de 8 ședințe este 350 lei.'],
  ['Ce se întâmplă dacă lipsim?','Ședințele ratate nu se recuperează. Facem asta pentru progresul copilului: grupa merge mai departe împreună, iar continuitatea e cea care aduce rezultate. Când vine constant, copilul învață și disciplina și rutina, nu doar mișcarea. Rezervarea vă păstrează locul în grupă.'],
  ['Unde este Academia?','Str. Compasului nr. 8, lângă Plaza România, București.'],
  ['Ce trebuie să aducă copilul?','Haine comode în care se poate mișca liber și o sticlă cu apă. În picioare: adidași de schimb curați, șosete antiderapante sau desculț, cum îi e mai bine.'],
@@ -111,7 +111,7 @@ function bookHTML(uid){
  <div class="pick"><span>Grupa</span><div class="seg" data-name="ora">${GRUPE_EUPOT.ore.map(([v,l],i)=>`<button type="button" aria-pressed="${i===0}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div></div>
  <div class="two"><label>Numele tău<input name="nume" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  <button class="btn btn-sun" type="submit" data-cta>Rezervă ședința gratuită</button>
- <p class="fine">Fără plată. Dacă rămâneți: 500&nbsp;lei&nbsp;/ 8&nbsp;ședințe sau 660&nbsp;lei&nbsp;/ 12&nbsp;ședințe.</p>
+ <p class="fine">Fără plată. Dacă rămâneți: 50&nbsp;lei&nbsp;/ ședință sau 350&nbsp;lei&nbsp;/ 8&nbsp;ședințe.</p>
  <p class="msg" hidden></p></form>`;
 }
 function syncBook(f){const z=f.querySelector('[data-name=zi] [aria-pressed=true]')?.dataset.v,o=f.querySelector('[data-name=ora] [aria-pressed=true]')?.dataset.v;f.querySelector('[data-cta]').textContent=`Rezervă gratuit: ${z.toLowerCase()}, ${o}`}

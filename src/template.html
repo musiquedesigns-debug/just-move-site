@@ -66,7 +66,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .wm small{font:600 13px/1.25 var(--b);opacity:.8;padding-left:14px;border-left:1px solid currentColor}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font:600 15px var(--b)}
 .nav ul a{text-decoration:none;padding:10px 0;white-space:nowrap}.nav ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
-.nav .btn{min-height:44px;padding:8px 18px;font-size:15px}
+.nav .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
 .burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;margin:5px auto}
 /* hero */
@@ -112,6 +112,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .steps3{list-style:none;margin:0;padding:0;counter-reset:s;max-width:500px}
 .steps3 li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px 0;border-top:1px solid var(--linie);font-size:15px;color:var(--ceata)}
 .steps3 li:last-child{border-bottom:1px solid var(--linie)}
+.plink{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:700 16px var(--b);color:#B8492A;text-underline-offset:4px}.plink:hover{color:var(--noapte)}
 .steps3 li::before{content:"0" counter(s);grid-row:span 2;font:800 20px/1.3 var(--d);color:var(--soare-d)}
 .steps3 b{font:700 17px/1.3 var(--d);letter-spacing:-.01em;color:var(--noapte)}
 .outcomes{display:flex;flex-direction:column;gap:22px;margin:38px 0}
@@ -434,8 +435,8 @@ h1,h2,h3,.h2s{text-wrap:balance}
 .about h2 .h2s{font-size:.58em;line-height:1.15;margin-top:.3em}
 .pull{margin:28px 0 0;padding:2px 0 2px 20px;border-left:4px solid var(--soare);font:800 clamp(22px,2.2vw,28px)/1.2 var(--d);letter-spacing:-.015em;color:var(--noapte)}
 .pull cite{display:block;margin-top:8px;font:600 14px var(--b);font-style:normal;color:var(--ceata)}
-@media (max-width:1320px){.nav{gap:18px}.nav ul{gap:16px;font-size:14.5px}.nav .btn{padding:8px 14px;font-size:14.5px}}
-@media (max-width:1180px){.wm small{display:none}}
+@media (max-width:1500px){.nav{gap:18px}.nav ul{gap:16px;font-size:14.5px}.nav .btn{padding:8px 14px;font-size:14.5px;white-space:nowrap}.wm small{display:none}}
+@media (max-width:1180px){.nav ul{gap:12px;font-size:14px}.nav .btn{padding:8px 12px;font-size:14px}}
 @media (max-width:1060px){.nav ul,.nav>.btn{display:none}.burger{display:block}.wm small{display:none}
  .nav.open{background:var(--nisip);color:var(--noapte)}
  .nav.open ul{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--nisip);padding:8px var(--pad) 22px;gap:4px;font-size:19px;box-shadow:0 16px 24px -16px rgba(0,0,0,.3)}
@@ -484,7 +485,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
 <nav class="nav" id="nav" aria-label="Principal">
  <a class="wm" href="#top" aria-label="JustMove, acasă"><span>Just<b>Move</b></span><small>Academia de Mișcare<br>București</small></a>
  <ul id="menu">
-  <li><a href="#metoda">NeuroFlow</a></li><li><a href="#proba">Copii</a></li><li><a href="#vacanta">Vacanța Activă</a></li><li><a href="#adulti">Adulți</a></li><li><a href="#nutritie">Nutriție</a></li><li><a href="#companii">Companii</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="/contact">Contact</a></li>
+  <li><a href="#metoda">NeuroFlow</a></li><li><a href="#proba">Copii</a></li><li><a href="/prezentare-program">Cum lucrăm</a></li><li><a href="#vacanta">Vacanța Activă</a></li><li><a href="#adulti">Adulți</a></li><li><a href="#nutritie">Nutriție</a></li><li><a href="#companii">Companii</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="/contact">Contact</a></li>
  </ul>
  <a class="btn btn-sun" href="#proba">Prima ședință gratuită</a>
  <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -556,6 +557,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
    <div class="arch"><img src="media/copii.webp" alt="Copii la un joc de echilibru pe bârnă, cu antrenorul alături" loading="lazy"></div>
    <p class="sub3">Cum începi</p>
    <ol class="steps3"><li><b>Rezervi prima ședință</b>Este gratuită, ca să vedeți amândoi cum e.</li><li><b>Copilul participă</b>Iar la final primiți un feedback scurt.</li><li><b>Dacă vi se potrivește</b>Alegeți abonamentul și un loc fix în grupă.</li></ol>
+   <a class="plink" href="/prezentare-program">Vezi cum arată programul, pas cu pas <span aria-hidden="true">→</span></a>
   </div>
   <div class="reveal">
    <p class="eyebrow"><i></i>EU POT by JustMove · copii 6–14 ani</p>
@@ -569,7 +571,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
    </div>
    @@BOOK@@
    <div class="facts-row"><span><img class="ic" src="media/icons/calendar.webp" alt="">Marți și joi</span><span><img class="ic" src="media/icons/ceas.webp" alt="">90 de minute</span><span><img class="ic" src="media/icons/grup.webp" alt="">Max. 10 copii</span></div>
-   <div class="rules"><p><b>Program:</b> marți și joi, 16:30–18:00 sau 18:00–19:30.</p><p><b>Tarif:</b> 500 lei / 8 ședințe. Varianta de 12 ședințe: 660 lei / 12 ședințe.</p><p><b>Bine de știut:</b> Rezervarea vă păstrează locul în grupă. Pentru cele mai bune rezultate și ca să încurajăm consecvența și disciplina copiilor, ședințele ratate nu se recuperează. Puteți începe de la prima ședință liberă.</p></div>
+   <div class="rules"><p><b>Program:</b> marți și joi, 16:30–18:00 sau 18:00–19:30.</p><p><b>Tarif:</b> 50 lei / ședință sau 350 lei / 8 ședințe.</p><p><b>Bine de știut:</b> Rezervarea vă păstrează locul în grupă. Pentru cele mai bune rezultate și ca să încurajăm consecvența și disciplina copiilor, ședințele ratate nu se recuperează. Puteți începe de la prima ședință liberă.</p></div>
   </div>
  </div>
 </section>
@@ -723,7 +725,7 @@ h1,h2,h3,.h2s{text-wrap:balance}
 <footer>
  <div class="wrap">
   <div><a class="wm" href="#top"><span>Just<b>Move</b></span></a><p style="margin-top:14px;max-width:320px;color:#B9CFC2">Academia de Mișcare JustMove. Mișcarea nu e un exercițiu. E felul în care trăiești.</p></div>
-  <div><h4>by JustMove</h4><ul><li><a href="#eu-pot">EU POT · copii</a></li><li><a href="#vacanta-activa">Vacanța Activă</a></li><li><a href="#adulti">Orice, Oricând · adulți</a></li><li><a href="#workshopuri">Workshopuri</a></li><li><a href="#nutritie-fara-dieta">Nutriție fără dietă</a></li><li><a href="#companii">Pentru companii</a></li></ul></div>
+  <div><h4>by JustMove</h4><ul><li><a href="#eu-pot">EU POT · copii</a></li><li><a href="/prezentare-program">EU POT, pas cu pas</a></li><li><a href="#vacanta-activa">Vacanța Activă</a></li><li><a href="#adulti">Orice, Oricând · adulți</a></li><li><a href="#workshopuri">Workshopuri</a></li><li><a href="#nutritie-fara-dieta">Nutriție fără dietă</a></li><li><a href="#companii">Pentru companii</a></li></ul></div>
   <div><h4>Academia</h4><ul><li><a href="#metoda">Metoda NeuroFlow</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#despre">Despre</a></li><li><a href="#intrebari">Întrebări</a></li><li><a href="/contact">Contact</a></li><li><a href="https://www.instagram.com/justmove.ro/">Instagram</a></li></ul></div>
   <div><h4>Legal</h4><ul><li><a href="termeni.html">Termeni și condiții</a></li><li><a href="confidentialitate.html">Confidențialitate și cookies</a></li><li><a href="https://anpc.ro/">ANPC</a></li></ul></div>
  </div>
