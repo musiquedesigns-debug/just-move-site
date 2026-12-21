@@ -33,7 +33,7 @@ h1 span{display:block;color:#B8492A}
 h2{font:800 clamp(30px,3.8vw,48px)/1.04 var(--d);letter-spacing:-.03em;margin:0}
 h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ceata);margin:18px 0 0;max-width:58ch}
-.sec{padding:clamp(64px,9vw,120px) 0 0}
+.sec{padding-top:clamp(64px,9vw,120px)}
 .sec-h{max-width:720px;margin-bottom:clamp(26px,3vw,40px)}
 .sec-h p{color:var(--ceata);margin:14px 0 0;font-size:17.5px}
 .tl{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--tc,var(--t-soare))}.tl img{width:72%;height:72%;object-fit:contain}
@@ -70,13 +70,12 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .steps li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;font:800 30px/1 var(--d);color:var(--soare2);letter-spacing:-.02em}
 .steps p{margin:0;color:var(--ceata);font-size:16px}
 .note{margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--t-soare);font:600 15px/1.5 var(--b)}
-/* exercitii */
-.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ex figure{margin:0;background:var(--hartie);border:1px solid var(--linie);border-radius:20px;overflow:hidden}
-.ex img{width:100%;aspect-ratio:1;object-fit:cover}
-.ex figcaption{padding:16px 20px 20px}.ex figcaption span{display:block;color:var(--ceata);font-size:15px;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
-.chips li{padding:10px 16px;border-radius:999px;background:var(--hartie);border:1px solid var(--linie);font:600 15px/1.2 var(--b)}
+/* exercitii: carusel */
+.car{grid-auto-columns:minmax(250px,290px);gap:18px}
+.exc{margin:0;scroll-snap-align:start;background:var(--hartie);border:1px solid var(--linie);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.exc img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.exc figcaption{padding:16px 20px 20px}.exc figcaption span{display:block;color:var(--ceata);font-size:15px;margin-top:4px}
+.exc .nr{font:700 12.5px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--soare2);margin-bottom:4px}
 /* clipuri */
 .vids-wrap{position:relative}
 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
@@ -85,7 +84,15 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 14px;background:linear-gradient(transparent,rgba(14,23,30,.85));color:#fff;font:700 14.5px/1.3 var(--b);pointer-events:none}
 .vid.todo-v{background:var(--hartie);border:1.5px dashed #D9A520;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;color:var(--ceata);font-size:14.5px}
 .vid.todo-v svg{width:44px;height:44px}
-.vnav{display:flex;gap:10px;margin-top:6px}
+.vnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.vnav[hidden]{display:none}
+.vnav button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px;max-width:calc(100% - 140px)}
+.vnav .dots button{width:22px;height:30px;border:0;border-radius:0;background:none;padding:0;display:grid;place-items:center}
+.vnav .dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:#C9CDD1;transition:width .25s,background .25s}
+.vnav .dots button[aria-current="true"]{width:34px}
+.vnav .dots button[aria-current="true"]::before{width:26px;background:var(--mand)}
+.vnav .dots button:focus-visible{outline:2px solid var(--noapte);outline-offset:2px;border-radius:6px}
 .vnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--noapte);background:transparent;cursor:pointer;display:grid;place-items:center}
 .vnav button svg{width:20px;height:20px}
 /* schimbari */
@@ -111,14 +118,16 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .todo{display:inline-block;font:700 12px/1.4 var(--b);color:#7A4A00;background:#FFF1C9;border:1.5px dashed #D9A520;border-radius:6px;padding:1px 7px;vertical-align:middle}
 /* preturi */
 .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.pcard{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;overflow:hidden}
+.pcard{background:var(--hartie);border:1px solid var(--linie);border-radius:20px;overflow:hidden;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 .pcard .ph{background:var(--t-soare);padding:20px 24px}
-.pcard .pb{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px}
-.big{font:800 44px/1 var(--d);letter-spacing:-.03em}.big small{font:600 15px var(--b);color:var(--ceata);letter-spacing:0;margin-left:6px}
-.rows{display:grid}
+.pcard .pb{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;padding:22px 24px 26px}
+.pp{border-bottom:1px solid var(--linie);margin:16px 0 18px}
+.big{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;font:800 44px/1 var(--d);letter-spacing:-.03em}.big small{font:600 15px var(--b);color:var(--ceata);letter-spacing:0}
+.rows{display:grid;align-content:center}.rows div:last-child{border-bottom:0}
 .rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--linie);font:600 15.5px var(--b)}
 .rows b{font:800 21px/1 var(--d);white-space:nowrap}
-.free{align-self:flex-start;padding:7px 13px;border-radius:999px;background:var(--soare);font:700 14px/1.1 var(--b)}
+.free{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:10px;padding:8px 20px 8px 10px;border-radius:999px;background:var(--soare);font:800 18px/1.15 var(--d);letter-spacing:-.01em;box-shadow:0 8px 18px -10px rgba(168,110,11,.55)}
+.free img{flex:none;width:32px;height:32px}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ticks li{display:flex;gap:10px;font:600 15px/1.45 var(--b)}
 .ticks svg{flex:none;width:18px;height:18px;margin-top:2px}
@@ -152,18 +161,19 @@ footer a{color:#fff;text-underline-offset:3px}
 .mbar{display:none}
 @media (max-width:980px){
  .areas,.prog{grid-template-columns:repeat(2,minmax(0,1fr))}
- .who,.ex,.stories{grid-template-columns:minmax(0,1fr)}
- .who{gap:14px}.ex{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+ .who,.stories{grid-template-columns:minmax(0,1fr)}
+ .who{gap:14px}}
 @media (max-width:760px){
  .hero,.sesiune,.book,.coach,.prices,.how{grid-template-columns:minmax(0,1fr)}
+ .free{font-size:16px;padding:7px 16px 7px 9px}.free img{width:28px;height:28px}
+ .vnav{gap:10px}.dots{flex-wrap:nowrap;max-width:calc(100% - 112px)}.vnav .dots button{width:15px}.vnav .dots button[aria-current="true"]{width:30px}.vnav .dots button[aria-current="true"]::before{width:22px}.vnav .dots button::before{width:8px;height:8px}
  .hero{grid-template-rows:none;grid-template-areas:"txt" "img" "cta" "facts"}
  .hero>.arch{grid-area:img;grid-column:auto;grid-row:auto;margin-top:30px}
  .arch{justify-self:center;max-width:380px}
  .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.cta .btn{white-space:normal;min-height:56px;padding:10px 12px;font-size:15px}
  .facts{gap:8px}
  .facts li{padding:12px 6px;font-size:13px}
- .ex{grid-template-columns:minmax(0,1fr)}.ex img{aspect-ratio:4/3}
+ .car{grid-auto-columns:78%}
  .toplinks .back{display:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie);box-shadow:0 -10px 30px -20px rgba(21,35,46,.4)}
  .mbar small{display:block;font:600 12.5px var(--b);color:var(--ceata)}.mbar strong{font:800 17px/1.1 var(--d)}
@@ -225,19 +235,15 @@ footer a{color:#fff;text-underline-offset:3px}
 
 <section class="in sec" aria-labelledby="h-ex">
  <div class="sec-h"><p class="eyebrow"><i></i>Exerciții</p><h2 id="h-ex">Ce fel de exerciții facem</h2><p>Exercițiile se adaptează copilului, nu invers. Fiecare începe de unde este.</p></div>
- <div class="ex">
-  <figure><img src="media/oc-coordonare.webp" alt="Fată care trece prin scara de coordonare cu mingea în mâini" loading="lazy"><figcaption><h3>Scara de coordonare</h3><span>Pași rapizi și preciși, cu mingea în mâini.</span></figcaption></figure>
-  <figure><img src="media/oc-echilibru.webp" alt="Băiat care merge pe bârnă cu brațele întinse" loading="lazy"><figcaption><h3>Echilibru pe bârnă</h3><span>Concentrare, răbdare și control al corpului.</span></figcaption></figure>
-  <figure><img src="media/oc-echipa.webp" alt="Trei copii care bat palma în aer" loading="lazy"><figcaption><h3>Jocuri în echipă</h3><span>Cooperare, reguli și bucuria reușitei comune.</span></figcaption></figure>
- </div>
- <ul class="chips" aria-label="Alte exerciții"><li>Sărituri pe cercuri colorate</li><li>Aruncat și prins mingea</li><li>Jocuri de reacție cu semnale</li><li>Trasee cu obstacole</li><li>Jocuri cu reguli și roluri</li><li>Respirație și calmare</li></ul>
+ <div class="vids car" id="exs" tabindex="0" aria-label="Exerciții"></div>
+ <div class="vnav" data-nav="exs"><button type="button" data-dir="-1" aria-label="Exercițiul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Alege exercițiul"></div><button type="button" data-dir="1" aria-label="Exercițiul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section class="in sec" id="clipuri" aria-labelledby="h-vid">
  <div class="sec-h"><p class="eyebrow"><i></i>Din sală</p><h2 id="h-vid">Clipuri cu copiii în mișcare</h2><p>Așa arată o ședință în realitate. Mai multe găsiți pe Instagram, la <a href="https://www.instagram.com/justmove_kids/" target="_blank" rel="noopener">@justmove_kids</a>.</p></div>
  <div class="vids-wrap">
   <div class="vids" id="vids" tabindex="0" aria-label="Clipuri din sală"></div>
-  <div class="vnav"><button type="button" id="vprev" aria-label="Clipul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="vnext" aria-label="Clipul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="vnav" data-nav="vids"><button type="button" data-dir="-1" aria-label="Clipul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Alege clipul"></div><button type="button" data-dir="1" aria-label="Clipul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
  </div>
 </section>
 
@@ -264,13 +270,13 @@ footer a{color:#fff;text-underline-offset:3px}
  <div class="sec-h"><p class="eyebrow"><i></i>Ce primiți</p><h2 id="h-pret">Prețuri EU POT</h2><p>Prețul stă lângă ce include. Fără costuri ascunse. Plata se face prin transfer bancar.</p></div>
  <div class="prices">
   <div class="pcard"><div class="ph"><span class="kick">La Academie</span><h3 style="margin-top:4px">EU POT la Academie</h3></div>
-   <div class="pb"><span class="free">Prima ședință e gratuită</span>
-    <div class="rows"><div>O ședință<b>50 lei</b></div><div>Abonament, 8 ședințe<b>350 lei</b></div></div>
+   <div class="pb"><span class="free"><img src="media/icons/cadou.webp" alt="" width="64" height="64">Prima ședință e gratuită</span>
+    <div class="rows pp"><div>O ședință<b>50 lei</b></div><div>Abonament, 8 ședințe<b>350 lei</b></div></div>
     <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marți și joi, 16:30–18:00 sau 18:00–19:30</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ședințe de 90 de minute, maximum 10 copii în grupă</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Loc fix în grupă, feedback după fiecare ședință</li></ul>
    </div></div>
   <div class="pcard"><div class="ph"><span class="kick">La școală sau la grădiniță</span><h3 style="margin-top:4px">EU POT la voi</h3></div>
-   <div class="pb"><span class="free">Workshopul de început e gratuit</span>
-    <div class="big">20 lei<small>de copil, pe ședință</small></div>
+   <div class="pb"><span class="free"><img src="media/icons/cadou.webp" alt="" width="64" height="64">Workshopul de început e gratuit</span>
+    <div class="big pp">20 lei<small>de copil, pe ședință</small></div>
     <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>O dată pe săptămână, 45 de minute</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cătălin vine la școală sau la grădiniță</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#2E7445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lucrăm cu toată clasa sau toată grupa</li></ul>
    </div></div>
  </div>
@@ -280,7 +286,7 @@ footer a{color:#fff;text-underline-offset:3px}
  <div class="coach">
   <div class="arch"><img src="media/catalin.webp" alt="Cătălin Croitoru, fondatorul JustMove" width="750" height="900" loading="lazy"></div>
   <div><p class="eyebrow" style="color:#CFE0D7"><i></i>Cine lucrează cu copilul</p>
-   <blockquote id="h-coach">„Copilul nu învață să câștige. Învață să nu renunțe.”</blockquote>
+   <blockquote id="h-coach">„Copilul nu învață să câștige.<br>Învață să nu renunțe.”</blockquote>
    <p><b>Cătălin Croitoru</b>, fondatorul JustMove. Din 2016 lucrează cu copii și adulți. Nu numărăm repetări și nu căutăm corpul perfect. Căutăm un corp care simte, reacționează și se adaptează.</p>
   </div>
  </div>
@@ -314,9 +320,24 @@ footer a{color:#fff;text-underline-offset:3px}
 
 <script>
 /* ====== DE ACTUALIZAT: clipuri și povești ======
+   Exerciții: un rând pentru fiecare exercițiu (poza pătrată în public/media/exercitii/).
    Clipuri: puneți fișierul MP4 (vertical, sub 25 MB) în public/media/clipuri/ și adăugați un rând:
    {src:'media/clipuri/scara.mp4', poster:'media/clipuri/scara.jpg', titlu:'Scara de coordonare'}
    Povești: nume = prenume și vârsta (ex. 'Andrei, 7 ani'), după câte ședințe, înainte, acum, opțional ce spune părintele. */
+var EXERCITII=[
+ {img:'media/exercitii/stat-intr-un-picior.webp',titlu:'Stat într-un picior',text:'Echilibru și concentrare. Câteva secunde în plus, de fiecare dată.',alt:'Fetiță care stă într-un picior pe o pernă de echilibru, cu brațele întinse'},
+ {img:'media/exercitii/sarituri-laterale.webp',titlu:'Sărituri pe laterale',text:'Coordonare, ritm și picioare puternice.',alt:'Băiat care sare lateral peste un obstacol mic de burete'},
+ {img:'media/exercitii/echilibristica.webp',titlu:'Echilibristică',text:'Pași atenți pe bârnă, cu brațele întinse și mintea calmă.',alt:'Fetiță care merge pe o bârnă joasă cu un săculeț pe cap'},
+ {img:'media/exercitii/sarit-coarda.webp',titlu:'Sărit coarda',text:'Ritm, rezistență și răbdare cu propriul corp.',alt:'Băiat care sare coarda'},
+ {img:'media/exercitii/stat-in-maini.webp',titlu:'Stat în mâini',text:'Forță în brațe și curaj, la perete și cu sprijinul antrenorului.',alt:'Fetiță în stând pe mâini la perete, ajutată de antrenor'},
+ {img:'media/exercitii/rostogolire.webp',titlu:'Rostogolire',text:'Orientare în spațiu și încredere, pe saltea moale.',alt:'Băiat care se rostogolește ghemuit pe saltea'},
+ {img:'media/exercitii/cazaturi-controlate.webp',titlu:'Căzături controlate',text:'Învață să cadă fără să se lovească. Folositor și în afara sălii.',alt:'Fetiță care exersează o cădere controlată pe saltea'},
+ {img:'media/exercitii/catarari.webp',titlu:'Cățărări',text:'Forță, prindere și curaj, la înălțimi mici, cu saltea dedesubt.',alt:'Băiat care se cațără pe spalier, cu saltea dedesubt'},
+ {img:'media/exercitii/leapsa.webp',titlu:'Leapșa',text:'Viteză, reacție și multe râsete.',alt:'Doi copii care se joacă de-a leapșa'},
+ {img:'media/exercitii/cursa-obstacole.webp',titlu:'Cursa cu obstacole',text:'Sare, ocolește, se strecoară. Toate abilitățile într-un singur traseu.',alt:'Băiat care sare peste un obstacol într-un traseu cu conuri și cercuri'},
+ {img:'media/exercitii/lupta-prin-joaca.webp',titlu:'Lupta prin joacă',text:'Forță și autocontrol, cu reguli clare și respect.',alt:'Doi băieți în genunchi pe saltea, într-un joc de împins, râzând'},
+ {img:'media/oc-echipa.webp',titlu:'Și multe altele',text:'Scara de coordonare, jocuri cu mingea, jocuri în echipă. Fiecare ședință aduce ceva nou.',alt:'Trei copii care bat palma în aer',extra:true}
+];
 var CLIPURI=[];
 var POVESTI=[
  {nume:'[DE COMPLETAT: prenume, vârstă]',dupa:'După [DE COMPLETAT] ședințe',inainte:'Îi era rușine să vorbească, mai ales în fața altor copii.',acum:'[DE COMPLETAT: ce face acum, cu un exemplu concret din sală]',parinte:''},
@@ -329,9 +350,23 @@ var POVESTI=[
  var play='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F2B33D"/><path d="M20 15l13 9-13 9z" fill="#15232E"/></svg>';
  var v=document.getElementById('vids');
  v.innerHTML=CLIPURI.length?CLIPURI.map(function(c){return '<figure class="vid"><video src="'+esc(c.src)+'"'+(c.poster?' poster="'+esc(c.poster)+'"':'')+' controls playsinline preload="none"></video>'+(c.titlu?'<figcaption>'+esc(c.titlu)+'</figcaption>':'')+'</figure>'}).join('')
-  :[1,2,3,4].map(function(i){return '<div class="vid todo-v">'+play+'<span class="todo">[DE COMPLETAT]</span><span>Clipul '+i+' de pe Instagram</span></div>'}).join('');
- function step(d){var c=v.querySelector('.vid');v.scrollBy({left:d*((c?c.offsetWidth:240)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
- document.getElementById('vprev').onclick=function(){step(-1)};document.getElementById('vnext').onclick=function(){step(1)};
+  :[1,2,3,4,5,6,7,8,9,10].map(function(i){return '<div class="vid todo-v">'+play+'<span class="todo">[DE COMPLETAT]</span><span>Clipul '+i+' de pe Instagram</span></div>'}).join('');
+ var ex=document.getElementById('exs');
+ ex.innerHTML=EXERCITII.map(function(e,i){return '<figure class="exc"><img src="'+esc(e.img)+'" alt="'+esc(e.alt||'')+'" loading="lazy" width="720" height="720"><figcaption><div class="nr">'+(e.extra?'Și încă':'Exercițiul '+(i+1))+'</div><h3>'+t(e.titlu)+'</h3><span>'+t(e.text)+'</span></figcaption></figure>'}).join('');
+ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ function carusel(el,nav,nume){
+  var dots=nav.querySelector('.dots'),prev=nav.querySelector('[data-dir="-1"]'),next=nav.querySelector('[data-dir="1"]'),pag=0;
+  function pas(){var c=el.firstElementChild;return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(el).columnGap)||16):1}
+  function nrPag(){return Math.max(1,Math.round((el.scrollWidth-el.clientWidth)/pas())+1)}
+  function activ(){var max=el.scrollWidth-el.clientWidth;return el.scrollLeft>=max-4?nrPag()-1:Math.round(el.scrollLeft/pas())}
+  function mergi(i){el.scrollTo({left:Math.min(i*pas(),el.scrollWidth-el.clientWidth),behavior:calm})}
+  function deseneaza(){var n=nrPag();nav.hidden=n<2;if(n!==pag){pag=n;var h='';for(var i=0;i<n;i++)h+='<button type="button" aria-label="'+nume+' '+(i+1)+' din '+n+'"></button>';dots.innerHTML=h;
+    dots.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){mergi(i)}})}stare()}
+  function stare(){var a=activ();dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===a?'true':'false')});prev.disabled=a<=0;next.disabled=a>=pag-1}
+  prev.onclick=function(){mergi(activ()-1)};next.onclick=function(){mergi(activ()+1)};
+  el.addEventListener('scroll',function(){clearTimeout(el._t);el._t=setTimeout(stare,60)},{passive:true});
+  addEventListener('resize',deseneaza);addEventListener('load',deseneaza);deseneaza()}
+ document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':'Clipul')});
  v.addEventListener('play',function(e){v.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
  document.getElementById('povesti').innerHTML=POVESTI.map(function(p){var ini=(p.nume.charAt(0)==='['?'?':p.nume.charAt(0));
   return '<article class="story"><header><span class="av">'+esc(ini)+'</span><div><h3>'+t(p.nume)+'</h3><span class="meta">'+t(p.dupa)+'</span></div></header>'+
