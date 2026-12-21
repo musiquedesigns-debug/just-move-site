@@ -38,11 +38,14 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .sec-h p{color:var(--ceata);margin:14px 0 0;font-size:17.5px}
 .tl{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--tc,var(--t-soare))}.tl img{width:72%;height:72%;object-fit:contain}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(36px,6vw,72px)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:26px 0 0;padding:0}
-.facts li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--hartie);border:1px solid var(--linie);font:700 14.5px/1.2 var(--b)}
-.facts img{width:26px;height:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"." "txt" "cta" "facts" ".";column-gap:clamp(28px,5vw,72px);padding-top:clamp(36px,6vw,72px)}
+.hero>.h-txt{grid-area:txt}.hero>.cta{grid-area:cta}.hero>.facts{grid-area:facts}
+.hero>.arch{grid-column:2;grid-row:1/-1;align-self:center}
+.cta{display:flex;gap:12px;margin-top:28px}
+.cta .btn{line-height:1.2;text-align:center;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.facts li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;border-radius:14px;background:var(--hartie);border:1px solid var(--linie);font:700 14px/1.25 var(--b);text-align:center;text-wrap:balance}
+.facts img{flex:none;width:28px;height:28px}
 .arch{position:relative;width:100%;max-width:470px;justify-self:end}
 .arch::before{content:"";position:absolute;left:-8%;top:-5%;width:78%;aspect-ratio:1;border-radius:50%;background:var(--t-soare)}
 .arch img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 20px 20px}
@@ -154,31 +157,36 @@ footer a{color:#fff;text-underline-offset:3px}
 }
 @media (max-width:760px){
  .hero,.sesiune,.book,.coach,.prices,.how{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-rows:none;grid-template-areas:"txt" "img" "cta" "facts"}
+ .hero>.arch{grid-area:img;grid-column:auto;grid-row:auto;margin-top:30px}
  .arch{justify-self:center;max-width:380px}
+ .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.cta .btn{white-space:normal;min-height:56px;padding:10px 12px;font-size:15px}
+ .facts{gap:8px}
+ .facts li{padding:12px 6px;font-size:13px}
  .ex{grid-template-columns:minmax(0,1fr)}.ex img{aspect-ratio:4/3}
  .toplinks .back{display:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie);box-shadow:0 -10px 30px -20px rgba(21,35,46,.4)}
  .mbar small{display:block;font:600 12.5px var(--b);color:var(--ceata)}.mbar strong{font:800 17px/1.1 var(--d)}
  footer{padding-bottom:96px}
 }
-@media (max-width:520px){.areas,.prog,.two{grid-template-columns:minmax(0,1fr)}.facts li{font-size:13.5px}}
+@media (max-width:520px){.areas,.prog,.two{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header class="top"><div class="in"><a class="wm" href="/">Just<b>Move</b></a><div class="toplinks"><a class="back" href="/">← Înapoi la site</a><a class="btn btn-sun btn-sm" href="#rezerva">Prima ședință gratuită</a></div></div></header>
 
 <main>
 <section class="in hero" aria-labelledby="h1">
- <div>
+ <div class="h-txt">
   <p class="eyebrow"><i></i>EU POT · programul pentru copii</p>
   <h1 id="h1">Ce face copilul tău la EU POT <span>și ce se schimbă la el.</span></h1>
   <p class="lead">Mișcare prin joacă, în grupe mici, după metoda NeuroFlow. Aici vezi cum arată o ședință, ce exerciții facem, ce schimbări observă părinții și ce primiți pentru banii voștri.</p>
-  <div class="cta"><a class="btn btn-sun" href="#rezerva">Rezervă prima ședință gratuită</a><a class="btn btn-line" href="#sedinta">Cum arată o ședință</a></div>
-  <ul class="facts">
-   <li><img src="media/icons/check.webp" alt="">Prima ședință gratuită</li>
-   <li><img src="media/icons/ceas.webp" alt="">90 de minute</li>
-   <li><img src="media/icons/grup.webp" alt="">Maximum 10 copii în grupă</li>
-  </ul>
  </div>
+ <div class="cta"><a class="btn btn-sun" href="#rezerva">Rezervă prima ședință gratuită</a><a class="btn btn-line" href="#sedinta">Cum arată o ședință</a></div>
+ <ul class="facts">
+  <li><img src="media/icons/check.webp" alt=""><span>Prima ședință e gratuită</span></li>
+  <li><img src="media/icons/ceas.webp" alt=""><span>90 de minute</span></li>
+  <li><img src="media/icons/grup.webp" alt=""><span>Maximum 10 copii în grupă</span></li>
+ </ul>
  <div class="arch"><img src="media/program-hero.webp" alt="Copii care se joacă: o fată prinde mingea, un băiat aleargă pe scara de coordonare" width="800" height="1000"></div>
 </section>
 
