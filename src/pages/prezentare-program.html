@@ -117,15 +117,22 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .ba .af small{color:#2E7445}
 .ba p{margin:0;font-size:15.5px;line-height:1.5}
 .story q{font:600 15.5px/1.5 var(--b);color:var(--noapte);quotes:"„" "”"}
-.stories.vids{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:18px;align-items:stretch}
-.stories .story{scroll-snap-align:start}
+.stories.vids{display:grid;grid-template-columns:none;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:320px;gap:18px}
+.stories .story{scroll-snap-align:start;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:14px;padding:22px}
+.story header{align-self:start}
 .story .av{background:var(--sc,var(--t-soare));color:var(--sk,var(--soare2))}
 .story .who-k{display:block;font:700 12.5px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:2px}
 .story h3{margin:0;font:800 21px/1.2 var(--d);letter-spacing:-.01em}
-.story .lab{display:block;font:700 12px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:8px}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{font:600 13.5px/1.3 var(--b);padding:6px 11px;border-radius:999px;background:var(--crem);border:1px solid var(--linie)}
-.story .next{margin:auto 0 0;padding-top:14px;border-top:1px dashed var(--linie);font-size:15px;line-height:1.5;color:var(--ceata)}
+.story .box{padding:16px;border-radius:14px}
+.story .box small{display:block;font:700 12px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:8px}
+.story .box p{margin:0;font-size:15.5px;line-height:1.5}
+.story .b4{background:#F4EFE6}
+.story .lu{background:#FBF8F2;box-shadow:inset 0 0 0 1px var(--linie)}
+.story .af{background:var(--t-iarba)}.story .af small{color:#2E7445}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.chips li{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:14px;background:var(--hartie);border:1px solid var(--linie);font:600 13px/1.25 var(--b);text-wrap:balance;overflow-wrap:break-word}
+.chips li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+.story .next{margin:0;padding-top:14px;border-top:1px dashed var(--linie);font-size:15px;line-height:1.5;color:var(--ceata)}
 .story .next b{color:var(--noapte)}
 .todo{display:inline-block;font:700 12px/1.4 var(--b);color:#7A4A00;background:#FFF1C9;border:1.5px dashed #D9A520;border-radius:6px;padding:1px 7px;vertical-align:middle}
 /* preturi */
@@ -188,7 +195,8 @@ footer a{color:#fff;text-underline-offset:3px}
  .facts li{padding:12px 6px;font-size:13px}
  .car{grid-auto-columns:78%}
  .stories.vids{grid-auto-columns:86%}
- .story{padding:20px}
+ .stories .story{padding:20px}
+ .story .box{padding:14px}
  .toplinks .back{display:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie);box-shadow:0 -10px 30px -20px rgba(21,35,46,.4)}
  .mbar small{display:block;font:600 12.5px var(--b);color:var(--ceata)}.mbar strong{font:800 17px/1.1 var(--d)}
@@ -389,9 +397,9 @@ var POVESTI=[
  var CUL=[['var(--t-soare)','var(--soare2)'],['var(--t-cer)','#2C6E8F'],['var(--t-mand)','#B8492A'],['var(--t-iarba)','#2E7445']];
  document.getElementById('povesti').innerHTML=POVESTI.map(function(p,i){var c=CUL[i%CUL.length];
   return '<article class="story" style="--sc:'+c[0]+';--sk:'+c[1]+'"><header><span class="av" aria-hidden="true">'+esc(p.nume.charAt(0))+'</span><div><span class="who-k">'+t(p.nume)+'</span><h3>'+nb(p.titlu)+'</h3></div></header>'+
-   '<div class="ba"><div class="b4"><small>De unde am pornit</small><p>'+nb(p.pornit)+'</p></div></div>'+
-   '<div><span class="lab">Ce am lucrat</span><ul class="chips">'+p.lucrat.map(function(x){return '<li>'+t(x)+'</li>'}).join('')+'</ul></div>'+
-   '<div class="ba"><div class="af"><small>Ce am observat</small><p>'+nb(p.observat)+'</p></div></div>'+
+   '<div class="box b4"><small>De unde am pornit</small><p>'+nb(p.pornit)+'</p></div>'+
+   '<div class="box lu"><small>Ce am lucrat</small><ul class="chips">'+p.lucrat.map(function(x){return '<li>'+t(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="box af"><small>Ce am observat</small><p>'+nb(p.observat)+'</p></div>'+
    '<p class="next"><b>Mai departe:</b> '+nb(p.departe)+'</p></article>'}).join('');
  document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':id==='povesti'?'Povestea':'Clipul')});
  v.addEventListener('play',function(e){v.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
