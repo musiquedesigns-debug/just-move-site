@@ -127,11 +127,12 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .story .box small{display:block;font:700 12px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:8px}
 .story .box p{margin:0;font-size:15.5px;line-height:1.5}
 .story .b4{background:#F4EFE6}
-.story .lu{background:#FBF8F2;box-shadow:inset 0 0 0 1px var(--linie)}
+.story .lu{padding:4px 16px 0}
 .story .af{background:var(--t-iarba)}.story .af small{color:#2E7445}
-.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
-.chips li{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:14px;background:var(--hartie);border:1px solid var(--linie);font:600 13px/1.25 var(--b);text-wrap:balance;overflow-wrap:break-word}
-.chips li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+.lucr{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.lucr li{display:flex;align-items:center;gap:10px;font:600 15px/1.35 var(--b);color:var(--noapte)}
+.lucr i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sc,var(--t-iarba));display:grid;place-items:center}
+.lucr svg{width:13px;height:13px}
 .story .next{margin:0;padding-top:14px;border-top:1px dashed var(--linie);font-size:15px;line-height:1.5;color:var(--ceata)}
 .story .next b{color:var(--noapte)}
 .todo{display:inline-block;font:700 12px/1.4 var(--b);color:#7A4A00;background:#FFF1C9;border:1.5px dashed #D9A520;border-radius:6px;padding:1px 7px;vertical-align:middle}
@@ -197,6 +198,7 @@ footer a{color:#fff;text-underline-offset:3px}
  .stories.vids{grid-auto-columns:86%}
  .stories .story{padding:20px}
  .story .box{padding:14px}
+ .story .lu{padding:4px 14px 0}
  .toplinks .back{display:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie);box-shadow:0 -10px 30px -20px rgba(21,35,46,.4)}
  .mbar small{display:block;font:600 12.5px var(--b);color:var(--ceata)}.mbar strong{font:800 17px/1.1 var(--d)}
@@ -394,17 +396,14 @@ var POVESTI=[
   addEventListener('resize',deseneaza);addEventListener('load',deseneaza);deseneaza()}
  /* povești: fără cuvânt singur pe ultimul rând */
  function nb(s){return t(s).replace(/ (\S+)$/,'&nbsp;$1')}
+ function bifa(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+k+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}
  var CUL=[['var(--t-soare)','var(--soare2)'],['var(--t-cer)','#2C6E8F'],['var(--t-mand)','#B8492A'],['var(--t-iarba)','#2E7445']];
  document.getElementById('povesti').innerHTML=POVESTI.map(function(p,i){var c=CUL[i%CUL.length];
   return '<article class="story" style="--sc:'+c[0]+';--sk:'+c[1]+'"><header><span class="av" aria-hidden="true">'+esc(p.nume.charAt(0))+'</span><div><span class="who-k">'+t(p.nume)+'</span><h3>'+nb(p.titlu)+'</h3></div></header>'+
    '<div class="box b4"><small>De unde am pornit</small><p>'+nb(p.pornit)+'</p></div>'+
-   '<div class="box lu"><small>Ce am lucrat</small><ul class="chips">'+p.lucrat.map(function(x){return '<li>'+t(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="box lu"><small>Ce am lucrat</small><ul class="lucr">'+p.lucrat.map(function(x){return '<li><i>'+bifa(c[1])+'</i><span>'+nb(x)+'</span></li>'}).join('')+'</ul></div>'+
    '<div class="box af"><small>Ce am observat</small><p>'+nb(p.observat)+'</p></div>'+
    '<p class="next"><b>Mai departe:</b> '+nb(p.departe)+'</p></article>'}).join('');
- /* pastile: ultimele două cuvinte împreună, doar dacă încap */
- function pastile(){document.querySelectorAll('#povesti .chips li').forEach(function(li){var x=li.dataset.t||(li.dataset.t=li.textContent),w=x.split(' ');if(w.length<3)return;
-  li.textContent=w.slice(0,-2).join(' ')+' '+w.slice(-2).join('\u00a0');if(li.scrollWidth>li.clientWidth+1)li.textContent=x})}
- (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(pastile);
  document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':id==='povesti'?'Povestea':'Clipul')});
  v.addEventListener('play',function(e){v.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
 
