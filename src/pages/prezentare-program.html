@@ -401,6 +401,10 @@ var POVESTI=[
    '<div class="box lu"><small>Ce am lucrat</small><ul class="chips">'+p.lucrat.map(function(x){return '<li>'+t(x)+'</li>'}).join('')+'</ul></div>'+
    '<div class="box af"><small>Ce am observat</small><p>'+nb(p.observat)+'</p></div>'+
    '<p class="next"><b>Mai departe:</b> '+nb(p.departe)+'</p></article>'}).join('');
+ /* pastile: ultimele două cuvinte împreună, doar dacă încap */
+ function pastile(){document.querySelectorAll('#povesti .chips li').forEach(function(li){var x=li.dataset.t||(li.dataset.t=li.textContent),w=x.split(' ');if(w.length<3)return;
+  li.textContent=w.slice(0,-2).join(' ')+' '+w.slice(-2).join('\u00a0');if(li.scrollWidth>li.clientWidth+1)li.textContent=x})}
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(pastile);
  document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':id==='povesti'?'Povestea':'Clipul')});
  v.addEventListener('play',function(e){v.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
 
