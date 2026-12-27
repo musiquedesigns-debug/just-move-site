@@ -117,6 +117,16 @@ h3{font:700 21px/1.2 var(--d);letter-spacing:-.015em;margin:0}
 .ba .af small{color:#2E7445}
 .ba p{margin:0;font-size:15.5px;line-height:1.5}
 .story q{font:600 15.5px/1.5 var(--b);color:var(--noapte);quotes:"„" "”"}
+.stories.vids{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(300px,360px);gap:18px;align-items:stretch}
+.stories .story{scroll-snap-align:start}
+.story .av{background:var(--sc,var(--t-soare));color:var(--sk,var(--soare2))}
+.story .who-k{display:block;font:700 12.5px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:2px}
+.story h3{margin:0;font:800 21px/1.2 var(--d);letter-spacing:-.01em}
+.story .lab{display:block;font:700 12px var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--ceata);margin-bottom:8px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font:600 13.5px/1.3 var(--b);padding:6px 11px;border-radius:999px;background:var(--crem);border:1px solid var(--linie)}
+.story .next{margin:auto 0 0;padding-top:14px;border-top:1px dashed var(--linie);font-size:15px;line-height:1.5;color:var(--ceata)}
+.story .next b{color:var(--noapte)}
 .todo{display:inline-block;font:700 12px/1.4 var(--b);color:#7A4A00;background:#FFF1C9;border:1.5px dashed #D9A520;border-radius:6px;padding:1px 7px;vertical-align:middle}
 /* preturi */
 .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -163,7 +173,7 @@ footer a{color:#fff;text-underline-offset:3px}
 .mbar{display:none}
 @media (max-width:980px){
  .areas,.prog{grid-template-columns:repeat(2,minmax(0,1fr))}
- .who,.stories{grid-template-columns:minmax(0,1fr)}
+ .who{grid-template-columns:minmax(0,1fr)}
  .who{gap:14px}}
 @media (max-width:760px){
  .hero,.sesiune,.book,.coach,.prices,.how{grid-template-columns:minmax(0,1fr)}
@@ -177,6 +187,8 @@ footer a{color:#fff;text-underline-offset:3px}
  .facts{gap:8px}
  .facts li{padding:12px 6px;font-size:13px}
  .car{grid-auto-columns:78%}
+ .stories.vids{grid-auto-columns:86%}
+ .story{padding:20px}
  .toplinks .back{display:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linie);box-shadow:0 -10px 30px -20px rgba(21,35,46,.4)}
  .mbar small{display:block;font:600 12.5px var(--b);color:var(--ceata)}.mbar strong{font:800 17px/1.1 var(--d)}
@@ -265,8 +277,9 @@ footer a{color:#fff;text-underline-offset:3px}
 </section>
 
 <section class="in sec" aria-labelledby="h-pov">
- <div class="sec-h"><p class="eyebrow"><i></i>Povești</p><h2 id="h-pov">Copii care s-au deschis</h2><p>Schimbările cele mai frumoase nu se văd pe cântar. Se văd în felul în care copilul vorbește, se joacă și are încredere în el.</p></div>
- <div class="stories" id="povesti"></div>
+ <div class="sec-h"><p class="eyebrow"><i></i>Povești</p><h2 id="h-pov">Copii care s-au deschis</h2><p>Schimbările cele mai frumoase nu se văd pe cântar. Se văd în felul în care copilul vorbește, se joacă și are încredere în el. Pe scurt, din rapoartele de progres trimise părinților în programul de&nbsp;vară.</p></div>
+ <div class="stories vids" id="povesti" tabindex="0" aria-label="Povești"></div>
+ <div class="vnav" data-nav="povesti"><button type="button" data-dir="-1" aria-label="Povestea anterioară"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" aria-label="Alege povestea"></div><button type="button" data-dir="1" aria-label="Povestea următoare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section class="in sec" id="preturi" aria-labelledby="h-pret">
@@ -326,7 +339,7 @@ footer a{color:#fff;text-underline-offset:3px}
    Exerciții: un rând pentru fiecare exercițiu (poza pătrată în public/media/exercitii/).
    Clipuri: puneți fișierul MP4 (vertical, sub 25 MB) în public/media/clipuri/ și adăugați un rând:
    {src:'media/clipuri/scara.mp4', poster:'media/clipuri/scara.jpg', titlu:'Scara de coordonare'}
-   Povești: nume = prenume și vârsta (ex. 'Andrei, 7 ani'), după câte ședințe, înainte, acum, opțional ce spune părintele. */
+   Povești: nume (prenume), titlu, pornit (de unde am pornit), lucrat (lista de activități), observat, departe (mai departe). */
 var EXERCITII=[
  {img:'media/exercitii/stat-intr-un-picior.webp',titlu:'Stat într-un picior',text:'Echilibru și concentrare. Câteva secunde în plus, de fiecare dată.',alt:'Fetiță care stă într-un picior pe o pernă de echilibru, cu brațele întinse'},
  {img:'media/exercitii/sarituri-laterale.webp',titlu:'Sărituri pe laterale',text:'Coordonare, ritm și picioare puternice.',alt:'Băiat care sare lateral peste un obstacol mic de burete'},
@@ -343,9 +356,11 @@ var EXERCITII=[
 ];
 var CLIPURI=[];
 var POVESTI=[
- {nume:'[DE COMPLETAT: prenume, vârstă]',dupa:'După [DE COMPLETAT] ședințe',inainte:'Îi era rușine să vorbească, mai ales în fața altor copii.',acum:'[DE COMPLETAT: ce face acum, cu un exemplu concret din sală]',parinte:''},
- {nume:'[DE COMPLETAT: prenume, vârstă]',dupa:'După 2–3 ședințe',inainte:'Era mai închis în el și nu prea se juca cu ceilalți copii.',acum:'A început să se deschidă și să se joace cu grupa. [DE COMPLETAT: un exemplu concret]',parinte:''},
- {nume:'[DE COMPLETAT: prenume, vârstă]',dupa:'După [DE COMPLETAT] ședințe',inainte:'[DE COMPLETAT]',acum:'[DE COMPLETAT]',parinte:'[DE COMPLETAT: ce spune părintele, dacă e de acord]'}
+ {nume:'Ana',titlu:'De la furie la o respirație',pornit:'Multă energie, dorința puternică de a câștiga și frustrare atunci când ceva nu ieșea.',lucrat:['Fotbal','Coarda','Aruncări la țintă','Jocuri despre emoții','Discuții după joc'],observat:'Într-un moment de furie, a respirat adânc, iar următoarea lovitură a fost mult mai precisă. A simțit singură diferența dintre un corp încordat și unul calm. Își controlează mai bine forța și coordonarea.',departe:'lucrăm la regulile de siguranță, la pierdere și la jocul în echipă.'},
+ {nume:'Luca',titlu:'Cinci sărituri la rând',pornit:'Un copil creativ, care se implică mai greu când activitatea nu îl prinde.',lucrat:['Coarda','Jocuri cu mingea','Probe cronometrate','Reguli create chiar de copii'],observat:'În mai puțin de o lună a ajuns la cinci sărituri consecutive cu coarda. Respectă mai ușor regulile la care a contribuit și îi încurajează pe ceilalți.',departe:'atenție, răbdare și încredere în el.'},
+ {nume:'Matei',titlu:'Înapoi în joc',pornit:'Răspundea repede cu „Nu\u00a0pot”, iar o înfrângere îl putea scoate din activitate.',lucrat:['Repetiție','Încurajare','Responsabilități clare în grup'],observat:'După un joc pierdut la limită, s-a liniștit și s-a întors. Când primește timp și sprijin, duce frecvent sarcina la capăt.',departe:'toleranța la frustrare și curajul de a încerca.'},
+ {nume:'Victor',titlu:'Curajul de a ieși în față',pornit:'Un copil care observă și are uneori nevoie de timp înainte să se exprime.',lucrat:['Demonstrații în fața grupului','Jocuri cu mingea','Exerciții de coordonare'],observat:'A prezentat un exercițiu în fața celorlalți și a continuat chiar dacă nu a ieșit perfect. Postura este mai dreaptă, iar mișcarea mai sigură.',departe:'inițiativă, decizii și exprimare.'},
+ {nume:'Mara',titlu:'Empatie și voce proprie',pornit:'Se adapta ușor și coopera, dar își spunea mai greu dezacordul.',lucrat:['Jocuri de grup','Exprimarea alegerilor personale'],observat:'Se implică bine, este atentă la ceilalți și rămâne cooperantă și când apar tensiuni.',departe:'să spună clar ce vrea și să poată spune „nu” fără vinovăție.'}
 ];
 (function(){
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -369,12 +384,17 @@ var POVESTI=[
   prev.onclick=function(){mergi(activ()-1)};next.onclick=function(){mergi(activ()+1)};
   el.addEventListener('scroll',function(){clearTimeout(el._t);el._t=setTimeout(stare,60)},{passive:true});
   addEventListener('resize',deseneaza);addEventListener('load',deseneaza);deseneaza()}
- document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':'Clipul')});
+ /* povești: fără cuvânt singur pe ultimul rând */
+ function nb(s){return t(s).replace(/ (\S+)$/,'&nbsp;$1')}
+ var CUL=[['var(--t-soare)','var(--soare2)'],['var(--t-cer)','#2C6E8F'],['var(--t-mand)','#B8492A'],['var(--t-iarba)','#2E7445']];
+ document.getElementById('povesti').innerHTML=POVESTI.map(function(p,i){var c=CUL[i%CUL.length];
+  return '<article class="story" style="--sc:'+c[0]+';--sk:'+c[1]+'"><header><span class="av" aria-hidden="true">'+esc(p.nume.charAt(0))+'</span><div><span class="who-k">'+t(p.nume)+'</span><h3>'+nb(p.titlu)+'</h3></div></header>'+
+   '<div class="ba"><div class="b4"><small>De unde am pornit</small><p>'+nb(p.pornit)+'</p></div></div>'+
+   '<div><span class="lab">Ce am lucrat</span><ul class="chips">'+p.lucrat.map(function(x){return '<li>'+t(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="ba"><div class="af"><small>Ce am observat</small><p>'+nb(p.observat)+'</p></div></div>'+
+   '<p class="next"><b>Mai departe:</b> '+nb(p.departe)+'</p></article>'}).join('');
+ document.querySelectorAll('[data-nav]').forEach(function(nav){var id=nav.dataset.nav;carusel(document.getElementById(id),nav,id==='exs'?'Exercițiul':id==='povesti'?'Povestea':'Clipul')});
  v.addEventListener('play',function(e){v.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
- document.getElementById('povesti').innerHTML=POVESTI.map(function(p){var ini=(p.nume.charAt(0)==='['?'?':p.nume.charAt(0));
-  return '<article class="story"><header><span class="av">'+esc(ini)+'</span><div><h3>'+t(p.nume)+'</h3><span class="meta">'+t(p.dupa)+'</span></div></header>'+
-   '<div class="ba"><div class="b4"><small>Înainte</small><p>'+t(p.inainte)+'</p></div><div class="af"><small>Acum</small><p>'+t(p.acum)+'</p></div></div>'+
-   (p.parinte?'<q>'+t(p.parinte)+'</q>':'')+'</article>'}).join('');
 
  /* formular: prima ședință gratuită */
  function normTel(x){var d=String(x||'').replace(/[\s().\-\/]/g,'');if(/^00/.test(d))d='+'+d.slice(2);if(/^\+40/.test(d))d='0'+d.slice(3);else if(/^40[237]\d{8}$/.test(d))d='0'+d.slice(2);
