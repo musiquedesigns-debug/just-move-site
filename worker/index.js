@@ -1,8 +1,10 @@
 // Worker JustMove: servește site-ul din public/ și trimite formularele pe email.
 // POST /api/form -> email către TO_EMAIL prin Cloudflare Email Service (binding EMAIL).
 // /api/r15/*      -> clipurile Reboot 15 din R2 (vezi reboot15.js).
+// /squantum       -> Squantum Gym, luat din workerul audhd-site (vezi squantum.js).
 
 import { handleReboot15 } from './reboot15.js';
+import { squantum } from './squantum.js';
 
 const KINDS = {
   proba: 'Rezervare EU POT (prima ședință gratuită)',
@@ -142,6 +144,7 @@ export default {
     if (url.pathname === '/api/form') return handleForm(request, env);
     if (url.pathname.startsWith('/api/r15/')) return handleReboot15(request, env, url);
     if (url.pathname === '/api/challenge-manifest') return challengeManifest(url);
+    if (/^\/(api\/)?squantum(\/|$)/i.test(url.pathname)) return squantum(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

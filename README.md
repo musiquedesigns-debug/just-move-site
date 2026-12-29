@@ -11,6 +11,8 @@ Site-ul Academiei de Mișcare JustMove (București), pentru Cătălin Croitoru.
   - Planul clientului stă în link (`?p=` = JSON în base64url). `challenge/lib.js` are biblioteca de obiceiuri, cu poza fiecăruia în `challenge/img/p-<id>.webp`.
   - `/api/challenge-manifest` (în `worker/index.js`) dă manifestul cu linkul personal, ca aplicația instalată să se deschidă cu planul clientului.
   - Butonul „Accountability” face o poză PNG cu ziua sau săptămâna și o trimite prin share (WhatsApp).
+- `justmove.ro/squantum` e aplicația „Squantum Gym” (în engleză), nelegată din meniu, noindex. Nu are fișiere aici: `worker/squantum.js` o cere din workerul `audhd-site` (aud-hd.studio/squantum) prin binding-ul `AUDHD`, deci se modifică doar acolo și apare în ambele locuri.
+  - Pe justmove.ro vizitele ei nu se numără, ca să rămână adevărată politica de confidențialitate. Dacă se pornește numărarea, se actualizează întâi politica.
 
 ## Cum faci o modificare
 1. Editezi `src/template.html` sau `src/app.js`.

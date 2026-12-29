@@ -6,11 +6,15 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/squantum", "/squantum/*"]
   },
   // Email Service: poate trimite doar către adresa lui Cătălin
   "send_email": [
     { "name": "EMAIL", "destination_address": "catalin187@yahoo.com" }
+  ],
+  // Squantum Gym (/squantum): aplicația e servită de workerul audhd-site, din același cont
+  "services": [
+    { "binding": "AUDHD", "service": "audhd-site" }
   ],
   // Clipurile Reboot 15 (privat, servite doar prin /api/r15/media cu cod de acces)
   "r2_buckets": [
